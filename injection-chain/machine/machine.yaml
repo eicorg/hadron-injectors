@@ -1,0 +1,17 @@
+# The proton_injector_to_hsr machine for EICViBE (ADR 0005). People edit these files; `eicvibe check`
+# validates them and `eicvibe build` writes build/ (never edit build/).
+#   lattice/<branch>.yaml     each branch: element definitions and its line, in beam order
+#   lattice/shared.yaml       components several branches pass through (one magnet, several beams)
+#   naming.yaml               EIC naming rules
+#   devices/power.yaml        power supplies, strings and transfer functions (devices/transfer/*.csv)
+#   devices/diagnostics.yaml  BPMs and tune monitors
+#   devices/rf.yaml           RF stations
+#   settings/*.yaml           operating settings, e.g. a mode's magnet strengths
+#   beams/, ramps/            beams delivered at branch starts; rings' ramps (energy and RF programs)
+#   pulses/                   rings' pulsed kickers: their injection and extraction programs
+#   measurements/             reserved: magnetic measurements
+format: eicvibe-machine 1
+name: proton_injector_to_hsr
+root: rfq_mebt_dtl
+branches: [rfq_mebt_dtl, hebt, ltb, booster, bta, ags, ags_h10_to_h13, atr_hsr, hsr_warm_inj, hsr]
+source: {type: geometry study, script: build.py, ltb_sha256: 74ee9328fb82027fdf59d8f694212b1cbaf98db7046b85ceb2c4d0fc4b4da5b6, bta_sha256: 8bcae3007521b8d35428ca64fb5b55cf89dd590fe2b99593f42c792e4fe1702d, injectors_git: d5e7c12fc8d32cef7daab03a79b38a0510299ad8, hsr_git: 7d94beefa97e8cf936448e4a37c0b782d89a37d4, hsr_path: hi-8s-2c/p-inj}

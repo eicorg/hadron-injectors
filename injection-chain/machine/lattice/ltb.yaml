@@ -1,0 +1,219 @@
+# Branch ltb of proton_injector_to_hsr: its element definitions, then its line in beam order.
+# Units SI, angles in rad, strengths normalized (PALS conventions, ADR 0001), or fields (Bn1,
+# Bsol) where a line's momentum along it comes from tracking its beam (ADR 0012).
+# Elements are referred to by name. `eic` is the element's EIC name, from the rules in
+# naming.yaml; `eicvibe build` keeps it current (to choose a name, add it to naming.yaml's
+# names). Keep each occurrence's `id` (drifts have none: they go by name): it is its
+# identity for devices, settings and history. A new occurrence may leave it out; it then
+# gets an id derived from its name.
+branch: ltb
+kind: linac
+elements:
+  ltb.begin: {kind: BeginningEle}
+  placement_hebt_to_ltb: {kind: Patch, PatchP: {y_rot: 2.4914302544583912e-17}}
+  ltb.dh1t: {kind: Bend, length: 0.16256, BendP: {angle_ref: -0.06545}}
+  ltb.mw000: {kind: Marker}
+  ltb.dh1z: {kind: Bend, length: 0.16256, BendP: {angle_ref: -0.06545}}
+  ltb.dr005: {kind: Drift, length: 1.41014}
+  ltb.z005: {kind: Marker}
+  ltb.dr011: {kind: Drift, length: 1.578}
+  ltb.xf011: {kind: Marker}
+  ltb.dr015: {kind: Drift, length: 1.0280999999999996}
+  ltb.dh015: {kind: Kicker, length: 0.344}
+  ltb.drqh1: {kind: Drift, length: 0.05110000000000081}
+  ltb.qh1: {kind: Quadrupole, length: 0.265}
+  ltb.dr017: {kind: Drift, length: 0.05109999999999992}
+  ltb.dv017: {kind: Kicker, length: 0.344}
+  ltb.dr019: {kind: Drift, length: 0.05024999999999985}
+  ltb.bpmv019: {kind: Instrument}
+  ltb.intrabpm: {kind: Drift, length: 0.23495}
+  ltb.bpmh019: {kind: Instrument}
+  ltb.drqv2: {kind: Drift, length: 0.3547000000000005}
+  ltb.qv2: {kind: Quadrupole, length: 0.265}
+  ltb.drqh3: {kind: Drift, length: 1.0349999999999997}
+  ltb.qh3: {kind: Quadrupole, length: 0.265}
+  ltb.dr026: {kind: Drift, length: 0.05109999999999992}
+  ltb.dv026: {kind: Kicker, length: 0.344}
+  ltb.dr027: {kind: Drift, length: 0.04395000000000032}
+  ltb.bpmv027: {kind: Instrument}
+  ltb.intrabpm.2: {kind: Drift, length: 0.23495}
+  ltb.bpmh027: {kind: Instrument}
+  ltb.drqv4: {kind: Drift, length: 0.36100000000000093}
+  ltb.qv4: {kind: Quadrupole, length: 0.265}
+  ltb.drqh5: {kind: Drift, length: 1.0349999999999988}
+  ltb.qh5: {kind: Quadrupole, length: 0.265}
+  ltb.dr035: {kind: Drift, length: 0.6295000000000004}
+  ltb.mw035: {kind: Marker}
+  ltb.drdh2: {kind: Drift, length: 0.6485000000000002}
+  ltb.dh2: {kind: Bend, length: 1.183, BendP: {angle_ref: -0.550499}}
+  ltb.drdh3: {kind: Drift, length: 0.42069999999999985}
+  ltb.dh3: {kind: Bend, length: 1.183, BendP: {angle_ref: -0.550499}}
+  ltb.drqh6: {kind: Drift, length: 0.3779000000000005}
+  ltb.qh6: {kind: Quadrupole, length: 0.265}
+  ltb.drdh4: {kind: Drift, length: 0.37789999999999874}
+  ltb.dh4: {kind: Bend, length: 1.183, BendP: {angle_ref: -0.550499}}
+  ltb.drqh7: {kind: Drift, length: 0.37789999999999874}
+  ltb.qh7: {kind: Quadrupole, length: 0.265}
+  ltb.dr066: {kind: Drift, length: 2.6994499999999992}
+  ltb.bpmv066: {kind: Instrument}
+  ltb.intrabpm.3: {kind: Drift, length: 0.23495}
+  ltb.bpmh066: {kind: Instrument}
+  ltb.drdh5: {kind: Drift, length: 0.8665000000000019}
+  ltb.dh5: {kind: Bend, length: 1.183, BendP: {angle_ref: -0.550499}}
+  ltb.dr074: {kind: Drift, length: 0.6149999999999983}
+  ltb.z074: {kind: Marker}
+  ltb.dr076: {kind: Drift, length: 0.45360000000000217}
+  ltb.dh076: {kind: Kicker, length: 0.344}
+  ltb.dr078: {kind: Drift, length: 0.08824999999999922}
+  ltb.bpmv078: {kind: Instrument}
+  ltb.intrabpm.4: {kind: Drift, length: 0.23495}
+  ltb.bpmh078: {kind: Instrument}
+  ltb.drqh8: {kind: Drift, length: 0.642299999999999}
+  ltb.qh8: {kind: Quadrupole, length: 0.265}
+  ltb.dr083: {kind: Drift, length: 0.5636999999999981}
+  ltb.dv083: {kind: Kicker, length: 0.344}
+  ltb.drqv9: {kind: Drift, length: 0.12730000000000263}
+  ltb.qv9: {kind: Quadrupole, length: 0.265}
+  ltb.dr088: {kind: Drift, length: 0.7254999999999976}
+  ltb.dh088: {kind: Kicker, length: 0.344}
+  ltb.dr090: {kind: Drift, length: 0.09124999999999933}
+  ltb.bpmv090: {kind: Instrument}
+  ltb.intrabpm.5: {kind: Drift, length: 0.23495}
+  ltb.bpmh090: {kind: Instrument}
+  ltb.drqh10: {kind: Drift, length: 0.6392999999999989}
+  ltb.qh10: {kind: Quadrupole, length: 0.265}
+  ltb.dr095: {kind: Drift, length: 0.3097000000000003}
+  ltb.dv095: {kind: Kicker, length: 0.344}
+  ltb.drqv11: {kind: Drift, length: 0.38130000000000047}
+  ltb.qv11: {kind: Quadrupole, length: 0.265}
+  ltb.dr100: {kind: Drift, length: 1.081600000000002}
+  ltb.xf100: {kind: Marker}
+  ltb.dr102: {kind: Drift, length: 0.07604999999999862}
+  ltb.bpmv102: {kind: Instrument}
+  ltb.intrabpm.6: {kind: Drift, length: 0.23495}
+  ltb.bpmh102: {kind: Instrument}
+  ltb.drqh12: {kind: Drift, length: 0.642299999999999}
+  ltb.qh12: {kind: Quadrupole, length: 0.265}
+  ltb.dr107: {kind: Drift, length: 0.9102999999999997}
+  ltb.mw107: {kind: Marker}
+  ltb.dr109: {kind: Drift, length: 0.0662500000000037}
+  ltb.bpmv109: {kind: Instrument}
+  ltb.intrabpm.7: {kind: Drift, length: 0.23495}
+  ltb.bpmh109: {kind: Instrument}
+  ltb.drqv13: {kind: Drift, length: 0.6235999999999964}
+  ltb.qv13: {kind: Quadrupole, length: 0.265}
+  ltb.dr112: {kind: Drift, length: 0.05110000000000259}
+  ltb.dv112: {kind: Kicker, length: 0.344}
+  ltb.dr115: {kind: Drift, length: 0.33559999999999895}
+  ltb.dh115: {kind: Kicker, length: 0.254}
+  ltb.drend: {kind: Drift, length: 0.8718000000000028}
+  ltb.dhc5: {kind: Bend, length: 1.4656, BendP: {angle_ref: -0.1175175}}
+  ltb.mlc5x: {kind: Drift, length: 0.28800000000000003}
+  ltb.ijfoil: {kind: Marker}
+  placement_ltb_to_booster:
+    kind: Patch
+    PatchP: {x_offset: 0.015642891126996634, y_offset: 2.220446049250313e-16, z_offset: 0.20274988814078393, y_rot: 0.002599203072997988}
+line:
+  - {name: begin, element: ltb.begin, id: occ_47}
+  - {name: placement_hebt_to_ltb, element: placement_hebt_to_ltb, id: occ_6903}
+  - {name: dh1t, eic: ltb-dh0:1, element: ltb.dh1t, id: occ_48}
+  - {name: mw000, eic: ltb-mark0, element: ltb.mw000, id: occ_49}
+  - {name: dh1z, eic: ltb-dh0:2, element: ltb.dh1z, id: occ_50}
+  - {name: dr005, eic: ltb-dt2, element: ltb.dr005}
+  - {name: z005, eic: ltb-mark2, element: ltb.z005, id: occ_52}
+  - {name: dr011, eic: ltb-dt3, element: ltb.dr011}
+  - {name: xf011, eic: ltb-mark3, element: ltb.xf011, id: occ_54}
+  - {name: dr015, eic: ltb-dt4, element: ltb.dr015}
+  - {name: dh015, eic: ltb-t5:1, element: ltb.dh015, id: occ_56}
+  - {name: drqh1, eic: ltb-dt5:1, element: ltb.drqh1}
+  - {name: qh1, eic: ltb-q5, element: ltb.qh1, id: occ_58}
+  - {name: dr017, eic: ltb-dt5:2, element: ltb.dr017}
+  - {name: dv017, eic: ltb-t5:2, element: ltb.dv017, id: occ_60}
+  - {name: dr019, eic: ltb-dt5:3, element: ltb.dr019}
+  - {name: bpmv019, eic: ltb-b5, element: ltb.bpmv019, id: occ_62}
+  - {name: intrabpm, eic: ltb-dt6:1, element: ltb.intrabpm}
+  - {name: bpmh019, eic: ltb-b6, element: ltb.bpmh019, id: occ_64}
+  - {name: drqv2, eic: ltb-dt6:2, element: ltb.drqv2}
+  - {name: qv2, eic: ltb-q6, element: ltb.qv2, id: occ_66}
+  - {name: drqh3, eic: ltb-dt7, element: ltb.drqh3}
+  - {name: qh3, eic: ltb-q8, element: ltb.qh3, id: occ_68}
+  - {name: dr026, eic: ltb-dt8:1, element: ltb.dr026}
+  - {name: dv026, eic: ltb-t8, element: ltb.dv026, id: occ_70}
+  - {name: dr027, eic: ltb-dt8:2, element: ltb.dr027}
+  - {name: bpmv027, eic: ltb-b8:1, element: ltb.bpmv027, id: occ_72}
+  - {name: intrabpm.2, eic: ltb-dt8:3, element: ltb.intrabpm.2}
+  - {name: bpmh027, eic: ltb-b8:2, element: ltb.bpmh027, id: occ_74}
+  - {name: drqv4, eic: ltb-dt9, element: ltb.drqv4}
+  - {name: qv4, eic: ltb-q9, element: ltb.qv4, id: occ_76}
+  - {name: drqh5, eic: ltb-dt10, element: ltb.drqh5}
+  - {name: qh5, eic: ltb-q10, element: ltb.qh5, id: occ_78}
+  - {name: dr035, eic: ltb-dt11:1, element: ltb.dr035}
+  - {name: mw035, eic: ltb-mark11, element: ltb.mw035, id: occ_80}
+  - {name: drdh2, eic: ltb-dt11:2, element: ltb.drdh2}
+  - {name: dh2, eic: ltb-dh13, element: ltb.dh2, id: occ_82}
+  - {name: drdh3, eic: ltb-dt13, element: ltb.drdh3}
+  - {name: dh3, eic: ltb-dh14, element: ltb.dh3, id: occ_84}
+  - {name: drqh6, eic: ltb-dt15:1, element: ltb.drqh6}
+  - {name: qh6, eic: ltb-q15, element: ltb.qh6, id: occ_86}
+  - {name: drdh4, eic: ltb-dt15:2, element: ltb.drdh4}
+  - {name: dh4, eic: ltb-dh16, element: ltb.dh4, id: occ_88}
+  - {name: drqh7, eic: ltb-dt17, element: ltb.drqh7}
+  - {name: qh7, eic: ltb-q17, element: ltb.qh7, id: occ_90}
+  - {name: dr066, eic: ltb-dt20:1, element: ltb.dr066}
+  - {name: bpmv066, eic: ltb-b20:1, element: ltb.bpmv066, id: occ_92}
+  - {name: intrabpm.3, eic: ltb-dt20:2, element: ltb.intrabpm.3}
+  - {name: bpmh066, eic: ltb-b20:2, element: ltb.bpmh066, id: occ_94}
+  - {name: drdh5, eic: ltb-dt21, element: ltb.drdh5}
+  - {name: dh5, eic: ltb-dh22, element: ltb.dh5, id: occ_96}
+  - {name: dr074, eic: ltb-dt23:1, element: ltb.dr074}
+  - {name: z074, eic: ltb-mark23, element: ltb.z074, id: occ_98}
+  - {name: dr076, eic: ltb-dt23:2, element: ltb.dr076}
+  - {name: dh076, eic: ltb-t24, element: ltb.dh076, id: occ_100}
+  - {name: dr078, eic: ltb-dt24:1, element: ltb.dr078}
+  - {name: bpmv078, eic: ltb-b24:1, element: ltb.bpmv078, id: occ_102}
+  - {name: intrabpm.4, eic: ltb-dt24:2, element: ltb.intrabpm.4}
+  - {name: bpmh078, eic: ltb-b24:2, element: ltb.bpmh078, id: occ_104}
+  - {name: drqh8, eic: ltb-dt24:3, element: ltb.drqh8}
+  - {name: qh8, eic: ltb-q25, element: ltb.qh8, id: occ_106}
+  - {name: dr083, eic: ltb-dt25, element: ltb.dr083}
+  - {name: dv083, eic: ltb-t26, element: ltb.dv083, id: occ_108}
+  - {name: drqv9, eic: ltb-dt26, element: ltb.drqv9}
+  - {name: qv9, eic: ltb-q26, element: ltb.qv9, id: occ_110}
+  - {name: dr088, eic: ltb-dt27:1, element: ltb.dr088}
+  - {name: dh088, eic: ltb-t27, element: ltb.dh088, id: occ_112}
+  - {name: dr090, eic: ltb-dt27:2, element: ltb.dr090}
+  - {name: bpmv090, eic: ltb-b27:1, element: ltb.bpmv090, id: occ_114}
+  - {name: intrabpm.5, eic: ltb-dt27:3, element: ltb.intrabpm.5}
+  - {name: bpmh090, eic: ltb-b27:2, element: ltb.bpmh090, id: occ_116}
+  - {name: drqh10, eic: ltb-dt28, element: ltb.drqh10}
+  - {name: qh10, eic: ltb-q28, element: ltb.qh10, id: occ_118}
+  - {name: dr095, eic: ltb-dt29:1, element: ltb.dr095}
+  - {name: dv095, eic: ltb-t29, element: ltb.dv095, id: occ_120}
+  - {name: drqv11, eic: ltb-dt29:2, element: ltb.drqv11}
+  - {name: qv11, eic: ltb-q30, element: ltb.qv11, id: occ_122}
+  - {name: dr100, eic: ltb-dt31:1, element: ltb.dr100}
+  - {name: xf100, eic: ltb-mark31, element: ltb.xf100, id: occ_124}
+  - {name: dr102, eic: ltb-dt31:2, element: ltb.dr102}
+  - {name: bpmv102, eic: ltb-b31:1, element: ltb.bpmv102, id: occ_126}
+  - {name: intrabpm.6, eic: ltb-dt31:3, element: ltb.intrabpm.6}
+  - {name: bpmh102, eic: ltb-b31:2, element: ltb.bpmh102, id: occ_128}
+  - {name: drqh12, eic: ltb-dt32, element: ltb.drqh12}
+  - {name: qh12, eic: ltb-q32, element: ltb.qh12, id: occ_130}
+  - {name: dr107, eic: ltb-dt33:1, element: ltb.dr107}
+  - {name: mw107, eic: ltb-mark33, element: ltb.mw107, id: occ_132}
+  - {name: dr109, eic: ltb-dt33:2, element: ltb.dr109}
+  - {name: bpmv109, eic: ltb-b33:1, element: ltb.bpmv109, id: occ_134}
+  - {name: intrabpm.7, eic: ltb-dt33:3, element: ltb.intrabpm.7}
+  - {name: bpmh109, eic: ltb-b33:2, element: ltb.bpmh109, id: occ_136}
+  - {name: drqv13, eic: ltb-dt34:1, element: ltb.drqv13}
+  - {name: qv13, eic: ltb-q34, element: ltb.qv13, id: occ_138}
+  - {name: dr112, eic: ltb-dt34:2, element: ltb.dr112}
+  - {name: dv112, eic: ltb-t34, element: ltb.dv112, id: occ_140}
+  - {name: dr115, eic: ltb-dt35, element: ltb.dr115}
+  - {name: dh115, eic: ltb-t35, element: ltb.dh115, id: occ_142}
+  - {name: drend, eic: ltb-dt36, element: ltb.drend}
+  - {name: dhc5, eic: ltb-dh37, element: ltb.dhc5, id: occ_144}
+  - {name: mlc5x, eic: ltb-dt38, element: ltb.mlc5x}
+  - {name: ijfoil, eic: ltb-mark38, element: ltb.ijfoil, id: occ_146}
+  - {name: placement_ltb_to_booster, element: placement_ltb_to_booster, id: occ_6905}
+  - {name: ltb_to_booster, element: fork, fork: {to: booster, at: ijfoil, side: exit}, id: occ_6906}

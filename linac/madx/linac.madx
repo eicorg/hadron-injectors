@@ -1,0 +1,28 @@
+! Polarized-proton Linac front end and DTL, geometry-only MAD-X deck.
+! Element spans only: no RF fields, no focusing. Not an optics model.
+! RFQ: vane span 1.6189 m. MEBT: nominal 0.7 m. DTL tanks: PARMILA cavity
+! lengths and cumulative exit stations from AGS/AD/TN338, Table 1, measured from
+! the MEBT end (the PARMILA longitudinal origin). See ../PROVENANCE.md.
+! injection-chain/build.py places the same spans on the Tank 9 axis; keep the two in step.
+
+RFQ_VANE_SPAN: rfcavity, l=1.6189;
+MEBT_NOMINAL_SPAN: drift, l=0.7;
+DTL_DRIFT_BEFORE_TANK1: drift, l=0.221000;
+DTL_TANK1: rfcavity, l=7.446;
+DTL_DRIFT_BEFORE_TANK2: drift, l=0.600000;
+DTL_TANK2: rfcavity, l=19.018;
+DTL_DRIFT_BEFORE_TANK3: drift, l=0.750000;
+DTL_TANK3: rfcavity, l=16.527;
+DTL_DRIFT_BEFORE_TANK4: drift, l=1.000000;
+DTL_TANK4: rfcavity, l=16.684;
+DTL_DRIFT_BEFORE_TANK5: drift, l=1.000000;
+DTL_TANK5: rfcavity, l=15.586;
+DTL_DRIFT_BEFORE_TANK6: drift, l=1.000000;
+DTL_TANK6: rfcavity, l=15.547;
+DTL_DRIFT_BEFORE_TANK7: drift, l=1.000000;
+DTL_TANK7: rfcavity, l=15.831;
+DTL_DRIFT_BEFORE_TANK8: drift, l=1.000000;
+DTL_TANK8: rfcavity, l=15.879;
+DTL_TANK9: rfcavity, l=15.736;
+
+RFQ_MEBT_DTL: line=(RFQ_VANE_SPAN, MEBT_NOMINAL_SPAN, DTL_DRIFT_BEFORE_TANK1, DTL_TANK1, DTL_DRIFT_BEFORE_TANK2, DTL_TANK2, DTL_DRIFT_BEFORE_TANK3, DTL_TANK3, DTL_DRIFT_BEFORE_TANK4, DTL_TANK4, DTL_DRIFT_BEFORE_TANK5, DTL_TANK5, DTL_DRIFT_BEFORE_TANK6, DTL_TANK6, DTL_DRIFT_BEFORE_TANK7, DTL_TANK7, DTL_DRIFT_BEFORE_TANK8, DTL_TANK8, DTL_TANK9);

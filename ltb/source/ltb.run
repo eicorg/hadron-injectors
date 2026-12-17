@@ -1,0 +1,59 @@
+!    Standard LBT Lattice
+setopts -echo
+call File = "./ltb.dat"
+!P.fint:= 0.0
+
+Use   HLTB
+
+ignore
+match, betx=2.1692, alfx=0.61323, dx=0.0, dpx=0.0 &
+        bety=2.2104, alfy=-0.97444
+Vary, IQ1, step=0.1, lower=0.0, upper=300.0
+Vary, IQ2, step=0.1, lower=0.0, upper=300.0
+Vary, IQ3, step=0.1, lower=0.0, upper=300.0
+Vary, IQ4, step=0.1, lower=0.0, upper=300.0
+Vary, IQ5, step=0.1, lower=0.0, upper=300.0
+Vary, IQ6, step=0.1, lower=0.0, upper=300.0
+Vary, IQ7, step=0.1, lower=0.0, upper=300.0
+Vary, IQ8, step=0.1, lower=0.0, upper=300.0
+Vary, IQ9, step=0.1, lower=0.0, upper=300.0
+Vary, IQ10, step=0.1, lower=0.0, upper=300.0
+Vary, IQ11, step=0.1, lower=0.0, upper=300.0
+Vary, IQ12, step=0.1, lower=0.0, upper=300.0
+Vary, IQ13, step=0.1, lower=0.0, upper=300.0
+Constraint, Place=#E, betx=10.98276, alfx=-1.558293, &
+                      bety=4.873968,  alfy=0.8504006,  &
+                      dx=2.413058, dpx=0.3812062
+!Constraint, Place=#E, betx=13.35, alfx=-1.502, &
+!                      bety=5.56,  alfy=0.783,  &
+!                      dx=3.3, dpx=0.42
+!Simplex, calls=50000, Tolerance=1.0e-8, Revised
+FMigrad, calls=50000, Tolerance=1.0e-9
+endmatch
+endignore
+
+twiss, tape, filename="ltb.twiss", betx=2.1692, alfx=0.61323,  &
+                                   bety=2.2104, alfy=-0.97444, &
+                                   dx=0.0, dpx=0.0, deltap=0.0
+
+! booster parameters to match 9/8/03 - KAB, I don't know where the #'s below come from.
+!      s            alphax      alphay       betax        betay        
+! 1.894548e+02 -1.558293e+00 8.504006e-01 1.098276e+01 4.873968e+00 
+!    phix        phiy          x           x'           y              y' 
+! 2.788625e+01 2.830763e+01 1.213487e-02 1.777515e-03 0.000000e+00 0.000000e+00 
+!    dx           dy         dpx             dpy       [sigmax]      [sigmay]    label 
+! 2.413058e+00 0.000000e+00 3.812062e-01 0.000000e+00 7.409778e-03 -4.667094e-03 IJFOIL
+!
+!Twiss, tape, filename="twiss.zeroD", betx=10.0, alfx=1.87, &
+!        bety=4.4, alfy=-0.67, &
+!        dx=0.0, dpx=0., deltap=0.0
+!LBM: BEAM,BETAX=0.21692,ALPHAX=0.61323,BETAY=0.22104,ALPHAY=-0.97444,P0=0.642;
+! Booster Inj. Foil parameters to match.
+!     s           alphax        alphay        betax          betay 
+!1.894548e+02  -1.502068e+00  7.834100e-01  1.335774e+01  5.560036e+00 
+!    phix        phiy          x           x'           y              y' 
+!2.167721e+01 2.595389e+01 0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00 
+!    dx           dy         dpx             dpy       [sigmax]      [sigmay]    label 
+!3.314259e+00 0.000000e+00 4.245217e-01 0.000000e+00 8.407143e-03 -4.984757e-03 IJFOIL 
+  
+stop

@@ -1,0 +1,860 @@
+! Booster-to-AGS (BtA) transfer line, working MAD-X deck.
+! Derived from ../source/BtA.madx (installed BtAModel, 2008) by the same edits
+! injection-chain/chain.py applies before its survey:
+!   - stop before the NBA15MAD section and drop the call to L20_A15.madx
+!     (the AGS-side A15 continuation is not used here);
+!   - KICKER= -> KICK=; empty MATRIX placeholders M1old/M2/M3 keep only L;
+!   - BEAM mass and energy in GeV; drop a stray comma after QV7.
+! BTA_L20 runs from the Booster F3 extraction through the AGS L20 septum.
+//TITLE, "BTA 94 (Revised 10-07-94)";
+
+E0:=938.27         ;//  Rest energy for p in MeV
+EK:=2355.0382 - E0;       //  FOR p
+Ef:= EK + E0;
+PC:=     SQRT(EK*(EK+2*E0));
+RATIO:= 1.0          ;// for protons
+
+GAMMA := Ef/E0;
+
+BRHO2:=   PC/(299.7924)             ;// Before foil P/q
+BRHO:=  BRHO2*RATIO                   ;// after foil
+BETA:=   sqrt(1-1/((1+EK/E0)*(1+EK/E0)));
+
+p:=BRHO/3.3356;
+
+
+beam, particle="proton", mass=E0/1000, charge=1, energy=(EK+E0)/1000;
+
+
+VALUE, BRHO;
+VALUE, BRHO2;
+VALUE, PC;
+VALUE, P;
+VALUE, BETA;
+
+
+
+
+LS1:= 1.250     ;// Booster-F6 1st Septum Magnet
+LS2:= 1.3269    ;// Booster-F6 2nd Septum Magnet
+
+LD1:=0.5333      ;// lengths for D1, D4
+//LD2:=2.4200      ;// lengths for D2, D3
+LD2 := 2.42385; // Updated arc length to account for increased bend, 5/08, kab, vhs
+
+
+LD5:=1.2456      ;// length  for D5
+
+LC1:=0.2286     ;// length for DV007
+LC2:=0.2438     ;// lengths for all other correctors
+
+LQ1:=0.5588     ;// lengths for Q1-4 & 15
+LQ5:=0.4985     ;// lengths for Q5-14
+
+D_PUE:=  0.3676       ;// pue offset from quad
+
+
+
+S_QHF6D:= -0.9786   ;//  dnstrm end of F6 quad
+                                  ;//  Booster coordinates in 
+S_DHF6A:= -0.1175   ;//   BTA system relative to
+S_BOOSTF6:=  0.0    ;//   inflection point in F6
+S_DHF6B:=  1.21045  ;//   as 0.0 of BTA-line
+
+S_DH1:=  5.4156       ;// Note: distances at dipoles
+S_DH2:= 12.2109       ;//    have been adjusted from
+S_DH3:= 16.5877       ;//    apex-measurements (survey
+S_DH4:= 30.6886       ;//    points) to arc-centers
+S_DH5:= 56.1414       ;//    (beam-path points).
+
+
+qh2aERR = -0.025396 ;
+qh4ERR =   0.026605 *0;
+qv5ERR =  -0.08180  *0;
+
+
+S_QV1:=  4.4664;
+S_QH2A:=  6.3410 + qh2aERR;
+S_QH2B:=  7.0156;
+S_QV3:=  8.3600;
+S_QH4:= 10.2334 + qh4ERR;
+S_QV5:= 14.1435 + qv5ERR;
+S_QH6:= 18.5386;
+S_QV7:= 20.4386;
+S_QH8:= 29.4386;
+S_QV9:= 33.0124;
+S_QH10:= 35.9920;
+S_QV11:= 42.6097;
+S_QH12:= 47.2102;
+S_QV13:= 52.5781;
+S_QH14:= 54.7626;
+S_QV15:= 58.6443;
+
+S_DV007:=  3.9121;
+S_DH127:= 41.8238;
+S_DV141:= 46.4244;
+S_DH158:= 51.7922;
+S_DV168:= 53.9767;
+S_DV181:= 57.3377;
+
+S_PUE001:=  2.2803;
+S_MW006:=  3.3652;
+S_XF019:=  7.7549;
+S_XF059:= 19.2593;
+S_MW060:= 19.7292;
+S_MW125:= 41.2714;
+S_MW166:= 53.4243;
+S_XF183:= 57.8394;
+S_MWA20:= 90.0000;
+
+S_FOIL024:=  9.0100;
+S_MK139:= 45.8719;
+S_MK156:= 51.2397;
+S_SHOLE:= 59.1600;
+S_AGS_L20CTR:= 62.4927;
+
+
+
+
+DRQF6:   DRIFT,  L := S_DHF6A - S_QHF6D - LS1/2;
+DRF6A:   DRIFT,  L := S_DHF6B - S_DHF6A - LS2/2 - LS1/2;
+DRF6B:   DRIFT,  L := S_PUE001 - S_DHF6B - LS2/2 ;
+DR000:   DRIFT,  L := S_PUE001 - S_BOOSTF6;
+DR001:   DRIFT,  L := S_MW006 - S_PUE001+0.6-0.4331   ;// -0.4331 see Nick Tsoupas
+DR006:   DRIFT,  L := S_DV007 - S_MW006 - LC1/2;
+DR007:   DRIFT,  L := S_QV1 - S_DV007 - LC1/2 - LQ1/2;
+DRQ1:    DRIFT,  L := S_DH1 -S_QV1 - LQ1/2 - LD1/2;
+DRD1:    DRIFT,  L := S_QH2A - S_DH1 - LD1/2 - LQ1/2;
+DRQ2A:   DRIFT,  L := S_QH2B -S_QH2A - LQ1;
+DRQ2B:   DRIFT,  L := S_XF019 - S_QH2B - LQ1/2;
+DR019:   DRIFT,  L := S_QV3 -S_XF019 - LQ1/2;
+DRQ3:    DRIFT,  L := S_FOIL024 - S_QV3 - LQ1/2    ;
+DR024:   DRIFT,  L := S_QH4 - S_FOIL024 - LQ1/2;
+DRQ4:    DRIFT,  L := S_DH2 - S_QH4 - LQ1/2 - LD2/2;
+DRD2:    DRIFT,  L := S_QV5 - S_DH2 - LD2/2 - LQ5/2;
+DRQ5:    DRIFT,  L :=  D_PUE - LQ5/2;
+DR046:   DRIFT,  L := S_DH3 - S_QV5 - D_PUE - LD2/2;
+DRD3:    DRIFT,  L := S_QH6 - S_DH3 - LD2/2 - LQ5/2;
+DRQ6:    DRIFT,  L := S_XF059 - S_QH6 - LQ5/2;
+DR059:   DRIFT,  L := S_MW060 - S_XF059;
+DR060:   DRIFT,  L := S_QV7 - S_MW060 - LQ5/2;
+DRQ7Y:   DRIFT,  L := (S_QH8 - S_QV7 - LQ5)/2;
+DRQ7Z:   DRIFT,  L := (S_QH8 - S_QV7 - LQ5)/2;
+DRQ8:    DRIFT,  L := S_DH4 - S_QH8 - LQ5/2 - LD1/2;
+DRD4:    DRIFT,  L := S_QV9 - S_DH4 - LD1/2 - LQ5/2;
+DRQ9:    DRIFT,  L := S_QH10 - S_QV9 - LQ5;
+DRQ10:   DRIFT,  L := S_MW125 - S_QH10 - LQ5/2;
+DR125:   DRIFT,  L := S_DH127 - S_MW125 - LC2/2 ;
+DR127:   DRIFT,  L := S_QV11 - S_DH127 - D_PUE - LC2/2;
+DR129:   DRIFT,  L :=  D_PUE - LQ5/2;
+DRQ11:   DRIFT,  L := S_MK139 - S_QV11 - LQ5/2 ;
+DR139:   DRIFT,  L := S_DV141 - S_MK139 - LC2/2;
+DR141:   DRIFT,  L := S_QH12 - S_DV141 - D_PUE - LC2/2;
+DR143:   DRIFT,  L :=  D_PUE - LQ5/2;
+DRQ12:   DRIFT,  L := S_MK156 - S_QH12 - LQ5/2 ;
+DR156:   DRIFT,  L := S_DH158 - S_MK156 - LC2/2;
+DR158:   DRIFT,  L := S_QV13 - S_DH158 - D_PUE - LC2/2;
+DR160:   DRIFT,  L :=  D_PUE - LQ5/2;
+DRQ13:   DRIFT,  L := S_MW166 - S_QV13 - LQ5/2;
+DR166:   DRIFT,  L := S_DV168 - S_MW166 - LC2/2 ;
+DR168:   DRIFT,  L := S_QH14 - S_DV168 - D_PUE - LC2/2;
+DR170:   DRIFT,  L :=  D_PUE - LQ5/2;
+DRQ14:   DRIFT,  L := S_DH5 - S_QH14 - LQ5/2 - LD5/2;
+DRD5:    DRIFT,  L := S_DV181 - S_DH5 - LD5/2 - LC2/2;
+DR181:   DRIFT,  L := S_XF183 - S_DV181 -LC2/2;
+DR183:   DRIFT,  L := S_QV15 -S_XF183 - LQ1/2 ;
+DRQ15:   DRIFT,  L := S_SHOLE - S_QV15 - LQ1/2;
+DRA20:   DRIFT,  L := 15.6972 + S_MWA20 - S_AGS_L20CTR;
+
+
+
+DRD1TU:  DRIFT, L := -LD1/2;
+DRD1TD:  DRIFT, L :=  LD1/2;
+DRD4TU:  DRIFT, L := -LD1/2;
+DRD4TD:  DRIFT, L :=  LD1/2;
+DRD5TU:  DRIFT, L := -LD5/2;
+DRD5TD:  DRIFT, L :=  LD5/2;
+
+
+
+
+ANG2:=0.27570;
+RHO2:= LD2/ANG2                        ;
+E00 := 0.0536   ;// SINCE USED TO BEND MORE THAN IN BOOSTER
+
+DHF6A1: SBEND, L := LS1/2, ANGLE:=-0.07149/2;
+DHF6AT: HKICKER, kick=0;
+DHF6A2: SBEND, L := LS1/2, ANGLE:=-0.07149/2, E2 := -0.01749;
+
+DHF6B1: SBEND, L := LS2/2, ANGLE := -0.05935/2, E1 := -0.03324;
+DHF6BT: HKICKER, kick=0;
+DHF6B2: SBEND, L := LS2/2, ANGLE := -0.05935/2, E2 := -0.07149  ;
+
+
+//DHF6A: SBEND, L:=LS1, ANGLE := -0.07149, E2 := -0.07149 ;// septum-part1
+//DHF6B: SBEND, L:=LS2, ANGLE := -0.05935, E1 = -0.03324,  E2 = -0.07149  ;// septum-part2
+
+DHF6A: LINE = (DHF6A1, DHF6AT, DHF6A2);
+DHF6B: LINE = (DHF6B1, DHF6BT, DHF6B2);
+
+
+
+
+DH1:  RBEND, L=LD1,  ANGLE=0.036364, HGAP=.0413, FINT=.5;
+DH1A: RBEND, L=LD1/2.0,  ANGLE=0.036364/2.0, HGAP=.0413, FINT=.5;
+DH1B: RBEND, L=LD1/2.0,  ANGLE=0.036364/2.0, HGAP=.0413, FINT=.5;
+DH2: SBEND, L:=LD2,  ANGLE:=ANG2, K1:=-2.6E-3/RHO2, 
+                    E1=E00, E2=E00, K2=-0.269/RHO2, HGAP=.0413, FINT=.5   ;//booster dipole
+DH3: SBEND, L:=LD2,  ANGLE:=ANG2, K1:=-2.6E-3/RHO2, 
+                    E1=E00, E2=E00, K2=-0.269/RHO2, HGAP=.0413, FINT=.5   ;//booster dipole
+DH4:  RBEND, L=LD1,  ANGLE=0.01708,HGAP=.0413, FINT=.5;
+DH4A: RBEND, L=LD1/2.0,  ANGLE=0.01708/2.0,HGAP=.0413, FINT=.5;
+DH4B: RBEND, L=LD1/2.0,  ANGLE=0.01708/2.0,HGAP=.0413, FINT=.5;
+DH5 : RBEND, L=LD5,  ANGLE=-0.14079,HGAP=.0413, FINT=.5;
+DH5A: RBEND, L=LD5/2.0,  ANGLE=-0.14079/2.0,HGAP=.0413, FINT=.5;
+DH5B: RBEND, L=LD5/2.0,  ANGLE=-0.14079/2.0,HGAP=.0413, FINT=.5;
+
+L20SPTM1: RBEND, L=1.2308,  ANGLE=.054865 ;
+L20SPTM2: RBEND, L=1.2308,  ANGLE=.054865;
+
+
+
+
+
+
+NQA := 4.363E-02        ;//Narrow, Q1-Q4, Q15
+NQB := 9.266E-03;
+NQC := 6.309E-06;
+NQD :=-8.609E-09;
+NQE := 2.226E-12;
+
+BQA := 1.907E-02        ;//Broad, Q5-Q14
+BQB := 3.868E-03;
+BQC := 2.538E-06;
+BQD :=-2.952E-09;
+BQE := 6.995E-13;
+
+IQ1  :=  2.382449E+02 ;//2.429577E+02 ;// 2.691735873515E2 ;//338.6
+IQ2  :=  3.751961E+02 ;//3.698661E+02 ;// 3.664524799099E2  ;//411.8
+IQ3  :=  5.112321E+02 ;//5.080080E+02  ;//5.194974828022E2  ;//470.5
+IQ4  :=  5.691267E+02 ;//5.738071E+02  ;//5.438364330917E2  ;//554.0
+IQ5  :=  2.286194E+02 ;//2.316179E+02 ;//4.745032287405E2  ;//461.7
+IQ6  :=  6.846157E+02  ;//6.853412E+02   ;//6.997749409462E2  ;//501.2
+IQ7  :=  6.447963E+02 ;//6.185335E+02 ;//5.384867800733E2  ;//255.0
+IQ8  :=  2.349451E+02 ;//2.346902E+02   ;//2.740957589289E2  ;//252.0
+IQ9  :=  5.035128E+02 ;//5.354623E+02 ;//4.591515710122E2  ;//416.1
+IQ10 :=  3.882501E+02 ;//3.883903E+02  ;//4.058750287849E2  ;//144.4
+IQ11 :=  2.930821E+02 ;//2.692007E+02  ;//3.240307286862E2  ;//192.7
+IQ12 :=  3.603156E+02 ;//3.670263E+02 ;//3.940298585722E2  ;//286.0
+IQ13 :=  4.032920E+02 ;//4.069268E+02  ;//4.101001778517E2  ;//465.1
+IQ14 :=  5.281377E+02 ;//5.467568E+02 ;//3.707700617196E2  ;//321.0
+IQ15 :=  1.398199E+02 ;//1.311175E+02  ;//81.560418247202   ;//3.1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+VALUE, S_MW006;
+VALUE, S_PUE001;
+
+VALUE, S_DV007;
+VALUE, S_MW006;
+VALUE, LC1;
+
+VALUE, S_QV1;
+VALUE, S_DV007;
+VALUE, LC1;
+VALUE, LQ1;
+
+VALUE, S_DH1;
+VALUE, S_QV1;
+VALUE, LQ1/2.0;
+VALUE, LD1/2.0;
+VALUE, S_DH1 -S_QV1 - LQ1/2 - LD1/2;
+
+VALUE, S_QH2A - S_DH1 - LD1/2 - LQ1/2;
+
+VALUE, S_QH2B -S_QH2A - LQ1;
+
+VALUE, Q1K1*BRHO2*0.05080;
+VALUE, Q2K1*BRHO2*0.05080;
+
+VALUE, Q1K1;
+VALUE, Q2K1;
+VALUE, Q3K1;
+VALUE, Q4K1;
+VALUE, Q5K1;
+VALUE, Q6K1;
+VALUE, Q7K1;
+VALUE, Q8K1;
+VALUE, Q9K1;
+VALUE, Q10K1;
+VALUE, Q11K1;
+VALUE, Q12K1;
+VALUE, Q13K1;
+VALUE, Q14K1;
+VALUE, Q15K1;
+
+//JQ1  := -4.436+0.99408*IQ1;
+//JQ2  :=  6.155+0.972549*IQ2;
+//JQ3  :=  8.941+0.995446*IQ3;
+//JQ4  :=  -3.3172+0.99805*IQ4;
+//JQ5  :=  -5.456+0.995848*IQ5;
+//JQ6  :=  6.03+0.994004*IQ6;
+//JQ7  :=  -5.0848+0.993077*IQ7;
+//JQ8  :=  0.356201+.994225*IQ8;
+//JQ9  :=  0.78123+1.00105*IQ9;
+//JQ10 :=  -2.3198+0.99934*IQ10;
+//JQ11 :=  -0.25249+1.002593*IQ11;
+//JQ12 :=  .2901+1.011*IQ12;
+//JQ13 :=  -0.11003+1.05027*IQ13;
+//JQ14 :=  .790+.996*IQ14;
+//JQ15 :=  0.737548+0.997139*IQ15;
+
+
+JQ1  := IQ1;
+JQ2  := IQ2;
+JQ3  := IQ3;
+JQ4  := IQ4;
+JQ5  := IQ5;
+JQ6  := IQ6;
+JQ7  := IQ7;
+JQ8  := IQ8;
+JQ9  := IQ9;
+JQ10 := IQ10;
+JQ11 := IQ11;
+JQ12 := IQ12;
+JQ13 := IQ13;
+JQ14 := IQ14;
+JQ15 := IQ15;
+
+Q1G  := (NQA +  JQ1*(NQB +  JQ1*(NQC +  JQ1*(NQD +  JQ1*NQE))))/LQ1;
+Q2AG := (NQA +  JQ2*(NQB +  JQ2*(NQC +  JQ2*(NQD +  JQ2*NQE))))/LQ1;
+Q2BG := (NQA +  JQ2*(NQB +  JQ2*(NQC +  JQ2*(NQD +  JQ2*NQE))))/LQ1;
+Q3G  := (NQA +  JQ3*(NQB +  JQ3*(NQC +  JQ3*(NQD +  JQ3*NQE))))/LQ1;
+Q4G  := (NQA +  JQ4*(NQB +  JQ4*(NQC +  JQ4*(NQD +  JQ4*NQE))))/LQ1;
+Q5G  := (BQA +  JQ5*(BQB +  JQ5*(BQC +  JQ5*(BQD +  JQ5*BQE))))/LQ5;
+Q6G  := (BQA +  JQ6*(BQB +  JQ6*(BQC +  JQ6*(BQD +  JQ6*BQE))))/LQ5;
+Q7G  := (BQA +  JQ7*(BQB +  JQ7*(BQC +  JQ7*(BQD +  JQ7*BQE))))/LQ5;
+Q8G  := (BQA +  JQ8*(BQB +  JQ8*(BQC +  JQ8*(BQD +  JQ8*BQE))))/LQ5;
+Q9G  := (BQA +  JQ9*(BQB +  JQ9*(BQC +  JQ9*(BQD +  JQ9*BQE))))/LQ5;
+Q10G := (BQA + JQ10*(BQB + JQ10*(BQC + JQ10*(BQD + JQ10*BQE))))/LQ5;
+Q11G := (BQA + JQ11*(BQB + JQ11*(BQC + JQ11*(BQD + JQ11*BQE))))/LQ5;
+Q12G := (BQA + JQ12*(BQB + JQ12*(BQC + JQ12*(BQD + JQ12*BQE))))/LQ5;
+Q13G := (BQA + JQ13*(BQB + JQ13*(BQC + JQ13*(BQD + JQ13*BQE))))/LQ5;
+Q14G := (BQA + JQ14*(BQB + JQ14*(BQC + JQ14*(BQD + JQ14*BQE))))/LQ5;
+Q15G := (NQA + JQ15*(NQB + JQ15*(NQC + JQ15*(NQD + JQ15*NQE))))/LQ1;
+
+F0 :=1.0;
+F1 :=1.0;
+F2 :=1.0;
+
+Q1K1  :=-F0*F1*Q1G/BRHO2;
+Q2K1  := F0*F1*Q2AG/BRHO2;
+Q2BK1 := F0*F1*Q2BG/BRHO2;
+Q3K1  :=-F0*F1*Q3G/BRHO2;
+Q4K1  := F0*F2*Q4G/BRHO ;
+Q5K1  :=-F0*F2*Q5G/BRHO;
+Q6K1  := F0*F2*Q6G/BRHO;
+Q7K1  :=-F0*F2*Q7G/BRHO;
+Q8K1  := F0*F2*Q8G/BRHO;
+Q9K1  :=-F0*F2*Q9G/BRHO;
+Q10K1 := F0*F2*Q10G/BRHO;
+Q11K1 :=-F0*F2*Q11G/BRHO ;
+Q12K1 := F0*F2*Q12G/BRHO ;
+Q13K1 :=-F0*F2*Q13G/BRHO;
+Q14K1 := F0*F2*Q14G/BRHO;
+Q15K1 :=-F0*F2*Q15G/BRHO;
+
+VALUE, BRHO;
+VALUE, BRHO2;
+VALUE, PC;
+
+VALUE, -F0*F1*Q1G/BRHO2;
+VALUE, F0*F1*Q2AG/BRHO2;
+VALUE, F0*F1*Q2BG/BRHO2;
+VALUE,-F0*F1*Q3G/BRHO2;
+VALUE, F0*F2*Q4G/BRHO ;
+VALUE,-F0*F2*Q5G/BRHO;
+VALUE, F0*F2*Q6G/BRHO;
+VALUE,-F0*F2*Q7G/BRHO;
+VALUE, F0*F2*Q8G/BRHO;
+VALUE,-F0*F2*Q9G/BRHO;
+VALUE, F0*F2*Q10G/BRHO;
+VALUE,-F0*F2*Q11G/BRHO ;
+VALUE, F0*F2*Q12G/BRHO ;
+VALUE,-F0*F2*Q13G/BRHO;
+VALUE, F0*F2*Q14G/BRHO;
+VALUE,-F0*F2*Q15G/BRHO;
+
+VALUE, Q1K1*BRHO2*0.05080;
+VALUE, Q2K1*BRHO2*0.05080;
+
+VALUE, S_XF019 - S_QH2B - LQ1/2  ;// DRQ2B
+VALUE, S_QV3 -S_XF019 - LQ1/2    ;// DR019
+
+VALUE, Q3K1*BRHO2*0.05080;
+
+VALUE,S_FOIL024 - S_QV3 - LQ1/2  ;// DRQ3
+
+VALUE,S_QH4 - S_FOIL024 - LQ1/2 ;// DR024
+
+VALUE, Q4K1*BRHO2*0.05080;
+
+VALUE, S_DH2 - S_QH4 - LQ1/2 - LD2/2 ;// DRQ4
+
+VALUE, RHO2;
+
+VALUE, LD2, ANG2, E00 ;// DH2
+
+VALUE, S_QV5 - S_DH2 - LD2/2 - LQ5/2  ;//DRD2: DRIFT,  
+
+VALUE, LQ5, Q5K1*BRHO2*0.0508  ;//QV5
+
+VALUE, D_PUE - LQ5/2 ;// DRQ5
+
+VALUE, Q6K1*BRHO2*0.0508  ;//QH6
+
+VALUE, S_QH6 - S_DH3 - LD2/2 - LQ5/2 ;// DRD3             
+
+VALUE, S_XF059 - S_QH6 - LQ5/2 ;// DRQ6             
+
+VALUE, S_MW060 - S_XF059 ;// DR059             
+
+VALUE, S_QV7 - S_MW060 - LQ5/2 ;// DR060             
+
+VALUE, Q7K1*BRHO2*0.0508  ;//QV7
+
+VALUE, (S_QH8 - S_QV7 - LQ5)/2 ;// DRQ7Y             
+
+VALUE, (S_QH8 - S_QV7 - LQ5)/2 ;// DRQ7Z             
+
+VALUE, LQ5,  Q8K1*BRHO2*0.0508  ;//QH8
+
+VALUE, S_DH4 - S_QH8 - LQ5/2 - LD1/2 ;// DRQ8             
+
+VALUE, LD1, LD1/2 ;// DH4
+
+VALUE, S_QV9 - S_DH4 - LD1/2 - LQ5/2 ;// DRD4
+
+VALUE, LQ5,  Q9K1*BRHO2*0.0508  ;// QV9
+
+VALUE, S_QH10 - S_QV9 - LQ5 ;// DRQ9
+
+VALUE, LQ5,  Q10K1*BRHO2*0.0508  ;// QH10
+
+VALUE, S_MW125 - S_QH10 - LQ5/2 ;// DRQ10
+
+VALUE, S_DH127 - S_MW125 - LC2/2 ;// DR125
+
+VALUE, LC2 ;// DH127
+
+VALUE, S_QV11 - S_DH127 - D_PUE - LC2/2 ;// DR127
+VALUE,  D_PUE - LQ5/2 ;// DR129
+
+VALUE, LQ5,  Q11K1*BRHO2*0.0508  ;// QV11
+
+VALUE, S_MK139 - S_QV11 - LQ5/2   ;// DRQ11
+
+VALUE, S_DV141 - S_MK139 - LC2/2   ;// DR139
+
+VALUE, LC2   ;// DV141
+
+VALUE, S_QH12 - S_DV141 - D_PUE - LC2/2   ;// DR141
+
+VALUE, D_PUE - LQ5/2   ;// DR143
+
+VALUE, LQ5,  Q12K1*BRHO2*0.0508  ;// QH12
+
+VALUE, S_MK156 - S_QH12 - LQ5/2    ;// DRQ12
+
+VALUE, S_DH158 - S_MK156 - LC2/2   ;// DR156
+
+VALUE, S_QV13 - S_DH158 - D_PUE - LC2/2   ;// DR158
+
+VALUE, D_PUE - LQ5/2  ;// DR160
+
+VALUE, LQ5,  Q13K1*BRHO2*0.0508  ;// QH13
+
+VALUE, S_MW166 - S_QV13 - LQ5/2  ;// DRQ13
+
+VALUE, S_DV168 - S_MW166 - LC2/2  ;// DR166
+
+VALUE, S_QH14 - S_DV168 - D_PUE - LC2/2  ;// DR168
+
+VALUE, D_PUE - LQ5/2  ;// DR170
+
+VALUE, LQ5,  Q14K1*BRHO2*0.0508  ;// QH14
+
+VALUE, S_DH5 - S_QH14 - LQ5/2 - LD5/2  ;// DRQ14
+
+VALUE, LD5, LD5/2 ;// DH5
+
+VALUE, S_DV181 - S_DH5 - LD5/2 - LC2/2 ;// DRD5
+
+VALUE, LC2 ;// DV181
+
+VALUE, S_XF183 - S_DV181 -LC2/2 ;// DR181
+
+VALUE, S_QV15 -S_XF183 - LQ1/2  ;// DR183
+
+VALUE, LQ1,  Q15K1*BRHO2*0.0508  ;// QV15
+
+
+
+
+VALUE,Q1K1 ;//  :=-Q1G/BRHO2
+VALUE,Q2K1 ;//  := Q2AG/BRHO2
+VALUE,Q2BK1 ;// := Q2BG/BRHO2
+VALUE,Q3K1  ;// :=-Q3G/BRHO2
+VALUE,Q4K1 ;//  := Q4G/BRHO 
+VALUE,Q5K1  ;// :=-Q5G/BRHO
+VALUE,Q6K1 ;//  := Q6G/BRHO
+VALUE,Q7K1  ;// :=-Q7G/BRHO
+VALUE,Q8K1 ;//  := Q8G/BRHO
+VALUE,Q9K1 ;//  :=-Q9G/BRHO
+VALUE,Q10K1 ;// := Q10G/BRHO
+VALUE,Q11K1 ;// :=-Q11G/BRHO 
+VALUE,Q12K1 ;// := Q12G/BRHO 
+VALUE,Q13K1 ;// :=-Q13G/BRHO
+VALUE,Q14K1 ;// := Q14G/BRHO
+VALUE,Q15K1 ;// :=-Q15G/BRHO
+
+
+QV1:  QUADRUPOLE, L:=LQ1,  K1:=Q1K1;
+QH2A: QUADRUPOLE, L:=LQ1,  K1:=Q2K1;
+QH2B: QUADRUPOLE, L:=LQ1,  K1:=Q2K1;
+QV3:  QUADRUPOLE, L:=LQ1,  K1:=Q3K1;
+QH4:  QUADRUPOLE, L:=LQ1,  K1:=Q4K1;
+QV5:  QUADRUPOLE, L:=LQ5,  K1:=Q5K1;
+QH6:  QUADRUPOLE, L:=LQ5,  K1:=Q6K1;
+QV7:  QUADRUPOLE, L:=LQ5,  K1:=Q7K1;
+QH8:  QUADRUPOLE, L:=LQ5,  K1:=Q8K1;
+QV9:  QUADRUPOLE, L:=LQ5,  K1:=Q9K1;
+QH10: QUADRUPOLE, L:=LQ5,  K1:=Q10K1;
+QV11: QUADRUPOLE, L:=LQ5,  K1:=Q11K1;
+QH12: QUADRUPOLE, L:=LQ5,  K1:=Q12K1;
+QV13: QUADRUPOLE, L:=LQ5,  K1:=Q13K1;
+QH14: QUADRUPOLE, L:=LQ5,  K1:=Q14K1;
+QV15: QUADRUPOLE, L:=LQ1,  K1:=Q15K1;
+
+
+
+
+
+//=============================
+// BtA Orbit Steerer Corrections
+// ============================
+
+// Polynomial transfer funcions from current to Bdl (Tesla-meters)
+
+
+// DV007
+//------------------------------
+
+A007 =  1.586e-4;
+B007 =  6.589e-4;
+C007 = -9.611e-8;
+
+B_DV007 :=   A007  
+           + B007 * I_DV007 
+           + C007 * I_DV007 * I_DV007;
+
+// DH127, DV141, DH158, DV168, DV181
+//------------------------------
+Acor =  1.000e-4;
+Bcor =  7.944e-4;
+Ccor = -2.479e-6;
+
+
+B_DV030 = Acor                      +
+          Bcor * I_DV030            +
+          Ccor * I_DV030 * I_DV030;
+
+B_DV120 = Acor                      +
+          Bcor * I_DV120            +
+          Ccor * I_DV120 * I_DV120;
+
+
+
+B_DH127 = Acor                      +
+          Bcor * I_DH127            +
+          Ccor * I_DH127 * I_DH127;
+
+B_DH158 = Acor                      +
+          Bcor * I_DH158            +
+          Ccor * I_DH158 * I_DH158;
+
+
+B_DV181 = Acor                      +
+          Bcor * I_DV181            +
+          Ccor * I_DV181 * I_DV181;
+
+
+//=============================
+
+
+DV007: VKICKER, L=LC1, kick=00;
+DH127: HKICKER, L=LC2, kick=00;
+DV141: VKICKER, L=LC2, kick=00;
+DH158: HKICKER, L=LC2, kick=00;
+DV168: VKICKER, L=LC2, kick=00;
+DV181: VKICKER, L=LC2, kick=00;
+
+
+
+DH1T:  HKICKER, kick=00;
+DH23T: HKICKER, kick=00;
+DH4T:  HKICKER, kick=00;
+DH5T:  HKICKER, kick=00;
+DHF6T: HKICKER, kick=00;
+DHL20T: HKICKER, kick=00;
+
+
+
+PUEH001: MONITOR;
+PUEV046: MONITOR;
+PUEV129: MONITOR;
+PUEH143: MONITOR;
+PUEV160: MONITOR;
+PUEH170: MONITOR;
+
+
+
+MW006: MARKER;
+MW060: MARKER;
+MW125: MARKER;
+MW166: MARKER;
+MWA20: MARKER;
+
+
+
+MQHF6:   MARKER      ;//exit of QHF6 quad in booster
+SPTMF6:  MARKER      ;//"Booster extr septum"
+XF019:   MARKER;
+FOIL024: MARKER;
+XF059:   MARKER ;
+MK077:   MARKER      ;//  mid-point of long drift (Q7 - Q8)
+MK139:   MARKER;
+MK156:   MARKER;
+XF183:   MARKER ;
+SHOLE:   MARKER      ;//single hole
+KCKRA05: MARKER      ;//AGS inj septum
+
+M1old: matrix, l=2.2606;
+
+
+M1: MATRIX, L=2.2606,     
+RM11 =   1.003228,
+RM12 =    2.247400,
+RM13 =    0.000000,
+RM14 =    0.000000,
+RM15 =    0.000000,
+RM16 =    -0.00041,
+RM21 =   0.011931,
+RM22 =    1.023513,
+RM23 =    0.000000,
+RM24 =    0.000000,
+RM25 =    0.000000,
+RM26 =    -0.00080,
+RM31 =   0.000000,
+RM32 =    0.000000,
+RM33 =    0.997344,
+RM34 =    2.190543,
+RM35 =    0.000000,
+RM36 =    0.000000,
+RM41 =   0.000000,
+RM42 =    0.000000,
+RM43 =    -0.01188,
+RM44 =    0.976590,
+RM45 =    0.000000,
+RM46 =   0.000000,
+RM51 =  0.000798,
+RM52 =   0.001378,
+RM53 =   0.000000,
+RM54 =   0.000000,
+RM55 =   1.000000,
+RM56 =   0.000000,
+RM61 =   0. ,
+RM62 =   0. ,
+RM63 =   0. ,
+RM64 =   0. ,
+RM65 =   0. ,
+RM66 =   1.
+;
+
+M2: matrix, l=15.6972;
+
+
+M3: matrix, l=45.00000;
+
+
+
+
+
+DRSEPT1 : DRIFT, L:=0.348234;
+L20SPTMA: RBEND, L=1.017193,  ANGLE=0.055324  ;// to right (positive in booster frame)
+DRSEPT2 : DRIFT, L:=0.069088;
+L20SPTMB: RBEND, L=0.986866,  ANGLE=0.053675  ;// ditto
+DRSEPT3 : DRIFT, L:=0.073152;
+L20SPTM:  LINE=(DRSEPT1, L20SPTMA, DRSEPT2, L20SPTMB, DRSEPT3);
+
+ L057:   drift, L=0.570400;
+ L007:   drift, L=0.069600;
+ LENS:= 0.1;
+ SVFB: sextupole, L=LENS, K2=0.0;
+ SHFB: sextupole, L=LENS, K2=0.0;
+ L014:   drift, L=0.138050;
+ PUEVF3: marker;
+ PUEHF4: marker;
+ PUEVF5: marker;
+ PUEHF6: marker        ;//missing
+ L011:   drift, L=0.111825;
+ L012:   drift, L=0.117325;
+ LENQH:= 0.493;
+ LENQV:= 0.504;
+
+ CKH :=  0.56871908;
+ CKV := -0.57114560;
+ QVFB: quadrupole, L=LENQV, K1=CKV;
+ QHFB: quadrupole, L=LENQH, K1=CKH;
+ RHO  := 13.86557;
+ K10:= -3.918E-3/RHO   ;//6/20/91 from R.Thern Tech Note 190
+ BDOT := 0;
+ K20:= (-0.4438+0.31764*BDOT)/RHO     ;
+ DHFB: sbend, L=2.42,  ANGLE=0.174533, K1=K10, K2=K20;
+ L029:   drift, L=0.289875;
+ L030:   drift, L=0.293725;
+ L031:   drift, L=0.295375;
+
+
+
+ S0:= 0.130   ;// distance along missing dipole to upstream edge of 1st kicker
+ S01:=S0+0.2731;
+ S05:=0.4978-S0;       
+
+ LEK1: drift, L=S0+0.2731;
+// LEK2: drift, L=0.6096;
+// LEK3: drift, L=0.5004;
+// LEK4: drift, L=0.5391;
+// LEK5: drift, L=0.4978-S0;
+ LEK2: drift, L=0.0096;
+ LEK3: drift, L=0.0004;
+ LEK4: drift, L=0.0391;
+ LEK5: drift, L=S05;
+
+
+ //X1DHF3: hkicker, kick= 00;
+ //X2DHF3: hkicker, kick= 00;
+ //X3DHF3: hkicker, kick= 00;
+ //X4DHF3: hkicker, kick= 00;
+
+ X1DHF3: rbend, L=0.4, ANGLE=0.008;
+ X2DHF3: rbend, L=0.4, ANGLE=0.008;
+ X3DHF3: rbend, L=0.4, ANGLE=0.008;
+ X4DHF3: rbend, L=0.4, ANGLE=0.008;
+
+ XDHF3: hkicker, kick=F3KICK;
+
+
+ LXF3: line = (LEK1,X1DHF3,LEK2,X2DHF3,LEK3,X3DHF3,LEK4,X4DHF3,LEK5);
+ LF3:  line = (L057, L007, SVFB, L014, PUEVF3, L011, QVFB, L029, LXF3);
+ LF4:  line = (L057, L007, SHFB, L014, PUEHF4, L012, QHFB, L031, DHFB);
+ LF5:  line = (L057, L007, SVFB, L014, PUEVF5, L011, QVFB, L029, DHFB);
+ LF6:  line = (L057, L007, SHFB, L014, PUEHF6, L012, QHFB);
+
+L0: LINE=(LF3,LF4,LF5,LF6,MQHF6, DRQF6, DHF6A, DHF6T, DRF6A, DHF6B, DRF6B);
+
+L1X:  LINE = (L0, PUEH001, DR001, MW006, DR006, DV007, DR007,
+                   QV1, DRQ1, DH1) ;
+
+L1Xold:  LINE = (DR000, PUEH001, DR001, MW006, DR006, DV007, DR007,
+                   QV1, DRQ1, DH1) ;
+L1XT: LINE = (DR000, PUEH001, DR001, MW006, DR006, DV007, DR007,
+              QV1, DRQ1, DH1A, DH1T, DH1B);
+
+
+L1:  LINE = (PUEH001, DR001, MW006, DR006, DV007, DR007, 
+                   QV1, DRQ1, DH1);
+
+B_MW006ld: LINE = (PUEH001, DR001, MW006)  ;// Start of BtA to MW006
+B_MW006: LINE = (L0,PUEH001, DR001, MW006)  ;// Start of BtA to MW006
+
+
+
+
+L1T: LINE=(B_MW006, DR006, DV007, DR007, QV1, DRQ1, DH1A, DH1T, DH1B);
+
+
+L2A: LINE=(DRD1, QH2A, DRQ2A, QH2B, DRQ2B, XF019, DR019, QV3,       
+                                 DRQ3, FOIL024);
+L2B: LINE=(DR024, QH4, DRQ4, DH2);
+
+L3:  LINE=(DRD2, QV5, DRQ5, PUEV046, DR046, DH3);
+L3T: LINE=(DRD2, QV5, DH23T, DRQ5, PUEV046, DR046, DH3);
+
+L4:  LINE=(DRD3, QH6, DRQ6, XF059, DR059, MW060, DR060, QV7,
+           DRQ7Y, MK077, DRQ7Z, QH8, DRQ8, DH4);
+
+SL4T: LINE =(DRD3, QH6, DRQ6, XF059, DR059, MW060) ;
+B_MW060: LINE =(L1T, L2A,L2B, L3T,SL4T)                 ;//  Begin of BtA to MW060
+
+L4TA: LINE=(DR060, QV7,             
+           DRQ7Y, MK077, DRQ7Z, QH8, DRQ8, DH4A, DH4T, DH4B);
+
+LDRF: DRIFT, L = (DRQ10->L)/10;
+LMARK: Marker;
+
+LSEC: LINE= (LDRF, LMARK);
+
+//TESTTESTTEST
+L5:  LINE=(DRD4,    QV9, DRQ9,              QH10, DRQ10, MW125, DR125, 
+              DH127, DR127, PUEV129, DR129, QV11, DRQ11, MK139, DR139, 
+              DV141, DR141, PUEH143, DR143, QH12, DRQ12, MK156, DR156, 
+              DH158, DR158, PUEV160, DR160, QV13, DRQ13, MW166, DR166, 
+              DV168, DR168, PUEH170, DR170, QH14, DRQ14,          DH5);
+
+SL5: LINE = (DRD4,    QV9, DRQ9,              QH10, DRQ10, MW125);
+B_MW125: LINE = (B_MW060,L4TA,SL5)           ;//  Begin of BtA to MW125
+
+SL5A: LINE = (DR125,  
+               DH127, DR127, PUEV129, DR129, QV11, DRQ11, MK139, DR139,  
+               DV141, DR141, PUEH143, DR143, QH12, DRQ12, MK156, DR156,  
+               DH158, DR158, PUEV160, DR160, QV13, DRQ13, MW166);
+
+B_MW166: LINE = (B_MW125,SL5A)           ;//  Begin of BtA to MW166
+
+L5T: LINE=(DR166,  
+               DV168, DR168, PUEH170, DR170, QH14, DRQ14,                
+                                              DH5A, DH5T, DH5B);
+
+
+L6:  LINE=(DRD5, DV181, DR181, XF183, DR183, QV15);
+
+
+L7: LINE = ( M1, L20SPTM1, DHL20T, L20SPTM2, M2, KCKRA05);
+L8: LINE = (M3, MWA20);
+
+
+
+BTANOT:  LINE = (L0, L1, L2A,L2B, L3, L4, L5, L6)       ;// BTA with Booster F6-section
+BTA:     LINE = (L0, L1T, L2A,L2B, L3T, L4T, L5T, L6)   ;// ditto, with trims
+
+NEW_BTA: LINE = (B_MW166, L5T, L6)   ;// ditto, with trims
+
+//BTA_L20: LINE = (B_MW166, L5T, L6, QV15_L20)
+
+
+BTA_L20: LINE=(NEW_BTA,M1,L20SPTM1,DHL20T,L20SPTM2);

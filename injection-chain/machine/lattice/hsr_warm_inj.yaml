@@ -1,0 +1,127 @@
+# Branch hsr_warm_inj of proton_injector_to_hsr: its element definitions, then its line in beam order.
+# Units SI, angles in rad, strengths normalized (PALS conventions, ADR 0001), or fields (Bn1,
+# Bsol) where a line's momentum along it comes from tracking its beam (ADR 0012).
+# Elements are referred to by name. `eic` is the element's EIC name, from the rules in
+# naming.yaml; `eicvibe build` keeps it current (to choose a name, add it to naming.yaml's
+# names). Keep each occurrence's `id` (drifts have none: they go by name): it is its
+# identity for devices, settings and history. A new occurrence may leave it out; it then
+# gets an id derived from its name.
+branch: hsr_warm_inj
+kind: linac
+elements:
+  hsr_warm_inj.begin: {kind: BeginningEle}
+  placement_atr_hsr_to_hsr_warm_inj:
+    kind: Patch
+    PatchP: {x_offset: -0.003906379084481676, y_offset: -0.011903173536654292, z_offset: -0.002093440478618208, x_rot: 7.678377166902216e-05, y_rot: -1.1688307815395682e-05, z_rot: -6.521983660455161e-05}
+  hsr_warm_inj.downstream_start: {kind: Marker}
+  hsr_warm_inj.d1_dst: {kind: Drift, length: 0.25}
+  hsr_warm_inj.xd4h1d: {kind: Bend, length: 1.828976693, BendP: {angle_ref: -0.0240762085}}
+  hsr_warm_inj.xd4h1d.2: {kind: Bend, length: 1.828976693, BendP: {angle_ref: -0.0240762085}}
+  hsr_warm_inj.da_1_dst: {kind: Drift, length: 3.588506143}
+  hsr_warm_inj.q1_dst_drft: {kind: Drift, length: 1.0}
+  hsr_warm_inj.da_2_dst: {kind: Drift, length: 3.588506143}
+  hsr_warm_inj.q2_dst_drft: {kind: Drift, length: 1.0}
+  hsr_warm_inj.da_3_dst: {kind: Drift, length: 3.588506143}
+  hsr_warm_inj.q3_dst: {kind: Quadrupole, length: 1.0}
+  hsr_warm_inj.da_4_dst: {kind: Drift, length: 3.588506143}
+  hsr_warm_inj.q4_dst: {kind: Quadrupole, length: 1.0}
+  hsr_warm_inj.da_5_dst: {kind: Drift, length: 3.588506143}
+  hsr_warm_inj.q5_dst: {kind: Quadrupole, length: 1.0}
+  hsr_warm_inj.da_6_dst: {kind: Drift, length: 3.588506143}
+  hsr_warm_inj.q6_dst: {kind: Quadrupole, length: 1.0}
+  hsr_warm_inj.da_7_dst: {kind: Drift, length: 3.588506143}
+  hsr_warm_inj.h1_dst: {kind: Bend, length: 2.000034024, BendP: {angle_ref: -0.0202061}}
+  hsr_warm_inj.db_1_dst: {kind: Drift, length: 3.729224}
+  hsr_warm_inj.q7_dst: {kind: Quadrupole, length: 1.0}
+  hsr_warm_inj.db_2_dst: {kind: Drift, length: 3.729224}
+  hsr_warm_inj.q8_dst: {kind: Quadrupole, length: 1.0}
+  hsr_warm_inj.db_3_dst: {kind: Drift, length: 3.729224}
+  hsr_warm_inj.h2_dst: {kind: Bend, length: 2.000034024, BendP: {angle_ref: -0.0202061}}
+  hsr_warm_inj.dc_1_dst: {kind: Drift, length: 3.729224}
+  hsr_warm_inj.q9_dst: {kind: Quadrupole, length: 1.0}
+  hsr_warm_inj.dc_2_dst: {kind: Drift, length: 3.729224}
+  hsr_warm_inj.q10_dst: {kind: Quadrupole, length: 1.0}
+  hsr_warm_inj.dc_3_dst: {kind: Drift, length: 3.729224}
+  hsr_warm_inj.h3_dst: {kind: Bend, length: 2.000034024, BendP: {angle_ref: -0.0202061}}
+  hsr_warm_inj.dd_1_dst: {kind: Drift, length: 3.729224}
+  hsr_warm_inj.q11_dst: {kind: Quadrupole, length: 1.0}
+  hsr_warm_inj.dd_2_dst: {kind: Drift, length: 3.729224}
+  hsr_warm_inj.q12_dst: {kind: Quadrupole, length: 1.0}
+  hsr_warm_inj.dd_3_dst: {kind: Drift, length: 3.729224}
+  hsr_warm_inj.h4_dst: {kind: Bend, length: 2.000044384, BendP: {angle_ref: -0.023078}}
+  hsr_warm_inj.de_dst: {kind: Drift, length: 0.4}
+  hsr_warm_inj.h5_dst: {kind: Bend, length: 2.000044384, BendP: {angle_ref: -0.023078}}
+  hsr_warm_inj.df_dst: {kind: Drift, length: 0.4}
+  hsr_warm_inj.h6_dst: {kind: Bend, length: 2.000044384, BendP: {angle_ref: -0.023078}}
+  hsr_warm_inj.dg_dst: {kind: Drift, length: 0.4}
+  hsr_warm_inj.h7_dst: {kind: Bend, length: 2.000044384, BendP: {angle_ref: -0.023078}}
+  hsr_warm_inj.dh_dst: {kind: Drift, length: 0.460624}
+  hsr_warm_inj.q13_dst: {kind: Quadrupole, length: 1.0}
+  hsr_warm_inj.di_dst: {kind: Drift, length: 0.5}
+  hsr_warm_inj.q14_dst: {kind: Quadrupole, length: 1.0}
+  hsr_warm_inj.dj_dst: {kind: Drift, length: 6.7}
+  hsr_warm_inj.s1_dst: {kind: Bend, length: 2.500065105, BendP: {angle_ref: 0.025}}
+  hsr_warm_inj.dk_dst: {kind: Drift, length: 0.5}
+  hsr_warm_inj.s2_dst: {kind: Bend, length: 2.500065105, BendP: {angle_ref: 0.025}}
+  hsr_warm_inj.dl_dst: {kind: Drift, length: 0.5}
+  hsr_warm_inj.s3_dst: {kind: Bend, length: 1.300012188, BendP: {angle_ref: 0.015}}
+  hsr_warm_inj.downstream_end: {kind: Marker}
+  placement_hsr_warm_inj_to_hsr: {kind: Patch, PatchP: {x_offset: 0.04490321082288923, z_offset: 5.3911579046834304e-05, y_rot: -0.0008489378974855236}}
+line:
+  - {name: begin, element: hsr_warm_inj.begin, id: occ_2376}
+  - {name: placement_atr_hsr_to_hsr_warm_inj, element: placement_atr_hsr_to_hsr_warm_inj, id: occ_6915}
+  - {name: downstream_start, eic: hsrwarminj-mark0, element: hsr_warm_inj.downstream_start, id: occ_2377}
+  - {name: d1_dst, eic: hsrwarminj-dt0, element: hsr_warm_inj.d1_dst}
+  - {name: xd4h1d, eic: hsrwarminj-dh2, element: hsr_warm_inj.xd4h1d, id: occ_2379}
+  - {name: xd4h1d.2, eic: hsrwarminj-dh4, element: hsr_warm_inj.xd4h1d.2, id: occ_2380}
+  - {name: da_1_dst, eic: hsrwarminj-dt7, element: hsr_warm_inj.da_1_dst}
+  - {name: q1_dst_drft, eic: hsrwarminj-dt8, element: hsr_warm_inj.q1_dst_drft}
+  - {name: da_2_dst, eic: hsrwarminj-dt12, element: hsr_warm_inj.da_2_dst}
+  - {name: q2_dst_drft, eic: hsrwarminj-dt13, element: hsr_warm_inj.q2_dst_drft}
+  - {name: da_3_dst, eic: hsrwarminj-dt17, element: hsr_warm_inj.da_3_dst}
+  - {name: q3_dst, eic: hsrwarminj-q18, element: hsr_warm_inj.q3_dst, id: occ_2386}
+  - {name: da_4_dst, eic: hsrwarminj-dt21, element: hsr_warm_inj.da_4_dst}
+  - {name: q4_dst, eic: hsrwarminj-q22, element: hsr_warm_inj.q4_dst, id: occ_2388}
+  - {name: da_5_dst, eic: hsrwarminj-dt26, element: hsr_warm_inj.da_5_dst}
+  - {name: q5_dst, eic: hsrwarminj-q27, element: hsr_warm_inj.q5_dst, id: occ_2390}
+  - {name: da_6_dst, eic: hsrwarminj-dt30, element: hsr_warm_inj.da_6_dst}
+  - {name: q6_dst, eic: hsrwarminj-q31, element: hsr_warm_inj.q6_dst, id: occ_2392}
+  - {name: da_7_dst, eic: hsrwarminj-dt35, element: hsr_warm_inj.da_7_dst}
+  - {name: h1_dst, eic: hsrwarminj-dh37, element: hsr_warm_inj.h1_dst, id: occ_2394}
+  - {name: db_1_dst, eic: hsrwarminj-dt41, element: hsr_warm_inj.db_1_dst}
+  - {name: q7_dst, eic: hsrwarminj-q42, element: hsr_warm_inj.q7_dst, id: occ_2396}
+  - {name: db_2_dst, eic: hsrwarminj-dt45, element: hsr_warm_inj.db_2_dst}
+  - {name: q8_dst, eic: hsrwarminj-q46, element: hsr_warm_inj.q8_dst, id: occ_2398}
+  - {name: db_3_dst, eic: hsrwarminj-dt50, element: hsr_warm_inj.db_3_dst}
+  - {name: h2_dst, eic: hsrwarminj-dh52, element: hsr_warm_inj.h2_dst, id: occ_2400}
+  - {name: dc_1_dst, eic: hsrwarminj-dt56, element: hsr_warm_inj.dc_1_dst}
+  - {name: q9_dst, eic: hsrwarminj-q57, element: hsr_warm_inj.q9_dst, id: occ_2402}
+  - {name: dc_2_dst, eic: hsrwarminj-dt61, element: hsr_warm_inj.dc_2_dst}
+  - {name: q10_dst, eic: hsrwarminj-q62, element: hsr_warm_inj.q10_dst, id: occ_2404}
+  - {name: dc_3_dst, eic: hsrwarminj-dt65, element: hsr_warm_inj.dc_3_dst}
+  - {name: h3_dst, eic: hsrwarminj-dh67, element: hsr_warm_inj.h3_dst, id: occ_2406}
+  - {name: dd_1_dst, eic: hsrwarminj-dt71, element: hsr_warm_inj.dd_1_dst}
+  - {name: q11_dst, eic: hsrwarminj-q72, element: hsr_warm_inj.q11_dst, id: occ_2408}
+  - {name: dd_2_dst, eic: hsrwarminj-dt76, element: hsr_warm_inj.dd_2_dst}
+  - {name: q12_dst, eic: hsrwarminj-q77, element: hsr_warm_inj.q12_dst, id: occ_2410}
+  - {name: dd_3_dst, eic: hsrwarminj-dt81, element: hsr_warm_inj.dd_3_dst}
+  - {name: h4_dst, eic: hsrwarminj-dh83, element: hsr_warm_inj.h4_dst, id: occ_2412}
+  - {name: de_dst, eic: hsrwarminj-dt83, element: hsr_warm_inj.de_dst}
+  - {name: h5_dst, eic: hsrwarminj-dh85, element: hsr_warm_inj.h5_dst, id: occ_2414}
+  - {name: df_dst, eic: hsrwarminj-dt85, element: hsr_warm_inj.df_dst}
+  - {name: h6_dst, eic: hsrwarminj-dh87, element: hsr_warm_inj.h6_dst, id: occ_2416}
+  - {name: dg_dst, eic: hsrwarminj-dt88, element: hsr_warm_inj.dg_dst}
+  - {name: h7_dst, eic: hsrwarminj-dh90, element: hsr_warm_inj.h7_dst, id: occ_2418}
+  - {name: dh_dst, eic: hsrwarminj-dt90, element: hsr_warm_inj.dh_dst}
+  - {name: q13_dst, eic: hsrwarminj-q91, element: hsr_warm_inj.q13_dst, id: occ_2420}
+  - {name: di_dst, eic: hsrwarminj-dt92, element: hsr_warm_inj.di_dst}
+  - {name: q14_dst, eic: hsrwarminj-q93, element: hsr_warm_inj.q14_dst, id: occ_2422}
+  - {name: dj_dst, eic: hsrwarminj-dt99, element: hsr_warm_inj.dj_dst}
+  - {name: s1_dst, eic: hsrwarminj-dh102, element: hsr_warm_inj.s1_dst, id: occ_2424}
+  - {name: dk_dst, eic: hsrwarminj-dt102, element: hsr_warm_inj.dk_dst}
+  - {name: s2_dst, eic: hsrwarminj-dh105, element: hsr_warm_inj.s2_dst, id: occ_2426}
+  - {name: dl_dst, eic: hsrwarminj-dt105, element: hsr_warm_inj.dl_dst}
+  - {name: s3_dst, eic: hsrwarminj-dh107, element: hsr_warm_inj.s3_dst, id: occ_2428}
+  - {name: downstream_end, eic: hsrwarminj-mark107, element: hsr_warm_inj.downstream_end, id: occ_2429}
+  - {name: placement_hsr_warm_inj_to_hsr, element: placement_hsr_warm_inj_to_hsr, id: occ_6917}
+  - {name: hsr_warm_inj_to_hsr, element: fork, fork: {to: hsr, at: septum_ind, side: exit}, id: occ_6918}
