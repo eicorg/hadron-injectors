@@ -98,7 +98,6 @@ Use C-A/AP/192, not the end of `HLTB`, for foil-plane positions.
 - Common elevation of the LTB, Booster, BtA and AGS: provisional.
 - Booster F3 → BtA: reconcile the extraction trajectory.
 - AGS H10 → H13: replace the chord with an extracted-ray model.
-- AtR survey tables: regenerate them from the decks with a kept script.
 - Proton settings for AtR and the HSR injection bump.
 
 ## Build

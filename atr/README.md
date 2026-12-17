@@ -9,9 +9,14 @@ injection septum.
 - `source/HSR-Injection-Downstream-100826.madx`: the standalone revised
   `DOWNSTREAM` section, revision 022226. Its header says the layout was
   verified on 2026-02-18.
-- `survey/`: geometry-only MAD-X survey tables extracted from the two decks
-  (MAD-X 5.08.01, 2026-12-16). Matching, misalignments, correction and
-  tracking were left out.
+- `survey/`: geometry-only MAD-X survey tables from the two decks. Each table
+  is the deck's own SURVEY command (same launch frame), rerun with all
+  columns written to TFS.
+- `madx/make_surveys.py`: regenerates `survey/` from `source/`. It runs each
+  deck unchanged up to that SURVEY command, dropping PLOT commands. Use
+  `--check` to compare with the committed tables instead of replacing them.
+  The script uses only the Python standard library.
+- `madx/tests/run-baseline.sh`: runs `make_surveys.py --check`.
   - `survey-GlobalGLOBAL.tfs`: `GLOBAL` from the deck's launch survey,
     1033.856389 m.
   - `survey-GlobalDOWNSTREAM.tfs`: the `DOWNSTREAM` embedded in the Global
