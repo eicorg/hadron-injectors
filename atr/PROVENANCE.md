@@ -13,6 +13,9 @@ review. Their hashes match the ones recorded in that review:
   modification 2025-11-06). That deck is in this repository's history up to
   commit d5e7c12. Up to `NINE_END` (927.0873185 m) the two decks survey
   identically, to 1e-12 m.
+  Petra Adams sent the deck to Vahid Ranjbar by email as the updated
+  downstream part of the HSR injection line, with correctors and BPMs still
+  to be added.
 - `HSR-Injection-Downstream-100826.madx`, with design revision 022226 in its
   header.
 
