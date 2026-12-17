@@ -29,7 +29,8 @@ ATR_SURVEYS = REPO / "atr/survey"
 HSR_PIN = "7d94beefa97e8cf936448e4a37c0b782d89a37d4"
 RHIC_CENTER = np.array([32284.517011, 0.0, 30230.237553])
 CONNECTIONS = (
-    ("booster", "LEK1", "bta", "start"),
+    # C-A/AP/183: the upstream end of the F6 septum is the Booster/BtA hand-off point.
+    ("booster", "SPTMF6", "bta", "start"),
     ("bta", "end", "ags", "BTA_L20_PROJECTED"),
     ("ags", "H10USF_SURVEY", "ags_h10_to_h13", "start"),
     ("ags_h10_to_h13", "end", "atr_hsr", "start"),
@@ -150,6 +151,13 @@ def native_surveys(args, work, hsr_mode="au-inj"):
     source = source.replace("mass=E0; charge=1 energy = EK+E0;",
                             "mass=E0/1000, charge=1, energy=(EK+E0)/1000;")
     source = source.replace("QV7,           ;", "QV7,")
+    # Survey geometry only: DR001 at its station spacing. The installed deck adds
+    # +0.6-0.4331 m ("see Nick Tsoupas") with no survey basis; with it the F6 septum
+    # face lands 167 mm off along the extraction line. See ../bta/README.md.
+    station = "S_MW006 - S_PUE001+0.6-0.4331"
+    if source.count(station) != 1:
+        raise ValueError("BtA DR001 definition changed; review the survey edit")
+    source = source.replace(station, "S_MW006 - S_PUE001")
     bta_path = work / "bta.tfs"
     madx(args.madx, work, source + """
 BTA_L20: LINE=(NEW_BTA,M1,L20SPTM1,DHL20T,L20SPTM2);
@@ -267,7 +275,10 @@ def layout(args, work, hsr_mode="au-inj", booster_quads=BOOSTER_QUADS):
     height = 1.711363  # RHIC/AP/12 Eq. 6, H10 septum-center beam elevation.
     fit_quads(booster, booster_quads, height)
     fit_quads(bta, BTA_QUADS, height, excluded=("QH4", "QV5"))
-    trim(bta, first=cut_at_exit(bta, "LEK1"), last=cut_at_exit(bta, "L20SPTM2"))
+    # Start BtA at the F6 septum entrance. The deck's F3-F6 Booster section is left
+    # to the ring model; its F3 kicker modules are 8 mrad rbends that a survey
+    # would follow as a 32 mrad bend (the operating kick is about 5 mrad).
+    trim(bta, first=bta.elements.index(by_name(bta, "DHF6A1")), last=cut_at_exit(bta, "L20SPTM2"))
 
     # H13 straight center in the AGS ring, half way to the next main magnet.
     h13 = by_name(ags, "MM_H13CF")

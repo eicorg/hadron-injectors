@@ -778,7 +778,6 @@ line:
   - {name: qvf3, eic: booster-q77, element: booster.qvf3, id: occ_361}
   - {name: l029.10, eic: booster-dt77:3, element: booster.l029.10}
   - {name: lek1, eic: booster-dt78:1, element: booster.lek1}
-  - {name: booster_to_bta, element: fork, fork: {to: bta}, id: occ_6940}
   - {name: x1dhf3, eic: booster-t78:1, element: booster.x1dhf3, id: occ_364}
   - {name: lek2, eic: booster-dt78:2, element: booster.lek2}
   - {name: x2dhf3, eic: booster-t78:2, element: booster.x2dhf3, id: occ_366}
@@ -819,6 +818,7 @@ line:
   - {name: qhf6, eic: booster-q90, element: booster.qhf6, id: occ_401}
   - {name: l031.11, eic: booster-dt90, element: booster.l031.11}
   - {name: sptmf6, eic: booster-mark90, element: booster.sptmf6, id: occ_403}
+  - {name: booster_to_bta, element: fork, fork: {to: bta}, id: occ_6905}
   - {name: ldh.3, eic: booster-dt92, element: booster.ldh.3}
   - {name: l057.22, eic: booster-dt93:1, element: booster.l057.22}
   - {name: dvcf7, eic: booster-t93, element: booster.dvcf7, id: occ_406}
