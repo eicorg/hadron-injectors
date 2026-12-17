@@ -42,7 +42,7 @@ floor position.
 | `bta` | `../bta/` | 14 installed quadrupole centres, Booster TN221, Table 1: max 0.18 mm. QH4 and QV5 (26.6, 81.8 mm) are left out. Starts at the F6 septum entrance; `DR001` at its station spacing (see below). |
 | `ags` | `../ags-lattice/madx` | H13 straight centre on the RD/75 survey point SS-H13, with the extraction heading. |
 | `ags_h10_to_h13` | none | One straight chord from the H10 septum centre to the AtR launch. **Provisional**, pending an extracted-ray model through the fringe fields. |
-| `atr_hsr`, `hsr_warm_inj` | `../atr/` | The deck's own launch survey; `GLOBAL` to `NINE_END`, then the standalone `DOWNSTREAM`. |
+| `atr_hsr`, `hsr_warm_inj` | `../atr/` | The Global deck (120826) with its own launch surveys: `GLOBAL` to `NINE_END`, then `DOWNSTREAM`. |
 | `hsr` | EIC-HSR `hi-8s-2c/p-inj` at `7d94bee` | Rotated about the RHIC centre. It matches the August workbook circulating face to 0.0002 mm and is reversed into beam order. |
 
 The vertical plane of the LTB, Booster, BtA and AGS is provisionally set to
@@ -59,7 +59,7 @@ to RHIC coordinates as in AD/RHIC/RD/82, section 4 and Appendix B.
 | BtA → AGS L20 | 80 mm | 6.14 mrad | |
 | AGS H10 → H13 survey point | 1129 mm | 7.75 mrad | Chord placeholder. |
 | H13 → AtR | 0 | 2.32 mrad | |
-| AtR → HSR warm injection | 12.7 mm | 0.08 mrad | Global and standalone downstream decks. |
+| AtR → HSR warm injection | 12.7 mm | 0.08 mrad | `GLOBAL` and `DOWNSTREAM` launches of the Global deck. |
 | Warm injection → HSR septum | 44.9 mm | 0.85 mrad | |
 
 ### C5 injection check

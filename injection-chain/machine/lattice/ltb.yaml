@@ -115,7 +115,7 @@ elements:
     PatchP: {x_offset: 0.015642891126996634, y_offset: 2.220446049250313e-16, z_offset: 0.20274988814078393, y_rot: 0.002599203072997988}
 line:
   - {name: begin, element: ltb.begin, id: occ_47}
-  - {name: placement_hebt_to_ltb, element: placement_hebt_to_ltb, id: occ_6900}
+  - {name: placement_hebt_to_ltb, element: placement_hebt_to_ltb, id: occ_6903}
   - {name: dh1t, eic: ltb-dh0:1, element: ltb.dh1t, id: occ_48}
   - {name: mw000, eic: ltb-mark0, element: ltb.mw000, id: occ_49}
   - {name: dh1z, eic: ltb-dh0:2, element: ltb.dh1z, id: occ_50}
@@ -215,5 +215,5 @@ line:
   - {name: dhc5, eic: ltb-dh37, element: ltb.dhc5, id: occ_144}
   - {name: mlc5x, eic: ltb-dt38, element: ltb.mlc5x}
   - {name: ijfoil, eic: ltb-mark38, element: ltb.ijfoil, id: occ_146}
-  - {name: placement_ltb_to_booster, element: placement_ltb_to_booster, id: occ_6902}
-  - {name: ltb_to_booster, element: fork, fork: {to: booster, at: ijfoil, side: exit}, id: occ_6903}
+  - {name: placement_ltb_to_booster, element: placement_ltb_to_booster, id: occ_6905}
+  - {name: ltb_to_booster, element: fork, fork: {to: booster, at: ijfoil, side: exit}, id: occ_6906}

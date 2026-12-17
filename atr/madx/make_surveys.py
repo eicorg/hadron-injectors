@@ -24,7 +24,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parent / "source"
 SURVEYS = HERE.parent / "survey"
-GLOBAL = "HSR-Injection-Global-020726.madx"
+GLOBAL = "HSR-Injection-Global-120826.madx"
 DOWNSTREAM = "HSR-Injection-Downstream-100826.madx"
 # (output table, deck, sequence, text identifying the deck's own SURVEY command)
 TABLES = (
@@ -96,10 +96,13 @@ def main():
             work = Path(tmp) / table.replace(".tfs", "")
             work.mkdir()
             out, launch = run(args.madx, deck, sequence, table, work)
-            n, dpos, dang = compare(out, SURVEYS / table)
+            try:
+                n, dpos, dang = compare(out, SURVEYS / table)
+                note = f"vs committed: max |d pos| {dpos:.3e} m, max |d angle| {dang:.3e} rad"
+            except (ValueError, FileNotFoundError) as e:
+                n, dpos, note = len(rows(out)), float("inf"), f"not comparable with committed ({e})"
             worst = max(worst, dpos)
-            print(f"{table}: {n} rows from {deck} ({sequence}; {launch}); "
-                  f"vs committed: max |d pos| {dpos:.3e} m, max |d angle| {dang:.3e} rad")
+            print(f"{table}: {n} rows from {deck} ({sequence}; {launch}); {note}")
             if not args.check:
                 args.out.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(out, args.out / table)

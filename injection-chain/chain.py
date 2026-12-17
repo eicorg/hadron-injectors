@@ -268,7 +268,7 @@ def layout(args, work, hsr_mode="au-inj", booster_quads=BOOSTER_QUADS):
     booster, bta, ags, hsr = native_surveys(args, work, hsr_mode)
     global_line = read_survey(ATR_SURVEYS / "survey-GlobalGLOBAL.tfs",
                               "atr_hsr")
-    downstream = read_survey(ATR_SURVEYS / "survey-DownstreamDOWNSTREAM.tfs",
+    downstream = read_survey(ATR_SURVEYS / "survey-GlobalDOWNSTREAM.tfs",
                              "hsr_warm_inj")
     trim(global_line, last=cut_at_exit(global_line, "NINE_END"))
     # Vertical placement of the legacy upstream rings and BtA is a layout assumption.

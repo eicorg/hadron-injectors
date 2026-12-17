@@ -125,7 +125,7 @@ elements:
     PatchP: {x_offset: 0.0798571633051566, y_offset: 2.220446049250313e-16, z_offset: 0.0004900809827403386, y_rot: -0.0061368925550877316}
 line:
   - {name: begin, element: bta.begin, id: occ_698}
-  - {name: placement_booster_to_bta, element: placement_booster_to_bta, id: occ_6904}
+  - {name: placement_booster_to_bta, element: placement_booster_to_bta, id: occ_6907}
   - {name: dhf6a1, eic: bta-dh1:1, element: bta.dhf6a1, id: occ_699}
   - {name: dhf6at, eic: bta-t1:1, element: bta.dhf6at, id: occ_700}
   - {name: dhf6a2, eic: bta-dh1:2, element: bta.dhf6a2, id: occ_701}
@@ -233,5 +233,5 @@ line:
   - {name: l20sptm1, eic: bta-dh63, element: bta.l20sptm1, id: occ_803}
   - {name: dhl20t, eic: bta-t63, element: bta.dhl20t, id: occ_804}
   - {name: l20sptm2, eic: bta-dh64, element: bta.l20sptm2, id: occ_805}
-  - {name: placement_bta_to_ags, element: placement_bta_to_ags, id: occ_6906}
-  - {name: bta_to_ags, element: fork, fork: {to: ags, at: bta_l20_projected, side: exit}, id: occ_6907}
+  - {name: placement_bta_to_ags, element: placement_bta_to_ags, id: occ_6909}
+  - {name: bta_to_ags, element: fork, fork: {to: ags, at: bta_l20_projected, side: exit}, id: occ_6910}
