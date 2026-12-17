@@ -1,0 +1,54 @@
+# Branch rfq_mebt_dtl of proton_injector_to_hsr: its element definitions, then its line in beam order.
+# Units SI, angles in rad, strengths normalized (PALS conventions, ADR 0001), or fields (Bn1,
+# Bsol) where a line's momentum along it comes from tracking its beam (ADR 0012).
+# Elements are referred to by name. `eic` is the element's EIC name, from the rules in
+# naming.yaml; `eicvibe build` keeps it current (to choose a name, add it to naming.yaml's
+# names). Keep each occurrence's `id` (drifts have none: they go by name): it is its
+# identity for devices, settings and history. A new occurrence may leave it out; it then
+# gets an id derived from its name.
+branch: rfq_mebt_dtl
+kind: linac
+elements:
+  rfq_mebt_dtl.begin: {kind: BeginningEle, FloorP: {x: 31305.208392821052, y: 1.7113629999999997, z: 29854.980316868456, theta: -0.694873712129312}}
+  rfq_mebt_dtl.rfq_vane_span: {kind: RFCavity, length: 1.6189}
+  rfq_mebt_dtl.mebt_nominal_span: {kind: Drift, length: 0.7000000000000002}
+  rfq_mebt_dtl.dtl_drift_before_tank1: {kind: Drift, length: 0.22100000000000097}
+  rfq_mebt_dtl.dtl_tank1: {kind: RFCavity, length: 7.446}
+  rfq_mebt_dtl.dtl_drift_before_tank2: {kind: Drift, length: 0.5999999999999979}
+  rfq_mebt_dtl.dtl_tank2: {kind: RFCavity, length: 19.018}
+  rfq_mebt_dtl.dtl_drift_before_tank3: {kind: Drift, length: 0.7499999999999964}
+  rfq_mebt_dtl.dtl_tank3: {kind: RFCavity, length: 16.527}
+  rfq_mebt_dtl.dtl_drift_before_tank4: {kind: Drift, length: 1.0000000000000142}
+  rfq_mebt_dtl.dtl_tank4: {kind: RFCavity, length: 16.683999999999997}
+  rfq_mebt_dtl.dtl_drift_before_tank5: {kind: Drift, length: 0.9999999999999858}
+  rfq_mebt_dtl.dtl_tank5: {kind: RFCavity, length: 15.585999999999999}
+  rfq_mebt_dtl.dtl_drift_before_tank6: {kind: Drift, length: 1.0000000000000142}
+  rfq_mebt_dtl.dtl_tank6: {kind: RFCavity, length: 15.546999999999997}
+  rfq_mebt_dtl.dtl_drift_before_tank7: {kind: Drift, length: 0.9999999999999858}
+  rfq_mebt_dtl.dtl_tank7: {kind: RFCavity, length: 15.831000000000003}
+  rfq_mebt_dtl.dtl_drift_before_tank8: {kind: Drift, length: 1.0000000000000142}
+  rfq_mebt_dtl.dtl_tank8: {kind: RFCavity, length: 15.879000000000005}
+  rfq_mebt_dtl.dtl_tank9: {kind: RFCavity, length: 15.73599999999999}
+  fork: {kind: Fork}
+line:
+  - {name: begin, element: rfq_mebt_dtl.begin, id: occ_1}
+  - {name: rfq_vane_span, eic: rfqmebtdtl-cav2, element: rfq_mebt_dtl.rfq_vane_span, id: occ_2}
+  - {name: mebt_nominal_span, eic: rfqmebtdtl-dt2, element: rfq_mebt_dtl.mebt_nominal_span}
+  - {name: dtl_drift_before_tank1, eic: rfqmebtdtl-dt3, element: rfq_mebt_dtl.dtl_drift_before_tank1}
+  - {name: dtl_tank1, eic: rfqmebtdtl-cav10, element: rfq_mebt_dtl.dtl_tank1, id: occ_5}
+  - {name: dtl_drift_before_tank2, eic: rfqmebtdtl-dt11, element: rfq_mebt_dtl.dtl_drift_before_tank2}
+  - {name: dtl_tank2, eic: rfqmebtdtl-cav30, element: rfq_mebt_dtl.dtl_tank2, id: occ_7}
+  - {name: dtl_drift_before_tank3, eic: rfqmebtdtl-dt30, element: rfq_mebt_dtl.dtl_drift_before_tank3}
+  - {name: dtl_tank3, eic: rfqmebtdtl-cav47, element: rfq_mebt_dtl.dtl_tank3, id: occ_9}
+  - {name: dtl_drift_before_tank4, eic: rfqmebtdtl-dt48, element: rfq_mebt_dtl.dtl_drift_before_tank4}
+  - {name: dtl_tank4, eic: rfqmebtdtl-cav65, element: rfq_mebt_dtl.dtl_tank4, id: occ_11}
+  - {name: dtl_drift_before_tank5, eic: rfqmebtdtl-dt66, element: rfq_mebt_dtl.dtl_drift_before_tank5}
+  - {name: dtl_tank5, eic: rfqmebtdtl-cav81, element: rfq_mebt_dtl.dtl_tank5, id: occ_13}
+  - {name: dtl_drift_before_tank6, eic: rfqmebtdtl-dt82, element: rfq_mebt_dtl.dtl_drift_before_tank6}
+  - {name: dtl_tank6, eic: rfqmebtdtl-cav98, element: rfq_mebt_dtl.dtl_tank6, id: occ_15}
+  - {name: dtl_drift_before_tank7, eic: rfqmebtdtl-dt99, element: rfq_mebt_dtl.dtl_drift_before_tank7}
+  - {name: dtl_tank7, eic: rfqmebtdtl-cav115, element: rfq_mebt_dtl.dtl_tank7, id: occ_17}
+  - {name: dtl_drift_before_tank8, eic: rfqmebtdtl-dt116, element: rfq_mebt_dtl.dtl_drift_before_tank8}
+  - {name: dtl_tank8, eic: rfqmebtdtl-cav131, element: rfq_mebt_dtl.dtl_tank8, id: occ_19}
+  - {name: dtl_tank9, eic: rfqmebtdtl-cav147, element: rfq_mebt_dtl.dtl_tank9, id: occ_20}
+  - {name: rfq_mebt_dtl_to_hebt, element: fork, fork: {to: hebt}, id: occ_6934}

@@ -1,0 +1,1115 @@
+# Branch booster of proton_injector_to_hsr: its element definitions, then its line in beam order.
+# Units SI, angles in rad, strengths normalized (PALS conventions, ADR 0001), or fields (Bn1,
+# Bsol) where a line's momentum along it comes from tracking its beam (ADR 0012).
+# Elements are referred to by name. `eic` is the element's EIC name, from the rules in
+# naming.yaml; `eicvibe build` keeps it current (to choose a name, add it to naming.yaml's
+# names). Keep each occurrence's `id` (drifts have none: they go by name): it is its
+# identity for devices, settings and history. A new occurrence may leave it out; it then
+# gets an id derived from its name.
+branch: booster
+kind: periodic
+elements:
+  booster.begin: {kind: BeginningEle}
+  booster.l028: {kind: Drift, length: 0.276675}
+  booster.ijkdhd1: {kind: Kicker}
+  booster.l030: {kind: Drift, length: 0.293725}
+  booster.dvcd1: {kind: Kicker}
+  booster.l007: {kind: Drift, length: 0.0696}
+  booster.svd1: {kind: Sextupole, length: 0.1}
+  booster.l014: {kind: Drift, length: 0.13805}
+  booster.puevd1: {kind: Instrument}
+  booster.l011: {kind: Drift, length: 0.10928816278719998}
+  booster.qvd1: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029: {kind: Drift, length: 0.2873381627872}
+  booster.dhd1t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhd1z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057: {kind: Drift, length: 0.5704}
+  booster.dhcd2: {kind: Kicker}
+  booster.l007.2: {kind: Drift, length: 0.0696}
+  booster.shd2: {kind: Sextupole, length: 0.1}
+  booster.l014.2: {kind: Drift, length: 0.13805}
+  booster.puehd2: {kind: Instrument}
+  booster.l012: {kind: Drift, length: 0.11511813478119999}
+  booster.qhd2: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031: {kind: Drift, length: 0.29316813478119996}
+  booster.dhd2t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhd2z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.2: {kind: Drift, length: 0.5704}
+  booster.dvcd3: {kind: Kicker}
+  booster.l007.3: {kind: Drift, length: 0.0696}
+  booster.svd3: {kind: Sextupole, length: 0.1}
+  booster.l014.3: {kind: Drift, length: 0.13805}
+  booster.puevd3: {kind: Instrument}
+  booster.l011.2: {kind: Drift, length: 0.10928816278719998}
+  booster.qvd3: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.2: {kind: Drift, length: 0.2873381627872}
+  booster.ldh1: {kind: Drift, length: 1.5}
+  booster.ipmv: {kind: Marker}
+  booster.ldh2: {kind: Drift, length: 0.32}
+  booster.ipmsk: {kind: Marker}
+  booster.ldh3: {kind: Drift, length: 0.32}
+  booster.ipmh: {kind: Marker}
+  booster.sptmd3: {kind: Marker}
+  booster.ldh4: {kind: Drift, length: 0.27999999999999986}
+  booster.l057.3: {kind: Drift, length: 0.5704}
+  booster.dhcd4: {kind: Kicker}
+  booster.l007.4: {kind: Drift, length: 0.0696}
+  booster.shd4: {kind: Sextupole, length: 0.1}
+  booster.l014.4: {kind: Drift, length: 0.13805}
+  booster.puehd4: {kind: Instrument}
+  booster.l012.2: {kind: Drift, length: 0.11511813478119999}
+  booster.qhd4: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.2: {kind: Drift, length: 0.29316813478119996}
+  booster.dhd4t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhd4z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.4: {kind: Drift, length: 0.5704}
+  booster.dvcd5: {kind: Kicker}
+  booster.l007.5: {kind: Drift, length: 0.0696}
+  booster.svd5: {kind: Sextupole, length: 0.1}
+  booster.l014.5: {kind: Drift, length: 0.13805}
+  booster.puevd5: {kind: Instrument}
+  booster.l011.3: {kind: Drift, length: 0.10928816278719998}
+  booster.qvd5: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.3: {kind: Drift, length: 0.2873381627872}
+  booster.dhd5t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhd5z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.5: {kind: Drift, length: 0.5704}
+  booster.dhcd6: {kind: Kicker}
+  booster.l007.6: {kind: Drift, length: 0.0696}
+  booster.shd6: {kind: Sextupole, length: 0.1}
+  booster.l014.6: {kind: Drift, length: 0.13805}
+  booster.puehd6: {kind: Instrument}
+  booster.l012.3: {kind: Drift, length: 0.11511813478119999}
+  booster.qhd6: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.3: {kind: Drift, length: 0.29316813478119996}
+  booster.sptmd6: {kind: Marker}
+  booster.ldhh: {kind: Drift, length: 1.21}
+  booster.ldhh.2: {kind: Drift, length: 1.21}
+  booster.d6ds: {kind: Marker}
+  booster.l057.6: {kind: Drift, length: 0.5704}
+  booster.dvcd7: {kind: Kicker}
+  booster.l007.7: {kind: Drift, length: 0.0696}
+  booster.svd7: {kind: Sextupole, length: 0.1}
+  booster.l014.7: {kind: Drift, length: 0.13805}
+  booster.puevd7: {kind: Instrument}
+  booster.l011.4: {kind: Drift, length: 0.10928816278719998}
+  booster.qvd7: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.4: {kind: Drift, length: 0.2873381627872}
+  booster.dhd7t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhd7z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.7: {kind: Drift, length: 0.5704}
+  booster.dhcd8: {kind: Kicker}
+  booster.l007.8: {kind: Drift, length: 0.0696}
+  booster.shd8: {kind: Sextupole, length: 0.1}
+  booster.l014.8: {kind: Drift, length: 0.13805}
+  booster.puehd8: {kind: Instrument}
+  booster.l012.4: {kind: Drift, length: 0.11511813478119999}
+  booster.qhd8: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.4: {kind: Drift, length: 0.29316813478119996}
+  booster.dhd8t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhd8z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.8: {kind: Drift, length: 0.5704}
+  booster.dvce1: {kind: Kicker}
+  booster.l007.9: {kind: Drift, length: 0.0696}
+  booster.sve1: {kind: Sextupole, length: 0.1}
+  booster.l014.9: {kind: Drift, length: 0.13805}
+  booster.pueve1: {kind: Instrument}
+  booster.l011.5: {kind: Drift, length: 0.10928816278719998}
+  booster.qve1: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.5: {kind: Drift, length: 0.2873381627872}
+  booster.dhe1t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhe1z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.9: {kind: Drift, length: 0.5704}
+  booster.dhce2: {kind: Kicker}
+  booster.l007.10: {kind: Drift, length: 0.0696}
+  booster.she2: {kind: Sextupole, length: 0.1}
+  booster.l014.10: {kind: Drift, length: 0.13805}
+  booster.puehe2: {kind: Instrument}
+  booster.l012.5: {kind: Drift, length: 0.11511813478119999}
+  booster.qhe2: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.5: {kind: Drift, length: 0.29316813478119996}
+  booster.dhe2t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhe2z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.10: {kind: Drift, length: 0.5704}
+  booster.dvce3: {kind: Kicker}
+  booster.l007.11: {kind: Drift, length: 0.0696}
+  booster.sve3: {kind: Sextupole, length: 0.1}
+  booster.l014.11: {kind: Drift, length: 0.13805}
+  booster.pueve3: {kind: Instrument}
+  booster.l011.6: {kind: Drift, length: 0.10928816278719998}
+  booster.qve3: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.6: {kind: Drift, length: 0.2873381627872}
+  booster.ldh: {kind: Drift, length: 2.42}
+  booster.l057.11: {kind: Drift, length: 0.5704}
+  booster.dhce4: {kind: Kicker}
+  booster.l007.12: {kind: Drift, length: 0.0696}
+  booster.she4: {kind: Sextupole, length: 0.1}
+  booster.l014.12: {kind: Drift, length: 0.13805}
+  booster.puehe4: {kind: Instrument}
+  booster.l012.6: {kind: Drift, length: 0.11511813478119999}
+  booster.qhe4: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.6: {kind: Drift, length: 0.29316813478119996}
+  booster.dhe4t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhe4z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.12: {kind: Drift, length: 0.5704}
+  booster.dvce5: {kind: Kicker}
+  booster.l007.13: {kind: Drift, length: 0.0696}
+  booster.sve5: {kind: Sextupole, length: 0.1}
+  booster.l014.13: {kind: Drift, length: 0.13805}
+  booster.pueve5: {kind: Instrument}
+  booster.l011.7: {kind: Drift, length: 0.10928816278719998}
+  booster.qve5: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.7: {kind: Drift, length: 0.2873381627872}
+  booster.dhe5t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhe5z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.13: {kind: Drift, length: 0.5704}
+  booster.dhce6: {kind: Kicker}
+  booster.l007.14: {kind: Drift, length: 0.0696}
+  booster.she6: {kind: Sextupole, length: 0.1}
+  booster.l014.14: {kind: Drift, length: 0.13805}
+  booster.puehe6: {kind: Instrument}
+  booster.l012.7: {kind: Drift, length: 0.11511813478119999}
+  booster.qhe6: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.7: {kind: Drift, length: 0.29316813478119996}
+  booster.ldh.2: {kind: Drift, length: 2.42}
+  booster.l057.14: {kind: Drift, length: 0.5704}
+  booster.dvce7: {kind: Kicker}
+  booster.l007.15: {kind: Drift, length: 0.0696}
+  booster.sve7: {kind: Sextupole, length: 0.1}
+  booster.l014.15: {kind: Drift, length: 0.13805}
+  booster.pueve7: {kind: Instrument}
+  booster.l011.8: {kind: Drift, length: 0.10928816278719998}
+  booster.qve7: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.8: {kind: Drift, length: 0.2873381627872}
+  booster.dhe7t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhe7z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.15: {kind: Drift, length: 0.5704}
+  booster.dhce8: {kind: Kicker}
+  booster.l007.16: {kind: Drift, length: 0.0696}
+  booster.she8: {kind: Sextupole, length: 0.1}
+  booster.l014.16: {kind: Drift, length: 0.13805}
+  booster.puehe8: {kind: Instrument}
+  booster.l012.8: {kind: Drift, length: 0.11511813478119999}
+  booster.qhe8: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.8: {kind: Drift, length: 0.29316813478119996}
+  booster.dhe8t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhe8z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.16: {kind: Drift, length: 0.5704}
+  booster.dvcf1: {kind: Kicker}
+  booster.l007.17: {kind: Drift, length: 0.0696}
+  booster.svf1: {kind: Sextupole, length: 0.1}
+  booster.l014.17: {kind: Drift, length: 0.13805}
+  booster.puevf1: {kind: Instrument}
+  booster.l011.9: {kind: Drift, length: 0.10928816278719998}
+  booster.qvf1: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.9: {kind: Drift, length: 0.2873381627872}
+  booster.dhf1t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhf1z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.17: {kind: Drift, length: 0.5704}
+  booster.dhcf2: {kind: Kicker}
+  booster.l007.18: {kind: Drift, length: 0.0696}
+  booster.shf2: {kind: Sextupole, length: 0.1}
+  booster.l014.18: {kind: Drift, length: 0.13805}
+  booster.puehf2: {kind: Instrument}
+  booster.l012.9: {kind: Drift, length: 0.11511813478119999}
+  booster.qhf2: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.9: {kind: Drift, length: 0.29316813478119996}
+  booster.dhf2t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhf2z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.18: {kind: Drift, length: 0.5704}
+  booster.dvcf3: {kind: Kicker}
+  booster.l007.19: {kind: Drift, length: 0.0696}
+  booster.svf3: {kind: Sextupole, length: 0.1}
+  booster.l014.19: {kind: Drift, length: 0.13805}
+  booster.puevf3: {kind: Instrument}
+  booster.l011.10: {kind: Drift, length: 0.10928816278719998}
+  booster.qvf3: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.10: {kind: Drift, length: 0.2873381627872}
+  booster.lek1: {kind: Drift, length: 0.4031}
+  booster.x1dhf3: {kind: Kicker}
+  booster.lek2: {kind: Drift, length: 0.6096}
+  booster.x2dhf3: {kind: Kicker}
+  booster.lek3: {kind: Drift, length: 0.5004}
+  booster.x3dhf3: {kind: Kicker}
+  booster.lek4: {kind: Drift, length: 0.5391}
+  booster.x4dhf3: {kind: Kicker}
+  booster.lek5: {kind: Drift, length: 0.3678}
+  booster.l057.19: {kind: Drift, length: 0.5704}
+  booster.dhcf4: {kind: Kicker}
+  booster.l007.20: {kind: Drift, length: 0.0696}
+  booster.shf4: {kind: Sextupole, length: 0.1}
+  booster.l014.20: {kind: Drift, length: 0.13805}
+  booster.puehf4: {kind: Instrument}
+  booster.l012.10: {kind: Drift, length: 0.11511813478119999}
+  booster.qhf4: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.10: {kind: Drift, length: 0.29316813478119996}
+  booster.dhf4t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhf4z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.20: {kind: Drift, length: 0.5704}
+  booster.dvcf5: {kind: Kicker}
+  booster.l007.21: {kind: Drift, length: 0.0696}
+  booster.svf5: {kind: Sextupole, length: 0.1}
+  booster.l014.21: {kind: Drift, length: 0.13805}
+  booster.puevf5: {kind: Instrument}
+  booster.l011.11: {kind: Drift, length: 0.10928816278719998}
+  booster.qvf5: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.11: {kind: Drift, length: 0.2873381627872}
+  booster.dhf5t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhf5z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.21: {kind: Drift, length: 0.5704}
+  booster.dhcf6: {kind: Kicker}
+  booster.l007.22: {kind: Drift, length: 0.0696}
+  booster.shf6: {kind: Sextupole, length: 0.1}
+  booster.l014.22: {kind: Drift, length: 0.13805}
+  booster.puehf6: {kind: Instrument}
+  booster.l012.11: {kind: Drift, length: 0.11511813478119999}
+  booster.qhf6: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.11: {kind: Drift, length: 0.29316813478119996}
+  booster.sptmf6: {kind: Marker}
+  booster.ldh.3: {kind: Drift, length: 2.42}
+  booster.l057.22: {kind: Drift, length: 0.5704}
+  booster.dvcf7: {kind: Kicker}
+  booster.l007.23: {kind: Drift, length: 0.0696}
+  booster.svf7: {kind: Sextupole, length: 0.1}
+  booster.l014.23: {kind: Drift, length: 0.13805}
+  booster.puevf7: {kind: Instrument}
+  booster.l011.12: {kind: Drift, length: 0.10928816278719998}
+  booster.qvf7: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.12: {kind: Drift, length: 0.2873381627872}
+  booster.dhf7t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhf7z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.23: {kind: Drift, length: 0.5704}
+  booster.dhcf8: {kind: Kicker}
+  booster.l007.24: {kind: Drift, length: 0.0696}
+  booster.shf8: {kind: Sextupole, length: 0.1}
+  booster.l014.24: {kind: Drift, length: 0.13805}
+  booster.puehf8: {kind: Instrument}
+  booster.l012.12: {kind: Drift, length: 0.11511813478119999}
+  booster.qhf8: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.12: {kind: Drift, length: 0.29316813478119996}
+  booster.dhf8t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhf8z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.24: {kind: Drift, length: 0.5704}
+  booster.dvca1: {kind: Kicker}
+  booster.l007.25: {kind: Drift, length: 0.0696}
+  booster.sva1: {kind: Sextupole, length: 0.1}
+  booster.l014.25: {kind: Drift, length: 0.13805}
+  booster.pueva1: {kind: Instrument}
+  booster.l011.13: {kind: Drift, length: 0.10928816278719998}
+  booster.qva1: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.13: {kind: Drift, length: 0.2873381627872}
+  booster.dha1t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dha1z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.25: {kind: Drift, length: 0.5704}
+  booster.dhca2: {kind: Kicker}
+  booster.l007.26: {kind: Drift, length: 0.0696}
+  booster.sha2: {kind: Sextupole, length: 0.1}
+  booster.l014.26: {kind: Drift, length: 0.13805}
+  booster.pueha2: {kind: Instrument}
+  booster.l012.13: {kind: Drift, length: 0.11511813478119999}
+  booster.qha2: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.13: {kind: Drift, length: 0.29316813478119996}
+  booster.dha2t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dha2z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.26: {kind: Drift, length: 0.5704}
+  booster.dvca3: {kind: Kicker}
+  booster.l007.27: {kind: Drift, length: 0.0696}
+  booster.sva3: {kind: Sextupole, length: 0.1}
+  booster.l014.27: {kind: Drift, length: 0.13805}
+  booster.pueva3: {kind: Instrument}
+  booster.l011.14: {kind: Drift, length: 0.10928816278719998}
+  booster.qva3: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.14: {kind: Drift, length: 0.2873381627872}
+  booster.ldhh.3: {kind: Drift, length: 1.21}
+  booster.cavity: {kind: Marker}
+  booster.ldhh.4: {kind: Drift, length: 1.21}
+  booster.l057.27: {kind: Drift, length: 0.5704}
+  booster.dhca4: {kind: Kicker}
+  booster.l007.28: {kind: Drift, length: 0.0696}
+  booster.sha4: {kind: Sextupole, length: 0.1}
+  booster.l014.28: {kind: Drift, length: 0.13805}
+  booster.pueha4: {kind: Instrument}
+  booster.l012.14: {kind: Drift, length: 0.11511813478119999}
+  booster.qha4: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.14: {kind: Drift, length: 0.29316813478119996}
+  booster.dha4t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dha4z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.28: {kind: Drift, length: 0.5704}
+  booster.dvca5: {kind: Kicker}
+  booster.l007.29: {kind: Drift, length: 0.0696}
+  booster.sva5: {kind: Sextupole, length: 0.1}
+  booster.l014.29: {kind: Drift, length: 0.13805}
+  booster.pueva5: {kind: Instrument}
+  booster.l011.15: {kind: Drift, length: 0.10928816278719998}
+  booster.qva5: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.15: {kind: Drift, length: 0.2873381627872}
+  booster.dha5t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dha5z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.29: {kind: Drift, length: 0.5704}
+  booster.dhca6: {kind: Kicker}
+  booster.l007.30: {kind: Drift, length: 0.0696}
+  booster.sha6: {kind: Sextupole, length: 0.1}
+  booster.l014.30: {kind: Drift, length: 0.13805}
+  booster.pueha6: {kind: Instrument}
+  booster.l012.15: {kind: Drift, length: 0.11511813478119999}
+  booster.qha6: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.15: {kind: Drift, length: 0.29316813478119996}
+  booster.ldh.4: {kind: Drift, length: 2.42}
+  booster.l057.30: {kind: Drift, length: 0.5704}
+  booster.dvca7: {kind: Kicker}
+  booster.l007.31: {kind: Drift, length: 0.0696}
+  booster.sva7: {kind: Sextupole, length: 0.1}
+  booster.l014.31: {kind: Drift, length: 0.13805}
+  booster.pueva7: {kind: Instrument}
+  booster.l011.16: {kind: Drift, length: 0.10928816278719998}
+  booster.qva7: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.16: {kind: Drift, length: 0.2873381627872}
+  booster.dha7t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dha7z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.31: {kind: Drift, length: 0.5704}
+  booster.dhca8: {kind: Kicker}
+  booster.l007.32: {kind: Drift, length: 0.0696}
+  booster.sha8: {kind: Sextupole, length: 0.1}
+  booster.l014.32: {kind: Drift, length: 0.13805}
+  booster.pueha8: {kind: Instrument}
+  booster.l012.16: {kind: Drift, length: 0.11511813478119999}
+  booster.qha8: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.16: {kind: Drift, length: 0.29316813478119996}
+  booster.dha8t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dha8z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.32: {kind: Drift, length: 0.5704}
+  booster.dvcb1: {kind: Kicker}
+  booster.l007.33: {kind: Drift, length: 0.0696}
+  booster.svb1: {kind: Sextupole, length: 0.1}
+  booster.l014.33: {kind: Drift, length: 0.13805}
+  booster.puevb1: {kind: Instrument}
+  booster.l011.17: {kind: Drift, length: 0.10928816278719998}
+  booster.qvb1: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.17: {kind: Drift, length: 0.2873381627872}
+  booster.dhb1t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhb1z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.33: {kind: Drift, length: 0.5704}
+  booster.dhcb2: {kind: Kicker}
+  booster.l007.34: {kind: Drift, length: 0.0696}
+  booster.shb2: {kind: Sextupole, length: 0.1}
+  booster.l014.34: {kind: Drift, length: 0.13805}
+  booster.puehb2: {kind: Instrument}
+  booster.l012.17: {kind: Drift, length: 0.11511813478119999}
+  booster.qhb2: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.17: {kind: Drift, length: 0.29316813478119996}
+  booster.dhb2t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhb2z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.34: {kind: Drift, length: 0.5704}
+  booster.dvcb3: {kind: Kicker}
+  booster.l007.35: {kind: Drift, length: 0.0696}
+  booster.svb3: {kind: Sextupole, length: 0.1}
+  booster.l014.35: {kind: Drift, length: 0.13805}
+  booster.puevb3: {kind: Instrument}
+  booster.l011.18: {kind: Drift, length: 0.10928816278719998}
+  booster.qvb3: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.18: {kind: Drift, length: 0.2873381627872}
+  booster.ldh.5: {kind: Drift, length: 2.42}
+  booster.l057.35: {kind: Drift, length: 0.5704}
+  booster.dhcb4: {kind: Kicker}
+  booster.l007.36: {kind: Drift, length: 0.0696}
+  booster.shb4: {kind: Sextupole, length: 0.1}
+  booster.l014.36: {kind: Drift, length: 0.13805}
+  booster.puehb4: {kind: Instrument}
+  booster.l012.18: {kind: Drift, length: 0.11511813478119999}
+  booster.qhb4: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.18: {kind: Drift, length: 0.29316813478119996}
+  booster.dhb4t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhb4z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.36: {kind: Drift, length: 0.5704}
+  booster.dvcb5: {kind: Kicker}
+  booster.l007.37: {kind: Drift, length: 0.0696}
+  booster.svb5: {kind: Sextupole, length: 0.1}
+  booster.l014.37: {kind: Drift, length: 0.13805}
+  booster.puevb5: {kind: Instrument}
+  booster.l011.19: {kind: Drift, length: 0.10928816278719998}
+  booster.qvb5: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.19: {kind: Drift, length: 0.2873381627872}
+  booster.dhb5t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhb5z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.37: {kind: Drift, length: 0.5704}
+  booster.dhcb6: {kind: Kicker}
+  booster.l007.38: {kind: Drift, length: 0.0696}
+  booster.shb6: {kind: Sextupole, length: 0.1}
+  booster.l014.38: {kind: Drift, length: 0.13805}
+  booster.puehb6: {kind: Instrument}
+  booster.l012.19: {kind: Drift, length: 0.11511813478119999}
+  booster.qhb6: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.19: {kind: Drift, length: 0.29316813478119996}
+  booster.ldhh.5: {kind: Drift, length: 1.21}
+  booster.sptmb6: {kind: Marker}
+  booster.ldhh.6: {kind: Drift, length: 1.21}
+  booster.l057.38: {kind: Drift, length: 0.5704}
+  booster.dvcb7: {kind: Kicker}
+  booster.l007.39: {kind: Drift, length: 0.0696}
+  booster.svb7: {kind: Sextupole, length: 0.1}
+  booster.l014.39: {kind: Drift, length: 0.13805}
+  booster.puevb7: {kind: Instrument}
+  booster.l011.20: {kind: Drift, length: 0.10928816278719998}
+  booster.qvb7: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.20: {kind: Drift, length: 0.2873381627872}
+  booster.dhb7t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhb7z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.39: {kind: Drift, length: 0.5704}
+  booster.dhcb8: {kind: Kicker}
+  booster.l007.40: {kind: Drift, length: 0.0696}
+  booster.shb8: {kind: Sextupole, length: 0.1}
+  booster.l014.40: {kind: Drift, length: 0.13805}
+  booster.puehb8: {kind: Instrument}
+  booster.l012.20: {kind: Drift, length: 0.11511813478119999}
+  booster.qhb8: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.20: {kind: Drift, length: 0.29316813478119996}
+  booster.dhb8t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhb8z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l028.2: {kind: Drift, length: 0.276675}
+  booster.ijkdhc1: {kind: Kicker}
+  booster.l030.2: {kind: Drift, length: 0.293725}
+  booster.dvcc1: {kind: Kicker}
+  booster.l007.41: {kind: Drift, length: 0.0696}
+  booster.svc1: {kind: Sextupole, length: 0.1}
+  booster.l014.41: {kind: Drift, length: 0.13805}
+  booster.puevc1: {kind: Instrument}
+  booster.l011.21: {kind: Drift, length: 0.10928816278719998}
+  booster.qvc1: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.21: {kind: Drift, length: 0.2873381627872}
+  booster.dhc1t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhc1z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.40: {kind: Drift, length: 0.5704}
+  booster.dhcc2: {kind: Kicker}
+  booster.l007.42: {kind: Drift, length: 0.0696}
+  booster.shc2: {kind: Sextupole, length: 0.1}
+  booster.l014.42: {kind: Drift, length: 0.13805}
+  booster.puehc2: {kind: Instrument}
+  booster.l012.21: {kind: Drift, length: 0.11511813478119999}
+  booster.qhc2: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.21: {kind: Drift, length: 0.29316813478119996}
+  booster.dhc2t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhc2z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.41: {kind: Drift, length: 0.5704}
+  booster.dvcc3: {kind: Kicker}
+  booster.l007.43: {kind: Drift, length: 0.0696}
+  booster.svc3: {kind: Sextupole, length: 0.1}
+  booster.l014.43: {kind: Drift, length: 0.13805}
+  booster.puevc3: {kind: Instrument}
+  booster.l011.22: {kind: Drift, length: 0.10928816278719998}
+  booster.qvc3: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l032: {kind: Drift, length: 0.305784}
+  booster.ijkdhc3: {kind: Kicker}
+  booster.l2757: {kind: Drift, length: 2.756936}
+  booster.sptmc3: {kind: Marker}
+  booster.l0218: {kind: Drift, length: 0.217555}
+  booster.dhcc4: {kind: Kicker}
+  booster.l007.44: {kind: Drift, length: 0.0696}
+  booster.shc4: {kind: Sextupole, length: 0.1}
+  booster.l014.44: {kind: Drift, length: 0.13805}
+  booster.puehc4: {kind: Instrument}
+  booster.l012.22: {kind: Drift, length: 0.11511813478119999}
+  booster.qhc4: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.22: {kind: Drift, length: 0.29316813478119996}
+  booster.dhc4t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhc4z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.42: {kind: Drift, length: 0.5704}
+  booster.dvcc5: {kind: Kicker}
+  booster.l007.45: {kind: Drift, length: 0.0696}
+  booster.svc5: {kind: Sextupole, length: 0.1}
+  booster.l014.45: {kind: Drift, length: 0.13805}
+  booster.puevc5: {kind: Instrument}
+  booster.l011.23: {kind: Drift, length: 0.10928816278719998}
+  booster.qvc5: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.22: {kind: Drift, length: 0.2873381627872}
+  booster.dhc5t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhc5z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l02835: {kind: Drift, length: 0.2835}
+  booster.ijfoil: {kind: Marker}
+  booster.l02869: {kind: Drift, length: 0.2869}
+  booster.dhcc6: {kind: Kicker}
+  booster.l007.46: {kind: Drift, length: 0.0696}
+  booster.shc6: {kind: Sextupole, length: 0.1}
+  booster.l014.46: {kind: Drift, length: 0.13805}
+  booster.puehc6: {kind: Instrument}
+  booster.l012.23: {kind: Drift, length: 0.11511813478119999}
+  booster.qhc6: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.23: {kind: Drift, length: 0.29316813478119996}
+  booster.ldh.6: {kind: Drift, length: 2.42}
+  booster.l028.3: {kind: Drift, length: 0.276675}
+  booster.ijkdhc7: {kind: Kicker}
+  booster.l030.3: {kind: Drift, length: 0.293725}
+  booster.dvcc7: {kind: Kicker}
+  booster.l007.47: {kind: Drift, length: 0.0696}
+  booster.svc7: {kind: Sextupole, length: 0.1}
+  booster.l014.47: {kind: Drift, length: 0.13805}
+  booster.puevc7: {kind: Instrument}
+  booster.l011.24: {kind: Drift, length: 0.10928816278719998}
+  booster.qvc7: {kind: Quadrupole, length: 0.5090736744256}
+  booster.l029.23: {kind: Drift, length: 0.2873381627872}
+  booster.dhc7t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhc7z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.l057.43: {kind: Drift, length: 0.5704}
+  booster.dhcc8: {kind: Kicker}
+  booster.l007.48: {kind: Drift, length: 0.0696}
+  booster.shc8: {kind: Sextupole, length: 0.1}
+  booster.l014.48: {kind: Drift, length: 0.13805}
+  booster.puehc8: {kind: Instrument}
+  booster.l012.24: {kind: Drift, length: 0.11511813478119999}
+  booster.qhc8: {kind: Quadrupole, length: 0.4974137304376}
+  booster.l031.24: {kind: Drift, length: 0.29316813478119996}
+  booster.dhc8t: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.dhc8z: {kind: Bend, length: 1.21, BendP: {angle_ref: 0.0872664625}}
+  booster.booster_end: {kind: Marker}
+line:
+  - {name: begin, element: booster.begin, id: occ_147}
+  - {name: l028, eic: booster-dt0, element: booster.l028}
+  - {name: ijkdhd1, eic: booster-t0, element: booster.ijkdhd1, id: occ_149}
+  - {name: l030, eic: booster-dt1:1, element: booster.l030}
+  - {name: dvcd1, eic: booster-t1, element: booster.dvcd1, id: occ_151}
+  - {name: l007, eic: booster-dt1:2, element: booster.l007}
+  - {name: svd1, eic: booster-sx1, element: booster.svd1, id: occ_153}
+  - {name: l014, eic: booster-dt1:3, element: booster.l014}
+  - {name: puevd1, eic: booster-b1, element: booster.puevd1, id: occ_155}
+  - {name: l011, eic: booster-dt1:4, element: booster.l011}
+  - {name: qvd1, eic: booster-q1, element: booster.qvd1, id: occ_157}
+  - {name: l029, eic: booster-dt2, element: booster.l029}
+  - {name: dhd1t, eic: booster-dh3, element: booster.dhd1t, id: occ_159}
+  - {name: dhd1z, eic: booster-dh4, element: booster.dhd1z, id: occ_160}
+  - {name: l057, eic: booster-dt5:1, element: booster.l057}
+  - {name: dhcd2, eic: booster-t5, element: booster.dhcd2, id: occ_162}
+  - {name: l007.2, eic: booster-dt5:2, element: booster.l007.2}
+  - {name: shd2, eic: booster-sx5, element: booster.shd2, id: occ_164}
+  - {name: l014.2, eic: booster-dt5:3, element: booster.l014.2}
+  - {name: puehd2, eic: booster-b5, element: booster.puehd2, id: occ_166}
+  - {name: l012, eic: booster-dt5:4, element: booster.l012}
+  - {name: qhd2, eic: booster-q6, element: booster.qhd2, id: occ_168}
+  - {name: l031, eic: booster-dt6, element: booster.l031}
+  - {name: dhd2t, eic: booster-dh7, element: booster.dhd2t, id: occ_170}
+  - {name: dhd2z, eic: booster-dh8, element: booster.dhd2z, id: occ_171}
+  - {name: l057.2, eic: booster-dt9:1, element: booster.l057.2}
+  - {name: dvcd3, eic: booster-t9, element: booster.dvcd3, id: occ_173}
+  - {name: l007.3, eic: booster-dt9:2, element: booster.l007.3}
+  - {name: svd3, eic: booster-sx9, element: booster.svd3, id: occ_175}
+  - {name: l014.3, eic: booster-dt9:3, element: booster.l014.3}
+  - {name: puevd3, eic: booster-b9, element: booster.puevd3, id: occ_177}
+  - {name: l011.2, eic: booster-dt9:4, element: booster.l011.2}
+  - {name: qvd3, eic: booster-q10, element: booster.qvd3, id: occ_179}
+  - {name: l029.2, eic: booster-dt10, element: booster.l029.2}
+  - {name: ldh1, eic: booster-dt12:1, element: booster.ldh1}
+  - {name: ipmv, eic: booster-mark12:1, element: booster.ipmv, id: occ_182}
+  - {name: ldh2, eic: booster-dt12:2, element: booster.ldh2}
+  - {name: ipmsk, eic: booster-mark12:2, element: booster.ipmsk, id: occ_184}
+  - {name: ldh3, eic: booster-dt12:3, element: booster.ldh3}
+  - {name: ipmh, eic: booster-mark12:3, element: booster.ipmh, id: occ_186}
+  - {name: sptmd3, eic: booster-mark12:4, element: booster.sptmd3, id: occ_187}
+  - {name: ldh4, eic: booster-dt13:1, element: booster.ldh4}
+  - {name: l057.3, eic: booster-dt13:2, element: booster.l057.3}
+  - {name: dhcd4, eic: booster-t13, element: booster.dhcd4, id: occ_190}
+  - {name: l007.4, eic: booster-dt13:3, element: booster.l007.4}
+  - {name: shd4, eic: booster-sx13, element: booster.shd4, id: occ_192}
+  - {name: l014.4, eic: booster-dt13:4, element: booster.l014.4}
+  - {name: puehd4, eic: booster-b13, element: booster.puehd4, id: occ_194}
+  - {name: l012.2, eic: booster-dt14:1, element: booster.l012.2}
+  - {name: qhd4, eic: booster-q14, element: booster.qhd4, id: occ_196}
+  - {name: l031.2, eic: booster-dt14:2, element: booster.l031.2}
+  - {name: dhd4t, eic: booster-dh16, element: booster.dhd4t, id: occ_198}
+  - {name: dhd4z, eic: booster-dh17, element: booster.dhd4z, id: occ_199}
+  - {name: l057.4, eic: booster-dt17:1, element: booster.l057.4}
+  - {name: dvcd5, eic: booster-t17, element: booster.dvcd5, id: occ_201}
+  - {name: l007.5, eic: booster-dt17:2, element: booster.l007.5}
+  - {name: svd5, eic: booster-sx18, element: booster.svd5, id: occ_203}
+  - {name: l014.5, eic: booster-dt18:1, element: booster.l014.5}
+  - {name: puevd5, eic: booster-b18, element: booster.puevd5, id: occ_205}
+  - {name: l011.3, eic: booster-dt18:2, element: booster.l011.3}
+  - {name: qvd5, eic: booster-q18, element: booster.qvd5, id: occ_207}
+  - {name: l029.3, eic: booster-dt19, element: booster.l029.3}
+  - {name: dhd5t, eic: booster-dh20, element: booster.dhd5t, id: occ_209}
+  - {name: dhd5z, eic: booster-dh21, element: booster.dhd5z, id: occ_210}
+  - {name: l057.5, eic: booster-dt22:1, element: booster.l057.5}
+  - {name: dhcd6, eic: booster-t22, element: booster.dhcd6, id: occ_212}
+  - {name: l007.6, eic: booster-dt22:2, element: booster.l007.6}
+  - {name: shd6, eic: booster-sx22, element: booster.shd6, id: occ_214}
+  - {name: l014.6, eic: booster-dt22:3, element: booster.l014.6}
+  - {name: puehd6, eic: booster-b22, element: booster.puehd6, id: occ_216}
+  - {name: l012.3, eic: booster-dt22:4, element: booster.l012.3}
+  - {name: qhd6, eic: booster-q23, element: booster.qhd6, id: occ_218}
+  - {name: l031.3, eic: booster-dt23, element: booster.l031.3}
+  - {name: sptmd6, eic: booster-mark23, element: booster.sptmd6, id: occ_220}
+  - {name: ldhh, eic: booster-dt24, element: booster.ldhh}
+  - {name: ldhh.2, eic: booster-dt25, element: booster.ldhh.2}
+  - {name: d6ds, eic: booster-mark25, element: booster.d6ds, id: occ_223}
+  - {name: l057.6, eic: booster-dt26:1, element: booster.l057.6}
+  - {name: dvcd7, eic: booster-t26, element: booster.dvcd7, id: occ_225}
+  - {name: l007.7, eic: booster-dt26:2, element: booster.l007.7}
+  - {name: svd7, eic: booster-sx26, element: booster.svd7, id: occ_227}
+  - {name: l014.7, eic: booster-dt26:3, element: booster.l014.7}
+  - {name: puevd7, eic: booster-b26, element: booster.puevd7, id: occ_229}
+  - {name: l011.4, eic: booster-dt26:4, element: booster.l011.4}
+  - {name: qvd7, eic: booster-q27, element: booster.qvd7, id: occ_231}
+  - {name: l029.4, eic: booster-dt27, element: booster.l029.4}
+  - {name: dhd7t, eic: booster-dh28, element: booster.dhd7t, id: occ_233}
+  - {name: dhd7z, eic: booster-dh29, element: booster.dhd7z, id: occ_234}
+  - {name: l057.7, eic: booster-dt30:1, element: booster.l057.7}
+  - {name: dhcd8, eic: booster-t30, element: booster.dhcd8, id: occ_236}
+  - {name: l007.8, eic: booster-dt30:2, element: booster.l007.8}
+  - {name: shd8, eic: booster-sx30, element: booster.shd8, id: occ_238}
+  - {name: l014.8, eic: booster-dt30:3, element: booster.l014.8}
+  - {name: puehd8, eic: booster-b30, element: booster.puehd8, id: occ_240}
+  - {name: l012.4, eic: booster-dt30:4, element: booster.l012.4}
+  - {name: qhd8, eic: booster-q31, element: booster.qhd8, id: occ_242}
+  - {name: l031.4, eic: booster-dt31, element: booster.l031.4}
+  - {name: dhd8t, eic: booster-dh32, element: booster.dhd8t, id: occ_244}
+  - {name: dhd8z, eic: booster-dh34, element: booster.dhd8z, id: occ_245}
+  - {name: l057.8, eic: booster-dt34:1, element: booster.l057.8}
+  - {name: dvce1, eic: booster-t34, element: booster.dvce1, id: occ_247}
+  - {name: l007.9, eic: booster-dt34:2, element: booster.l007.9}
+  - {name: sve1, eic: booster-sx34, element: booster.sve1, id: occ_249}
+  - {name: l014.9, eic: booster-dt35:1, element: booster.l014.9}
+  - {name: pueve1, eic: booster-b35, element: booster.pueve1, id: occ_251}
+  - {name: l011.5, eic: booster-dt35:2, element: booster.l011.5}
+  - {name: qve1, eic: booster-q35, element: booster.qve1, id: occ_253}
+  - {name: l029.5, eic: booster-dt35:3, element: booster.l029.5}
+  - {name: dhe1t, eic: booster-dh37, element: booster.dhe1t, id: occ_255}
+  - {name: dhe1z, eic: booster-dh38, element: booster.dhe1z, id: occ_256}
+  - {name: l057.9, eic: booster-dt38:1, element: booster.l057.9}
+  - {name: dhce2, eic: booster-t38, element: booster.dhce2, id: occ_258}
+  - {name: l007.10, eic: booster-dt38:2, element: booster.l007.10}
+  - {name: she2, eic: booster-sx39, element: booster.she2, id: occ_260}
+  - {name: l014.10, eic: booster-dt39:1, element: booster.l014.10}
+  - {name: puehe2, eic: booster-b39, element: booster.puehe2, id: occ_262}
+  - {name: l012.5, eic: booster-dt39:2, element: booster.l012.5}
+  - {name: qhe2, eic: booster-q39, element: booster.qhe2, id: occ_264}
+  - {name: l031.5, eic: booster-dt40, element: booster.l031.5}
+  - {name: dhe2t, eic: booster-dh41, element: booster.dhe2t, id: occ_266}
+  - {name: dhe2z, eic: booster-dh42, element: booster.dhe2z, id: occ_267}
+  - {name: l057.10, eic: booster-dt43:1, element: booster.l057.10}
+  - {name: dvce3, eic: booster-t43, element: booster.dvce3, id: occ_269}
+  - {name: l007.11, eic: booster-dt43:2, element: booster.l007.11}
+  - {name: sve3, eic: booster-sx43, element: booster.sve3, id: occ_271}
+  - {name: l014.11, eic: booster-dt43:3, element: booster.l014.11}
+  - {name: pueve3, eic: booster-b43, element: booster.pueve3, id: occ_273}
+  - {name: l011.6, eic: booster-dt43:4, element: booster.l011.6}
+  - {name: qve3, eic: booster-q44, element: booster.qve3, id: occ_275}
+  - {name: l029.6, eic: booster-dt44, element: booster.l029.6}
+  - {name: ldh, eic: booster-dt46, element: booster.ldh}
+  - {name: l057.11, eic: booster-dt47:1, element: booster.l057.11}
+  - {name: dhce4, eic: booster-t47, element: booster.dhce4, id: occ_279}
+  - {name: l007.12, eic: booster-dt47:2, element: booster.l007.12}
+  - {name: she4, eic: booster-sx47, element: booster.she4, id: occ_281}
+  - {name: l014.12, eic: booster-dt47:3, element: booster.l014.12}
+  - {name: puehe4, eic: booster-b47, element: booster.puehe4, id: occ_283}
+  - {name: l012.6, eic: booster-dt47:4, element: booster.l012.6}
+  - {name: qhe4, eic: booster-q48, element: booster.qhe4, id: occ_285}
+  - {name: l031.6, eic: booster-dt48, element: booster.l031.6}
+  - {name: dhe4t, eic: booster-dh49, element: booster.dhe4t, id: occ_287}
+  - {name: dhe4z, eic: booster-dh50, element: booster.dhe4z, id: occ_288}
+  - {name: l057.12, eic: booster-dt51:1, element: booster.l057.12}
+  - {name: dvce5, eic: booster-t51, element: booster.dvce5, id: occ_290}
+  - {name: l007.13, eic: booster-dt51:2, element: booster.l007.13}
+  - {name: sve5, eic: booster-sx51, element: booster.sve5, id: occ_292}
+  - {name: l014.13, eic: booster-dt51:3, element: booster.l014.13}
+  - {name: pueve5, eic: booster-b51, element: booster.pueve5, id: occ_294}
+  - {name: l011.7, eic: booster-dt51:4, element: booster.l011.7}
+  - {name: qve5, eic: booster-q52, element: booster.qve5, id: occ_296}
+  - {name: l029.7, eic: booster-dt52, element: booster.l029.7}
+  - {name: dhe5t, eic: booster-dh53, element: booster.dhe5t, id: occ_298}
+  - {name: dhe5z, eic: booster-dh55, element: booster.dhe5z, id: occ_299}
+  - {name: l057.13, eic: booster-dt55:1, element: booster.l057.13}
+  - {name: dhce6, eic: booster-t55, element: booster.dhce6, id: occ_301}
+  - {name: l007.14, eic: booster-dt55:2, element: booster.l007.14}
+  - {name: she6, eic: booster-sx55, element: booster.she6, id: occ_303}
+  - {name: l014.14, eic: booster-dt56:1, element: booster.l014.14}
+  - {name: puehe6, eic: booster-b56, element: booster.puehe6, id: occ_305}
+  - {name: l012.7, eic: booster-dt56:2, element: booster.l012.7}
+  - {name: qhe6, eic: booster-q56, element: booster.qhe6, id: occ_307}
+  - {name: l031.7, eic: booster-dt56:3, element: booster.l031.7}
+  - {name: ldh.2, eic: booster-dt59:1, element: booster.ldh.2}
+  - {name: l057.14, eic: booster-dt59:2, element: booster.l057.14}
+  - {name: dvce7, eic: booster-t59, element: booster.dvce7, id: occ_311}
+  - {name: l007.15, eic: booster-dt59:3, element: booster.l007.15}
+  - {name: sve7, eic: booster-sx60, element: booster.sve7, id: occ_313}
+  - {name: l014.15, eic: booster-dt60:1, element: booster.l014.15}
+  - {name: pueve7, eic: booster-b60, element: booster.pueve7, id: occ_315}
+  - {name: l011.8, eic: booster-dt60:2, element: booster.l011.8}
+  - {name: qve7, eic: booster-q60, element: booster.qve7, id: occ_317}
+  - {name: l029.8, eic: booster-dt61, element: booster.l029.8}
+  - {name: dhe7t, eic: booster-dh62, element: booster.dhe7t, id: occ_319}
+  - {name: dhe7z, eic: booster-dh63, element: booster.dhe7z, id: occ_320}
+  - {name: l057.15, eic: booster-dt64:1, element: booster.l057.15}
+  - {name: dhce8, eic: booster-t64, element: booster.dhce8, id: occ_322}
+  - {name: l007.16, eic: booster-dt64:2, element: booster.l007.16}
+  - {name: she8, eic: booster-sx64, element: booster.she8, id: occ_324}
+  - {name: l014.16, eic: booster-dt64:3, element: booster.l014.16}
+  - {name: puehe8, eic: booster-b64, element: booster.puehe8, id: occ_326}
+  - {name: l012.8, eic: booster-dt64:4, element: booster.l012.8}
+  - {name: qhe8, eic: booster-q65, element: booster.qhe8, id: occ_328}
+  - {name: l031.8, eic: booster-dt65, element: booster.l031.8}
+  - {name: dhe8t, eic: booster-dh66, element: booster.dhe8t, id: occ_330}
+  - {name: dhe8z, eic: booster-dh67, element: booster.dhe8z, id: occ_331}
+  - {name: l057.16, eic: booster-dt68:1, element: booster.l057.16}
+  - {name: dvcf1, eic: booster-t68, element: booster.dvcf1, id: occ_333}
+  - {name: l007.17, eic: booster-dt68:2, element: booster.l007.17}
+  - {name: svf1, eic: booster-sx68, element: booster.svf1, id: occ_335}
+  - {name: l014.17, eic: booster-dt68:3, element: booster.l014.17}
+  - {name: puevf1, eic: booster-b68, element: booster.puevf1, id: occ_337}
+  - {name: l011.9, eic: booster-dt68:4, element: booster.l011.9}
+  - {name: qvf1, eic: booster-q69, element: booster.qvf1, id: occ_339}
+  - {name: l029.9, eic: booster-dt69, element: booster.l029.9}
+  - {name: dhf1t, eic: booster-dh70, element: booster.dhf1t, id: occ_341}
+  - {name: dhf1z, eic: booster-dh71, element: booster.dhf1z, id: occ_342}
+  - {name: l057.17, eic: booster-dt72:1, element: booster.l057.17}
+  - {name: dhcf2, eic: booster-t72, element: booster.dhcf2, id: occ_344}
+  - {name: l007.18, eic: booster-dt72:2, element: booster.l007.18}
+  - {name: shf2, eic: booster-sx72, element: booster.shf2, id: occ_346}
+  - {name: l014.18, eic: booster-dt72:3, element: booster.l014.18}
+  - {name: puehf2, eic: booster-b72, element: booster.puehf2, id: occ_348}
+  - {name: l012.9, eic: booster-dt72:4, element: booster.l012.9}
+  - {name: qhf2, eic: booster-q73, element: booster.qhf2, id: occ_350}
+  - {name: l031.9, eic: booster-dt73, element: booster.l031.9}
+  - {name: dhf2t, eic: booster-dh74, element: booster.dhf2t, id: occ_352}
+  - {name: dhf2z, eic: booster-dh76, element: booster.dhf2z, id: occ_353}
+  - {name: l057.18, eic: booster-dt76:1, element: booster.l057.18}
+  - {name: dvcf3, eic: booster-t76, element: booster.dvcf3, id: occ_355}
+  - {name: l007.19, eic: booster-dt76:2, element: booster.l007.19}
+  - {name: svf3, eic: booster-sx76, element: booster.svf3, id: occ_357}
+  - {name: l014.19, eic: booster-dt77:1, element: booster.l014.19}
+  - {name: puevf3, eic: booster-b77, element: booster.puevf3, id: occ_359}
+  - {name: l011.10, eic: booster-dt77:2, element: booster.l011.10}
+  - {name: qvf3, eic: booster-q77, element: booster.qvf3, id: occ_361}
+  - {name: l029.10, eic: booster-dt77:3, element: booster.l029.10}
+  - {name: lek1, eic: booster-dt78:1, element: booster.lek1}
+  - {name: booster_to_bta, element: fork, fork: {to: bta}, id: occ_6940}
+  - {name: x1dhf3, eic: booster-t78:1, element: booster.x1dhf3, id: occ_364}
+  - {name: lek2, eic: booster-dt78:2, element: booster.lek2}
+  - {name: x2dhf3, eic: booster-t78:2, element: booster.x2dhf3, id: occ_366}
+  - {name: lek3, eic: booster-dt79, element: booster.lek3}
+  - {name: x3dhf3, eic: booster-t79, element: booster.x3dhf3, id: occ_368}
+  - {name: lek4, eic: booster-dt80:1, element: booster.lek4}
+  - {name: x4dhf3, eic: booster-t80:1, element: booster.x4dhf3, id: occ_370}
+  - {name: lek5, eic: booster-dt80:2, element: booster.lek5}
+  - {name: l057.19, eic: booster-dt80:3, element: booster.l057.19}
+  - {name: dhcf4, eic: booster-t80:2, element: booster.dhcf4, id: occ_373}
+  - {name: l007.20, eic: booster-dt81:1, element: booster.l007.20}
+  - {name: shf4, eic: booster-sx81, element: booster.shf4, id: occ_375}
+  - {name: l014.20, eic: booster-dt81:2, element: booster.l014.20}
+  - {name: puehf4, eic: booster-b81, element: booster.puehf4, id: occ_377}
+  - {name: l012.10, eic: booster-dt81:3, element: booster.l012.10}
+  - {name: qhf4, eic: booster-q81, element: booster.qhf4, id: occ_379}
+  - {name: l031.10, eic: booster-dt82, element: booster.l031.10}
+  - {name: dhf4t, eic: booster-dh83, element: booster.dhf4t, id: occ_381}
+  - {name: dhf4z, eic: booster-dh84, element: booster.dhf4z, id: occ_382}
+  - {name: l057.20, eic: booster-dt85:1, element: booster.l057.20}
+  - {name: dvcf5, eic: booster-t85, element: booster.dvcf5, id: occ_384}
+  - {name: l007.21, eic: booster-dt85:2, element: booster.l007.21}
+  - {name: svf5, eic: booster-sx85, element: booster.svf5, id: occ_386}
+  - {name: l014.21, eic: booster-dt85:3, element: booster.l014.21}
+  - {name: puevf5, eic: booster-b85, element: booster.puevf5, id: occ_388}
+  - {name: l011.11, eic: booster-dt85:4, element: booster.l011.11}
+  - {name: qvf5, eic: booster-q86, element: booster.qvf5, id: occ_390}
+  - {name: l029.11, eic: booster-dt86, element: booster.l029.11}
+  - {name: dhf5t, eic: booster-dh87, element: booster.dhf5t, id: occ_392}
+  - {name: dhf5z, eic: booster-dh88, element: booster.dhf5z, id: occ_393}
+  - {name: l057.21, eic: booster-dt89:1, element: booster.l057.21}
+  - {name: dhcf6, eic: booster-t89, element: booster.dhcf6, id: occ_395}
+  - {name: l007.22, eic: booster-dt89:2, element: booster.l007.22}
+  - {name: shf6, eic: booster-sx89, element: booster.shf6, id: occ_397}
+  - {name: l014.22, eic: booster-dt89:3, element: booster.l014.22}
+  - {name: puehf6, eic: booster-b89, element: booster.puehf6, id: occ_399}
+  - {name: l012.11, eic: booster-dt89:4, element: booster.l012.11}
+  - {name: qhf6, eic: booster-q90, element: booster.qhf6, id: occ_401}
+  - {name: l031.11, eic: booster-dt90, element: booster.l031.11}
+  - {name: sptmf6, eic: booster-mark90, element: booster.sptmf6, id: occ_403}
+  - {name: ldh.3, eic: booster-dt92, element: booster.ldh.3}
+  - {name: l057.22, eic: booster-dt93:1, element: booster.l057.22}
+  - {name: dvcf7, eic: booster-t93, element: booster.dvcf7, id: occ_406}
+  - {name: l007.23, eic: booster-dt93:2, element: booster.l007.23}
+  - {name: svf7, eic: booster-sx93, element: booster.svf7, id: occ_408}
+  - {name: l014.23, eic: booster-dt93:3, element: booster.l014.23}
+  - {name: puevf7, eic: booster-b93, element: booster.puevf7, id: occ_410}
+  - {name: l011.12, eic: booster-dt93:4, element: booster.l011.12}
+  - {name: qvf7, eic: booster-q94, element: booster.qvf7, id: occ_412}
+  - {name: l029.12, eic: booster-dt94, element: booster.l029.12}
+  - {name: dhf7t, eic: booster-dh95, element: booster.dhf7t, id: occ_414}
+  - {name: dhf7z, eic: booster-dh97, element: booster.dhf7z, id: occ_415}
+  - {name: l057.23, eic: booster-dt97:1, element: booster.l057.23}
+  - {name: dhcf8, eic: booster-t97, element: booster.dhcf8, id: occ_417}
+  - {name: l007.24, eic: booster-dt97:2, element: booster.l007.24}
+  - {name: shf8, eic: booster-sx97, element: booster.shf8, id: occ_419}
+  - {name: l014.24, eic: booster-dt98:1, element: booster.l014.24}
+  - {name: puehf8, eic: booster-b98, element: booster.puehf8, id: occ_421}
+  - {name: l012.12, eic: booster-dt98:2, element: booster.l012.12}
+  - {name: qhf8, eic: booster-q98, element: booster.qhf8, id: occ_423}
+  - {name: l031.12, eic: booster-dt98:3, element: booster.l031.12}
+  - {name: dhf8t, eic: booster-dh100, element: booster.dhf8t, id: occ_425}
+  - {name: dhf8z, eic: booster-dh101, element: booster.dhf8z, id: occ_426}
+  - {name: l057.24, eic: booster-dt101, element: booster.l057.24}
+  - {name: dvca1, eic: booster-t101, element: booster.dvca1, id: occ_428}
+  - {name: l007.25, eic: booster-dt102:1, element: booster.l007.25}
+  - {name: sva1, eic: booster-sx102, element: booster.sva1, id: occ_430}
+  - {name: l014.25, eic: booster-dt102:2, element: booster.l014.25}
+  - {name: pueva1, eic: booster-b102, element: booster.pueva1, id: occ_432}
+  - {name: l011.13, eic: booster-dt102:3, element: booster.l011.13}
+  - {name: qva1, eic: booster-q102, element: booster.qva1, id: occ_434}
+  - {name: l029.13, eic: booster-dt103, element: booster.l029.13}
+  - {name: dha1t, eic: booster-dh104, element: booster.dha1t, id: occ_436}
+  - {name: dha1z, eic: booster-dh105, element: booster.dha1z, id: occ_437}
+  - {name: l057.25, eic: booster-dt106:1, element: booster.l057.25}
+  - {name: dhca2, eic: booster-t106, element: booster.dhca2, id: occ_439}
+  - {name: l007.26, eic: booster-dt106:2, element: booster.l007.26}
+  - {name: sha2, eic: booster-sx106, element: booster.sha2, id: occ_441}
+  - {name: l014.26, eic: booster-dt106:3, element: booster.l014.26}
+  - {name: pueha2, eic: booster-b106, element: booster.pueha2, id: occ_443}
+  - {name: l012.13, eic: booster-dt106:4, element: booster.l012.13}
+  - {name: qha2, eic: booster-q107, element: booster.qha2, id: occ_445}
+  - {name: l031.13, eic: booster-dt107, element: booster.l031.13}
+  - {name: dha2t, eic: booster-dh108, element: booster.dha2t, id: occ_447}
+  - {name: dha2z, eic: booster-dh109, element: booster.dha2z, id: occ_448}
+  - {name: l057.26, eic: booster-dt110:1, element: booster.l057.26}
+  - {name: dvca3, eic: booster-t110, element: booster.dvca3, id: occ_450}
+  - {name: l007.27, eic: booster-dt110:2, element: booster.l007.27}
+  - {name: sva3, eic: booster-sx110, element: booster.sva3, id: occ_452}
+  - {name: l014.27, eic: booster-dt110:3, element: booster.l014.27}
+  - {name: pueva3, eic: booster-b110, element: booster.pueva3, id: occ_454}
+  - {name: l011.14, eic: booster-dt110:4, element: booster.l011.14}
+  - {name: qva3, eic: booster-q111, element: booster.qva3, id: occ_456}
+  - {name: l029.14, eic: booster-dt111, element: booster.l029.14}
+  - {name: ldhh.3, eic: booster-dt112, element: booster.ldhh.3}
+  - {name: cavity, eic: booster-mark112, element: booster.cavity, id: occ_459}
+  - {name: ldhh.4, eic: booster-dt114:1, element: booster.ldhh.4}
+  - {name: l057.27, eic: booster-dt114:2, element: booster.l057.27}
+  - {name: dhca4, eic: booster-t114, element: booster.dhca4, id: occ_462}
+  - {name: l007.28, eic: booster-dt114:3, element: booster.l007.28}
+  - {name: sha4, eic: booster-sx114, element: booster.sha4, id: occ_464}
+  - {name: l014.28, eic: booster-dt114:4, element: booster.l014.28}
+  - {name: pueha4, eic: booster-b114, element: booster.pueha4, id: occ_466}
+  - {name: l012.14, eic: booster-dt114:5, element: booster.l012.14}
+  - {name: qha4, eic: booster-q115, element: booster.qha4, id: occ_468}
+  - {name: l031.14, eic: booster-dt115, element: booster.l031.14}
+  - {name: dha4t, eic: booster-dh116, element: booster.dha4t, id: occ_470}
+  - {name: dha4z, eic: booster-dh118, element: booster.dha4z, id: occ_471}
+  - {name: l057.28, eic: booster-dt118:1, element: booster.l057.28}
+  - {name: dvca5, eic: booster-t118, element: booster.dvca5, id: occ_473}
+  - {name: l007.29, eic: booster-dt118:2, element: booster.l007.29}
+  - {name: sva5, eic: booster-sx118, element: booster.sva5, id: occ_475}
+  - {name: l014.29, eic: booster-dt119:1, element: booster.l014.29}
+  - {name: pueva5, eic: booster-b119, element: booster.pueva5, id: occ_477}
+  - {name: l011.15, eic: booster-dt119:2, element: booster.l011.15}
+  - {name: qva5, eic: booster-q119, element: booster.qva5, id: occ_479}
+  - {name: l029.15, eic: booster-dt119:3, element: booster.l029.15}
+  - {name: dha5t, eic: booster-dh121, element: booster.dha5t, id: occ_481}
+  - {name: dha5z, eic: booster-dh122, element: booster.dha5z, id: occ_482}
+  - {name: l057.29, eic: booster-dt122, element: booster.l057.29}
+  - {name: dhca6, eic: booster-t122, element: booster.dhca6, id: occ_484}
+  - {name: l007.30, eic: booster-dt123:1, element: booster.l007.30}
+  - {name: sha6, eic: booster-sx123, element: booster.sha6, id: occ_486}
+  - {name: l014.30, eic: booster-dt123:2, element: booster.l014.30}
+  - {name: pueha6, eic: booster-b123, element: booster.pueha6, id: occ_488}
+  - {name: l012.15, eic: booster-dt123:3, element: booster.l012.15}
+  - {name: qha6, eic: booster-q123, element: booster.qha6, id: occ_490}
+  - {name: l031.15, eic: booster-dt124, element: booster.l031.15}
+  - {name: ldh.4, eic: booster-dt126, element: booster.ldh.4}
+  - {name: l057.30, eic: booster-dt127:1, element: booster.l057.30}
+  - {name: dvca7, eic: booster-t127, element: booster.dvca7, id: occ_494}
+  - {name: l007.31, eic: booster-dt127:2, element: booster.l007.31}
+  - {name: sva7, eic: booster-sx127, element: booster.sva7, id: occ_496}
+  - {name: l014.31, eic: booster-dt127:3, element: booster.l014.31}
+  - {name: pueva7, eic: booster-b127, element: booster.pueva7, id: occ_498}
+  - {name: l011.16, eic: booster-dt127:4, element: booster.l011.16}
+  - {name: qva7, eic: booster-q128, element: booster.qva7, id: occ_500}
+  - {name: l029.16, eic: booster-dt128, element: booster.l029.16}
+  - {name: dha7t, eic: booster-dh129, element: booster.dha7t, id: occ_502}
+  - {name: dha7z, eic: booster-dh130, element: booster.dha7z, id: occ_503}
+  - {name: l057.31, eic: booster-dt131:1, element: booster.l057.31}
+  - {name: dhca8, eic: booster-t131, element: booster.dhca8, id: occ_505}
+  - {name: l007.32, eic: booster-dt131:2, element: booster.l007.32}
+  - {name: sha8, eic: booster-sx131, element: booster.sha8, id: occ_507}
+  - {name: l014.32, eic: booster-dt131:3, element: booster.l014.32}
+  - {name: pueha8, eic: booster-b131, element: booster.pueha8, id: occ_509}
+  - {name: l012.16, eic: booster-dt131:4, element: booster.l012.16}
+  - {name: qha8, eic: booster-q132, element: booster.qha8, id: occ_511}
+  - {name: l031.16, eic: booster-dt132, element: booster.l031.16}
+  - {name: dha8t, eic: booster-dh133, element: booster.dha8t, id: occ_513}
+  - {name: dha8z, eic: booster-dh135, element: booster.dha8z, id: occ_514}
+  - {name: l057.32, eic: booster-dt135:1, element: booster.l057.32}
+  - {name: dvcb1, eic: booster-t135, element: booster.dvcb1, id: occ_516}
+  - {name: l007.33, eic: booster-dt135:2, element: booster.l007.33}
+  - {name: svb1, eic: booster-sx135, element: booster.svb1, id: occ_518}
+  - {name: l014.33, eic: booster-dt135:3, element: booster.l014.33}
+  - {name: puevb1, eic: booster-b135, element: booster.puevb1, id: occ_520}
+  - {name: l011.17, eic: booster-dt136:1, element: booster.l011.17}
+  - {name: qvb1, eic: booster-q136, element: booster.qvb1, id: occ_522}
+  - {name: l029.17, eic: booster-dt136:2, element: booster.l029.17}
+  - {name: dhb1t, eic: booster-dh138, element: booster.dhb1t, id: occ_524}
+  - {name: dhb1z, eic: booster-dh139, element: booster.dhb1z, id: occ_525}
+  - {name: l057.33, eic: booster-dt139:1, element: booster.l057.33}
+  - {name: dhcb2, eic: booster-t139, element: booster.dhcb2, id: occ_527}
+  - {name: l007.34, eic: booster-dt139:2, element: booster.l007.34}
+  - {name: shb2, eic: booster-sx139, element: booster.shb2, id: occ_529}
+  - {name: l014.34, eic: booster-dt140:1, element: booster.l014.34}
+  - {name: puehb2, eic: booster-b140, element: booster.puehb2, id: occ_531}
+  - {name: l012.17, eic: booster-dt140:2, element: booster.l012.17}
+  - {name: qhb2, eic: booster-q140, element: booster.qhb2, id: occ_533}
+  - {name: l031.17, eic: booster-dt141, element: booster.l031.17}
+  - {name: dhb2t, eic: booster-dh142, element: booster.dhb2t, id: occ_535}
+  - {name: dhb2z, eic: booster-dh143, element: booster.dhb2z, id: occ_536}
+  - {name: l057.34, eic: booster-dt143, element: booster.l057.34}
+  - {name: dvcb3, eic: booster-t143, element: booster.dvcb3, id: occ_538}
+  - {name: l007.35, eic: booster-dt144:1, element: booster.l007.35}
+  - {name: svb3, eic: booster-sx144, element: booster.svb3, id: occ_540}
+  - {name: l014.35, eic: booster-dt144:2, element: booster.l014.35}
+  - {name: puevb3, eic: booster-b144, element: booster.puevb3, id: occ_542}
+  - {name: l011.18, eic: booster-dt144:3, element: booster.l011.18}
+  - {name: qvb3, eic: booster-q144, element: booster.qvb3, id: occ_544}
+  - {name: l029.18, eic: booster-dt145, element: booster.l029.18}
+  - {name: ldh.5, eic: booster-dt147, element: booster.ldh.5}
+  - {name: l057.35, eic: booster-dt148:1, element: booster.l057.35}
+  - {name: dhcb4, eic: booster-t148, element: booster.dhcb4, id: occ_548}
+  - {name: l007.36, eic: booster-dt148:2, element: booster.l007.36}
+  - {name: shb4, eic: booster-sx148, element: booster.shb4, id: occ_550}
+  - {name: l014.36, eic: booster-dt148:3, element: booster.l014.36}
+  - {name: puehb4, eic: booster-b148, element: booster.puehb4, id: occ_552}
+  - {name: l012.18, eic: booster-dt148:4, element: booster.l012.18}
+  - {name: qhb4, eic: booster-q149, element: booster.qhb4, id: occ_554}
+  - {name: l031.18, eic: booster-dt149, element: booster.l031.18}
+  - {name: dhb4t, eic: booster-dh150, element: booster.dhb4t, id: occ_556}
+  - {name: dhb4z, eic: booster-dh151, element: booster.dhb4z, id: occ_557}
+  - {name: l057.36, eic: booster-dt152:1, element: booster.l057.36}
+  - {name: dvcb5, eic: booster-t152, element: booster.dvcb5, id: occ_559}
+  - {name: l007.37, eic: booster-dt152:2, element: booster.l007.37}
+  - {name: svb5, eic: booster-sx152, element: booster.svb5, id: occ_561}
+  - {name: l014.37, eic: booster-dt152:3, element: booster.l014.37}
+  - {name: puevb5, eic: booster-b152, element: booster.puevb5, id: occ_563}
+  - {name: l011.19, eic: booster-dt152:4, element: booster.l011.19}
+  - {name: qvb5, eic: booster-q153, element: booster.qvb5, id: occ_565}
+  - {name: l029.19, eic: booster-dt153, element: booster.l029.19}
+  - {name: dhb5t, eic: booster-dh154, element: booster.dhb5t, id: occ_567}
+  - {name: dhb5z, eic: booster-dh156, element: booster.dhb5z, id: occ_568}
+  - {name: l057.37, eic: booster-dt156:1, element: booster.l057.37}
+  - {name: dhcb6, eic: booster-t156, element: booster.dhcb6, id: occ_570}
+  - {name: l007.38, eic: booster-dt156:2, element: booster.l007.38}
+  - {name: shb6, eic: booster-sx156, element: booster.shb6, id: occ_572}
+  - {name: l014.38, eic: booster-dt156:3, element: booster.l014.38}
+  - {name: puehb6, eic: booster-b156, element: booster.puehb6, id: occ_574}
+  - {name: l012.19, eic: booster-dt157:1, element: booster.l012.19}
+  - {name: qhb6, eic: booster-q157, element: booster.qhb6, id: occ_576}
+  - {name: l031.19, eic: booster-dt157:2, element: booster.l031.19}
+  - {name: ldhh.5, eic: booster-dt159, element: booster.ldhh.5}
+  - {name: sptmb6, eic: booster-mark159, element: booster.sptmb6, id: occ_579}
+  - {name: ldhh.6, eic: booster-dt160:1, element: booster.ldhh.6}
+  - {name: l057.38, eic: booster-dt160:2, element: booster.l057.38}
+  - {name: dvcb7, eic: booster-t160, element: booster.dvcb7, id: occ_582}
+  - {name: l007.39, eic: booster-dt160:3, element: booster.l007.39}
+  - {name: svb7, eic: booster-sx160, element: booster.svb7, id: occ_584}
+  - {name: l014.39, eic: booster-dt161:1, element: booster.l014.39}
+  - {name: puevb7, eic: booster-b161, element: booster.puevb7, id: occ_586}
+  - {name: l011.20, eic: booster-dt161:2, element: booster.l011.20}
+  - {name: qvb7, eic: booster-q161, element: booster.qvb7, id: occ_588}
+  - {name: l029.20, eic: booster-dt162, element: booster.l029.20}
+  - {name: dhb7t, eic: booster-dh163, element: booster.dhb7t, id: occ_590}
+  - {name: dhb7z, eic: booster-dh164, element: booster.dhb7z, id: occ_591}
+  - {name: l057.39, eic: booster-dt165:1, element: booster.l057.39}
+  - {name: dhcb8, eic: booster-t165, element: booster.dhcb8, id: occ_593}
+  - {name: l007.40, eic: booster-dt165:2, element: booster.l007.40}
+  - {name: shb8, eic: booster-sx165, element: booster.shb8, id: occ_595}
+  - {name: l014.40, eic: booster-dt165:3, element: booster.l014.40}
+  - {name: puehb8, eic: booster-b165, element: booster.puehb8, id: occ_597}
+  - {name: l012.20, eic: booster-dt165:4, element: booster.l012.20}
+  - {name: qhb8, eic: booster-q165, element: booster.qhb8, id: occ_599}
+  - {name: l031.20, eic: booster-dt166, element: booster.l031.20}
+  - {name: dhb8t, eic: booster-dh167, element: booster.dhb8t, id: occ_601}
+  - {name: dhb8z, eic: booster-dh168, element: booster.dhb8z, id: occ_602}
+  - {name: l028.2, eic: booster-dt168, element: booster.l028.2}
+  - {name: ijkdhc1, eic: booster-t168, element: booster.ijkdhc1, id: occ_604}
+  - {name: l030.2, eic: booster-dt169:1, element: booster.l030.2}
+  - {name: dvcc1, eic: booster-t169, element: booster.dvcc1, id: occ_606}
+  - {name: l007.41, eic: booster-dt169:2, element: booster.l007.41}
+  - {name: svc1, eic: booster-sx169, element: booster.svc1, id: occ_608}
+  - {name: l014.41, eic: booster-dt169:3, element: booster.l014.41}
+  - {name: puevc1, eic: booster-b169, element: booster.puevc1, id: occ_610}
+  - {name: l011.21, eic: booster-dt169:4, element: booster.l011.21}
+  - {name: qvc1, eic: booster-q170, element: booster.qvc1, id: occ_612}
+  - {name: l029.21, eic: booster-dt170, element: booster.l029.21}
+  - {name: dhc1t, eic: booster-dh171, element: booster.dhc1t, id: occ_614}
+  - {name: dhc1z, eic: booster-dh172, element: booster.dhc1z, id: occ_615}
+  - {name: l057.40, eic: booster-dt173:1, element: booster.l057.40}
+  - {name: dhcc2, eic: booster-t173, element: booster.dhcc2, id: occ_617}
+  - {name: l007.42, eic: booster-dt173:2, element: booster.l007.42}
+  - {name: shc2, eic: booster-sx173, element: booster.shc2, id: occ_619}
+  - {name: l014.42, eic: booster-dt173:3, element: booster.l014.42}
+  - {name: puehc2, eic: booster-b173, element: booster.puehc2, id: occ_621}
+  - {name: l012.21, eic: booster-dt173:4, element: booster.l012.21}
+  - {name: qhc2, eic: booster-q174, element: booster.qhc2, id: occ_623}
+  - {name: l031.21, eic: booster-dt174, element: booster.l031.21}
+  - {name: dhc2t, eic: booster-dh175, element: booster.dhc2t, id: occ_625}
+  - {name: dhc2z, eic: booster-dh177, element: booster.dhc2z, id: occ_626}
+  - {name: l057.41, eic: booster-dt177:1, element: booster.l057.41}
+  - {name: dvcc3, eic: booster-t177, element: booster.dvcc3, id: occ_628}
+  - {name: l007.43, eic: booster-dt177:2, element: booster.l007.43}
+  - {name: svc3, eic: booster-sx177, element: booster.svc3, id: occ_630}
+  - {name: l014.43, eic: booster-dt177:3, element: booster.l014.43}
+  - {name: puevc3, eic: booster-b177, element: booster.puevc3, id: occ_632}
+  - {name: l011.22, eic: booster-dt178:1, element: booster.l011.22}
+  - {name: qvc3, eic: booster-q178, element: booster.qvc3, id: occ_634}
+  - {name: l032, eic: booster-dt178:2, element: booster.l032}
+  - {name: ijkdhc3, eic: booster-t178, element: booster.ijkdhc3, id: occ_636}
+  - {name: l2757, eic: booster-dt181:1, element: booster.l2757}
+  - {name: sptmc3, eic: booster-mark181, element: booster.sptmc3, id: occ_638}
+  - {name: l0218, eic: booster-dt181:2, element: booster.l0218}
+  - {name: dhcc4, eic: booster-t181, element: booster.dhcc4, id: occ_640}
+  - {name: l007.44, eic: booster-dt181:3, element: booster.l007.44}
+  - {name: shc4, eic: booster-sx182, element: booster.shc4, id: occ_642}
+  - {name: l014.44, eic: booster-dt182:1, element: booster.l014.44}
+  - {name: puehc4, eic: booster-b182, element: booster.puehc4, id: occ_644}
+  - {name: l012.22, eic: booster-dt182:2, element: booster.l012.22}
+  - {name: qhc4, eic: booster-q182, element: booster.qhc4, id: occ_646}
+  - {name: l031.22, eic: booster-dt183, element: booster.l031.22}
+  - {name: dhc4t, eic: booster-dh184, element: booster.dhc4t, id: occ_648}
+  - {name: dhc4z, eic: booster-dh185, element: booster.dhc4z, id: occ_649}
+  - {name: l057.42, eic: booster-dt186:1, element: booster.l057.42}
+  - {name: dvcc5, eic: booster-t186, element: booster.dvcc5, id: occ_651}
+  - {name: l007.45, eic: booster-dt186:2, element: booster.l007.45}
+  - {name: svc5, eic: booster-sx186, element: booster.svc5, id: occ_653}
+  - {name: l014.45, eic: booster-dt186:3, element: booster.l014.45}
+  - {name: puevc5, eic: booster-b186, element: booster.puevc5, id: occ_655}
+  - {name: l011.23, eic: booster-dt186:4, element: booster.l011.23}
+  - {name: qvc5, eic: booster-q186, element: booster.qvc5, id: occ_657}
+  - {name: l029.22, eic: booster-dt187, element: booster.l029.22}
+  - {name: dhc5t, eic: booster-dh188, element: booster.dhc5t, id: occ_659}
+  - {name: dhc5z, eic: booster-dh189, element: booster.dhc5z, id: occ_660}
+  - {name: l02835, eic: booster-dt189, element: booster.l02835}
+  - {name: ijfoil, eic: booster-mark189, element: booster.ijfoil, id: occ_662}
+  - {name: l02869, eic: booster-dt190:1, element: booster.l02869}
+  - {name: dhcc6, eic: booster-t190, element: booster.dhcc6, id: occ_664}
+  - {name: l007.46, eic: booster-dt190:2, element: booster.l007.46}
+  - {name: shc6, eic: booster-sx190, element: booster.shc6, id: occ_666}
+  - {name: l014.46, eic: booster-dt190:3, element: booster.l014.46}
+  - {name: puehc6, eic: booster-b190, element: booster.puehc6, id: occ_668}
+  - {name: l012.23, eic: booster-dt190:4, element: booster.l012.23}
+  - {name: qhc6, eic: booster-q191, element: booster.qhc6, id: occ_670}
+  - {name: l031.23, eic: booster-dt191, element: booster.l031.23}
+  - {name: ldh.6, eic: booster-dt193, element: booster.ldh.6}
+  - {name: l028.3, eic: booster-dt194:1, element: booster.l028.3}
+  - {name: ijkdhc7, eic: booster-t194:1, element: booster.ijkdhc7, id: occ_674}
+  - {name: l030.3, eic: booster-dt194:2, element: booster.l030.3}
+  - {name: dvcc7, eic: booster-t194:2, element: booster.dvcc7, id: occ_676}
+  - {name: l007.47, eic: booster-dt194:3, element: booster.l007.47}
+  - {name: svc7, eic: booster-sx194, element: booster.svc7, id: occ_678}
+  - {name: l014.47, eic: booster-dt194:4, element: booster.l014.47}
+  - {name: puevc7, eic: booster-b194, element: booster.puevc7, id: occ_680}
+  - {name: l011.24, eic: booster-dt194:5, element: booster.l011.24}
+  - {name: qvc7, eic: booster-q195, element: booster.qvc7, id: occ_682}
+  - {name: l029.23, eic: booster-dt195, element: booster.l029.23}
+  - {name: dhc7t, eic: booster-dh196, element: booster.dhc7t, id: occ_684}
+  - {name: dhc7z, eic: booster-dh198, element: booster.dhc7z, id: occ_685}
+  - {name: l057.43, eic: booster-dt198:1, element: booster.l057.43}
+  - {name: dhcc8, eic: booster-t198, element: booster.dhcc8, id: occ_687}
+  - {name: l007.48, eic: booster-dt198:2, element: booster.l007.48}
+  - {name: shc8, eic: booster-sx198, element: booster.shc8, id: occ_689}
+  - {name: l014.48, eic: booster-dt198:3, element: booster.l014.48}
+  - {name: puehc8, eic: booster-b198, element: booster.puehc8, id: occ_691}
+  - {name: l012.24, eic: booster-dt199:1, element: booster.l012.24}
+  - {name: qhc8, eic: booster-q199, element: booster.qhc8, id: occ_693}
+  - {name: l031.24, eic: booster-dt199:2, element: booster.l031.24}
+  - {name: dhc8t, eic: booster-dh201, element: booster.dhc8t, id: occ_695}
+  - {name: dhc8z, eic: booster-dh202, element: booster.dhc8z, id: occ_696}
+  - {name: booster_end, eic: booster-mark202, element: booster.booster_end, id: occ_697}

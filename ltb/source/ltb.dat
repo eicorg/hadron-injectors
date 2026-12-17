@@ -1,0 +1,402 @@
+TITLE, "LTB FROM HEBT to BOOSTER IJFOIL"
+!                                        {rev 22Feb93}
+!                       {rev for split BPMs 25Feb93} 
+!            {rev for corrector calibration 03Mar93} 
+!            {rev for gap and FINT in DH2-5 05Mar93}
+!
+!    kinematics
+!
+E0:      CONSTANT  = 938.2723     ! MeV proton mass
+BRO0:    CONSTANT  = 2.148457
+!
+PARAMETER, EKIN  = 199.8    ! MeV Beam Kinetic Energy
+!PARAMETER, EKIN  = 198.6    ! MeV Beam Kinetic Energy
+!PARAMETER. EKIN = 200
+!
+PARAMETER, PC    = SQRT(EKIN*(EKIN+2*E0))
+PARAMETER, BRHO  = PC/299.792458
+PARAMETER, BETA  = sqrt(1-1/((1+EKIN/E0)*(1+EKIN/E0)))
+PARAMETER, SCALF = BRO0/BRHO
+!
+!  a default set of currents for quads    in file   per pp'03  match to foil
+ PARAMETER,       IQ1          =  177.4 ! 158.8000   177.4     174.3          175.3
+ PARAMETER,       IQ2          =  174.9 ! 202.3000   174.9     176.2          183.3
+ PARAMETER,       IQ3          =  105.3 ! 110.5000   105.3      99.7          113.1
+ PARAMETER,       IQ4          =  168.8 ! 156.1000   163.8     174.2          167.1
+ PARAMETER,       IQ5          =  191.7 ! 201.4000   191.7     180.2          195.2
+ PARAMETER,       IQ6          =  181.5 ! 185.5000   181.5     189.4          177.6
+ PARAMETER,       IQ7          =   83.2 ! 133.4000    83.2     113.3          175.0
+ PARAMETER,       IQ8          =   53.4 !  85.2900    53.4      89.8           94.0
+ PARAMETER,       IQ9          =   36.0 !  86.3100    36.0      25.6           19.0
+ PARAMETER,       IQ10         =   16.7 !  84.6600    16.7      22.1            0.0
+ PARAMETER,       IQ11         =  112.9 !  69.8700   112.9      99.9           95.8
+ PARAMETER,       IQ12         =  248.2 ! 206.1000   248.2     239.3          231.1
+ PARAMETER,       IQ13         =  207.4 ! 218.4000   207.4     208.7          216.6
+
+! default currents for correctors
+!
+IDH015:  PARAMETER = 0.0
+IDH076:  PARAMETER = 0.0
+IDH088:  PARAMETER = 0.0
+IDH115:  PARAMETER = 0.0
+
+IDV017:  PARAMETER = 0.0
+IDV026:  PARAMETER = 0.0
+IDV083:  PARAMETER = 0.0
+IDV095:  PARAMETER = 0.0
+IDV112:  PARAMETER = 0.0           ! fast kicker 
+!
+! ***************   LTB Line description  ***************
+!
+!   lengths and angles
+!
+PARAMETER, LENDH25 = 1.183
+PARAMETER, LENDH1  = 0.32512
+PARAMETER, LENQ    = 0.265
+PARAMETER, LENK    = 0.344
+PARAMETER, LENL    = 0.254
+PARAMETER, LENP    = 0.23495  ! = 9-1/4 in; prev = .508
+PARAMETER, ANGDH1  =-0.1309   ! = 7.5deg
+PARAMETER, ANGDH25 =-0.550499
+PARAMETER, ANGE1   = ANGDH1/2.
+PARAMETER, ANGE25  = ANGDH25/2.
+!
+!   s-coordinates
+!
+S_DH1,  PARAMETER =   0.
+S_DH2,  PARAMETER =  11.9084
+S_DH3,  PARAMETER =  13.5121
+S_DH4,  PARAMETER =  15.7159
+S_DH5,  PARAMETER =  21.3427
+!
+S_QH1,  PARAMETER =   4.7064
+S_QV2,  PARAMETER =   6.0064
+S_QH3,  PARAMETER =   7.3064
+S_QV4,  PARAMETER =   8.6064
+S_QH5,  PARAMETER =   9.9064
+S_QH6,  PARAMETER =  14.6140
+S_QH7,  PARAMETER =  16.8178
+S_QH8,  PARAMETER =  24.4448
+S_QV9,  PARAMETER =  25.7448
+S_QH10, PARAMETER =  28.0448
+S_QV11, PARAMETER =  29.3448
+S_QH12, PARAMETER =  31.6447
+S_QV13, PARAMETER =  33.7448
+!
+S_DH015, PARAMETER =   4.3508
+S_DV017, PARAMETER =   5.0620
+S_DV026, PARAMETER =   7.6620
+S_DH076, PARAMETER =  23.1748
+S_DV083, PARAMETER =  25.3130
+S_DH088, PARAMETER =  26.7748
+S_DV095, PARAMETER =  28.6590
+S_DV112, PARAMETER =  34.1004
+S_DH115, PARAMETER =  34.7350
+!  old values -- before split into V & H
+!S_BPM019, PARAMETER =   5.5192
+!S_BPM027, PARAMETER =   8.1129
+!S_BPM066, PARAMETER =  20.0854
+!S_BPM078, PARAMETER =  23.8606
+!S_BPM090, PARAMETER =  27.4606
+!S_BPM102, PARAMETER =  31.0542
+!S_BPM109, PARAMETER =  33.1797
+!   split bpms -- S_ values are actual locations of the
+!        respective horiz and vert sensor wires
+!   Warning: Do not add a "B" to make these BPMm
+S_PMH019, PARAMETER =    5.5192 ! no-change imputed
+S_PMH027, PARAMETER =    8.1129 ! no-change imputed
+S_PMH066, PARAMETER =  19.8847 
+S_PMH078, PARAMETER =  23.6700 
+S_PMH090, PARAMETER =  27.2730 
+S_PMH102, PARAMETER =  30.8699 
+S_PMH109, PARAMETER =  32.9887 
+S_PMV019, PARAMETER =  S_PMH019 - LENP
+S_PMV027, PARAMETER =  S_PMH027 - LENP
+S_PMV066, PARAMETER =  S_PMH066 - LENP
+S_PMV078, PARAMETER =  S_PMH078 - LENP
+S_PMV090, PARAMETER =  S_PMH090 - LENP
+S_PMV102, PARAMETER =  S_PMH102 - LENP
+S_PMV109, PARAMETER =  S_PMH109 - LENP
+
+S_MW035, PARAMETER =   10.6684
+S_MW107, PARAMETER =   32.6875
+
+S_XF011, PARAMETER =   3.1507
+S_XF100, PARAMETER =  30.5589
+!
+S_Z005,  PARAMETER =   1.5727
+S_Z074,  PARAMETER =  22.5492
+!
+S_LTB_END, PARAMETER = 35.7338 
+!
+!   ltb  drifts
+!                    
+!DRDH1,  DRIFT,  L=
+DR005,  DRIFT,  L= S_Z005 - S_DH1 - LENDH1/2.
+DR011,  DRIFT,  L= S_XF011 - S_Z005
+DR015,  DRIFT,  L= S_DH015 - S_XF011 - LENK/2.
+DRQH1,  DRIFT,  L= S_QH1 -S_DH015 - LENK/2. - LENQ/2.
+DR017,  DRIFT,  L= S_DV017 - S_QH1 - LENK/2. - LENQ/2.
+DR019,  DRIFT,  L= S_PMV019 - S_DV017 - LENK/2. 
+DRQV2,  DRIFT,  L= S_QV2 - S_PMH019 - LENQ/2.
+DRQH3,  DRIFT,  L= S_QH3 - S_QV2 - LENQ
+DR026,  DRIFT,  L= S_DV026 - S_QH3 - LENK/2. - LENQ/2.
+DR027,  DRIFT,  L= S_PMV027 - S_DV026 - LENK/2. 
+DRQV4,  DRIFT,  L= S_QV4 - S_PMH027 - LENQ/2. 
+DRQH5,  DRIFT,  L= S_QH5 - S_QV4 - LENQ
+DR035,  DRIFT,  L= S_MW035 - S_QH5 - LENQ/2.
+DRDH2,  DRIFT,  L= S_DH2 - S_MW035 - LENDH25/2.
+DRDH3,  DRIFT,  L= S_DH3 - S_DH2 - LENDH25
+DRQH6,  DRIFT,  L= S_QH6 - S_DH3 - LENDH25/2. - LENQ/2.
+DRDH4,  DRIFT,  L= S_DH4 - S_QH6 - LENDH25/2. - LENQ/2.
+DRQH7,  DRIFT,  L= S_QH7 - S_DH4 - LENDH25/2. - LENQ/2.
+DR066,  DRIFT,  L= S_PMV066 - S_QH7 - LENQ/2. 
+DRDH5,  DRIFT,  L= S_DH5 - S_PMH066 - LENDH25/2.
+DR074,  DRIFT,  L= S_Z074 - S_DH5 - LENDH25/2.
+DR076,  DRIFT,  L= S_DH076 - S_Z074 - LENK/2.
+DR078,  DRIFT,  L= S_PMV078 - S_DH076 - LENK/2. 
+DRQH8,  DRIFT,  L= S_QH8 - S_PMH078 - LENQ/2. 
+DR083,  DRIFT,  L= S_DV083 - S_QH8 - LENK/2. - LENQ/2.
+DRQV9,  DRIFT,  L= S_QV9 - S_DV083 - LENK/2. - LENQ/2.
+DR088,  DRIFT,  L= S_DH088 - S_QV9 - LENK/2. - LENQ/2.
+DR090,  DRIFT,  L= S_PMV090 - S_DH088 - LENK/2. 
+DRQH10, DRIFT,  L= S_QH10 - S_PMH090 - LENQ/2.
+DR095,  DRIFT,  L= S_DV095 - S_QH10 - LENK/2. - LENQ/2.
+DRQV11, DRIFT,  L= S_QV11 - S_DV095 - LENK/2. - LENQ/2.
+DR100,  DRIFT,  L= S_XF100 - S_QV11 - LENQ/2.
+DR102,  DRIFT,  L= S_PMV102 - S_XF100 
+DRQH12, DRIFT,  L= S_QH12 - S_PMH102 - LENQ/2.
+DR107,  DRIFT,  L= S_MW107 - S_QH12 - LENQ/2.
+DR109,  DRIFT,  L= S_PMV109 - S_MW107 
+DRQV13, DRIFT,  L= S_QV13 - S_PMH109 - LENQ/2. 
+DR112,  DRIFT,  L= S_DV112 - S_QV13 - LENK/2. - LENQ/2.
+DR115,  DRIFT,  L= S_DH115 - S_DV112 - LENK/2. - LENL/2.
+DREND,  DRIFT,  L= S_LTB_END - S_DH115 - LENL/2.
+!
+MLC5x,  DRIFT,  L=1.0 - 0.117 - 0.595
+DRC6P,  DRIFT,  L=0.595 
+DRC6Q,  DRIFT,  L=0.117
+!
+!     ltb  dipoles  (+ Booster C5 as entered from LTB)
+!
+!     dipole calibration [rad/amp] (R.Thern 1/27/93)
+PARAMETER, IDH1_0  = 182.71
+PARAMETER, IDH25_0 = 1027.
+PARAMETER, CALDH1  = ANGDH1/IDH1_0  *SCALF
+PARAMETER, CALDH25 = ANGDH25/IDH25_0*SCALF
+!
+!        note: DH1 now has 3.75 deg entr and exit angles
+!                       not 0. and 7.5 deg as previous
+SBEND, DH1T,  L=LENDH1/2.,  ANGLE=ANGDH1/2.,  E1=ANGE1, E2=-0.0
+SBEND, DH1Z,  L=LENDH1/2.,  ANGLE=ANGDH1/2.,  E1=-0.0 , E2=ANGE1
+!
+Fzzzz     Parameter = 0.0
+P.fint Parameter  = 0.5
+SBEND, DH2,  L=LENDH25, ANGLE=ANGDH25, E1=ANGE25, E2=ANGE25, &
+              HGAP = 0.03175, FINT = P.fint,  dh0 = Fzzzz
+SBEND, DH3,  L=LENDH25, ANGLE=ANGDH25, E1=ANGE25, E2=ANGE25, &
+              HGAP = 0.03175, FINT = P.fint,  dh0 = Fzzzz
+SBEND, DH4,  L=LENDH25, ANGLE=ANGDH25, E1=ANGE25, E2=ANGE25, &
+              HGAP = 0.03175, FINT = P.fint,  dh0 = Fzzzz
+SBEND, DH5,  L=LENDH25, ANGLE=ANGDH25, E1=ANGE25, E2=ANGE25, &
+              HGAP = 0.03175, FINT = P.fint,  dh0 = Fzzzz
+ dump dh2
+
+!        Booster C5 entered from side --
+SBEND, DHC5, L=1.4656, ANGLE=-0.1175175, E1=1.3462, E2=.0026539
+!
+!      ltb  quads
+!
+PARAMETER, CALIB=1.
+PARAMETER, I1=0.
+PARAMETER, I2=0.
+!
+!      quad calibration (rev 4-28-92)
+CALQA:  PARAMETER =  0.00776
+CALQB:  PARAMETER =  0.004568
+CALQC:  PARAMETER =  0.00000065
+CALQD:  PARAMETER =  0.0000000016
+!     
+GQ1: PARAMETER=(CALQA +  IQ1*(CALQB +  IQ1*(CALQC +  IQ1*CALQD )))/LENQ
+GQ2: PARAMETER=(CALQA +  IQ2*(CALQB +  IQ2*(CALQC +  IQ2*CALQD )))/LENQ
+GQ3: PARAMETER=(CALQA +  IQ3*(CALQB +  IQ3*(CALQC +  IQ3*CALQD )))/LENQ
+GQ4: PARAMETER=(CALQA +  IQ4*(CALQB +  IQ4*(CALQC +  IQ4*CALQD )))/LENQ
+GQ5: PARAMETER=(CALQA +  IQ5*(CALQB +  IQ5*(CALQC +  IQ5*CALQD )))/LENQ
+GQ6: PARAMETER=(CALQA +  IQ6*(CALQB +  IQ6*(CALQC +  IQ6*CALQD )))/LENQ
+GQ7: PARAMETER=(CALQA +  IQ7*(CALQB +  IQ7*(CALQC +  IQ7*CALQD )))/LENQ
+GQ8: PARAMETER=(CALQA +  IQ8*(CALQB +  IQ8*(CALQC +  IQ8*CALQD )))/LENQ
+GQ9: PARAMETER=(CALQA +  IQ9*(CALQB +  IQ9*(CALQC +  IQ9*CALQD )))/LENQ
+GQ10:PARAMETER=(CALQA + IQ10*(CALQB + IQ10*(CALQC + IQ10*CALQD )))/LENQ
+GQ11:PARAMETER=(CALQA + IQ11*(CALQB + IQ11*(CALQC + IQ11*CALQD )))/LENQ
+GQ12:PARAMETER=(CALQA + IQ12*(CALQB + IQ12*(CALQC + IQ12*CALQD )))/LENQ
+GQ13:PARAMETER=(CALQA + IQ13*(CALQB + IQ13*(CALQC + IQ13*CALQD )))/LENQ
+!
+!
+QUAD, QH1,  L=LENQ, K1=  GQ1/BRHO +CALIB*I1
+QUAD, QH3,  L=LENQ, K1=  GQ3/BRHO +CALIB*I1
+QUAD, QH5,  L=LENQ, K1=  GQ5/BRHO +CALIB*I1
+QUAD, QH6,  L=LENQ, K1=  GQ6/BRHO +CALIB*I1
+QUAD, QH7,  L=LENQ, K1=  GQ7/BRHO +CALIB*I1
+QUAD, QH8,  L=LENQ, K1=  GQ8/BRHO +CALIB*I1
+QUAD, QH10, L=LENQ, K1=  GQ10/BRHO +CALIB*I1
+QUAD, QH12, L=LENQ, K1=  GQ12/BRHO +CALIB*I1
+QUAD, QV2,  L=LENQ, K1= -GQ2/BRHO +CALIB*I2
+QUAD, QV4,  L=LENQ, K1= -GQ4/BRHO +CALIB*I2
+QUAD, QV9,  L=LENQ, K1= -GQ9/BRHO +CALIB*I2
+QUAD, QV11, L=LENQ, K1= -GQ11/BRHO +CALIB*I2
+QUAD, QV13, L=LENQ, K1= -GQ13/BRHO +CALIB*I2
+!
+!    ltb corrector calibration [rad/amp] (AUL 3/02/93)
+!           0.000138 is bta value)
+!
+CALK, PARAMETER = -0.000282*SCALF
+!
+!    ltb  correctors
+!
+HKICK, DH015, L=LENK, KICK=CALK*IDH015
+HKICK, DH076, L=LENK, KICK=CALK*IDH076
+HKICK, DH088, L=LENK, KICK=CALK*IDH088
+HKICK, DH115, L=LENL, KICK=CALK*IDH115
+VKICK, DV017, L=LENK, KICK=CALK*IDV017
+VKICK, DV026, L=LENK, KICK=CALK*IDV026
+VKICK, DV083, L=LENK, KICK=CALK*IDV083
+VKICK, DV095, L=LENK, KICK=CALK*IDV095
+VKICK, DV112, L=LENK, KICK=CALK*IDV112           ! fast kicker 
+!
+!      ltb instruments
+!
+MONITOR, BPMV019, L=0.
+MONITOR, BPMV027, L=0.
+MONITOR, BPMV066, L=0.
+MONITOR, BPMV078, L=0.
+MONITOR, BPMV090, L=0.
+MONITOR, BPMV102, L=0.
+MONITOR, BPMV109, L=0.
+MONITOR, BPMH019, L=0.
+MONITOR, BPMH027, L=0.
+MONITOR, BPMH066, L=0.
+MONITOR, BPMH078, L=0.
+MONITOR, BPMH090, L=0.
+MONITOR, BPMH102, L=0.
+MONITOR, BPMH109, L=0.
+DRIFT, INTRABPM, L=LENP
+!
+MARKER, MW000
+MARKER, MW035
+MARKER, MW107
+!
+MARKER, XF011
+MARKER, XF100
+!
+!    miscellany
+!
+MARKER, Z005
+MARKER, Z074
+MARKER, IJFOIL
+!
+!     ltb  sub-lines
+!
+LIN1:   LINE=(DH1T,MW000,DH1Z, DR005,Z005,DR011,XF011,DR015,DH015,  &
+                 DRQH1,QH1,DR017,DV017,DR019,BPMV019,INTRABPM,BPMH019, &
+                 DRQV2,QV2,DRQH3,QH3,DR026,DV026,DR027,BPMV027, &
+                 INTRABPM,BPMH027,DRQV4,QV4,DRQH5,QH5,DR035,MW035)
+
+LIN2:   LINE=(DRDH2, DH2, DRDH3, DH3, DRQH6,QH6,DRDH4, DH4, DRQH7,QH7, &
+                 DR066,BPMV066,INTRABPM,BPMH066,DRDH5, DH5, DR074,Z074)
+
+LIN3:   LINE=(DR076,DH076,DR078,BPMV078,INTRABPM,BPMH078,DRQH8,QH8, &
+                 DR083,DV083,DRQV9,QV9,DR088,DH088,DR090,BPMV090, &
+                 INTRABPM,BPMH090,DRQH10,QH10,DR095,DV095,DRQV11,QV11, &
+                 DR100,XF100,DR102,BPMV102,INTRABPM,BPMH102,DRQH12, &
+                 QH12,DR107,MW107)
+
+LIN4:   LINE=(DR109,BPMV109,INTRABPM,BPMH109,DRQV13,QV13,DR112,DV112, &
+                 DR115,DH115,DREND)
+
+LIN5:   LINE=(DHC5,MLC5x,IJFOIL)
+!
+!   Note:  "LTB1" = LIN1  (use LIN1)
+!   Note:  "LTB2" = LIN2  (use LIN2)
+!     Define "LTB3": 
+LTB3:    LINE=(LIN3,LIN4)
+!
+!     Define Full LTB thru IJFOIL
+LTB:    LINE=(LIN1,LIN2,LIN3,LIN4,LIN5)
+!
+!=============================================================
+! TITLE, "HEBT Line from Tank9 to LTB Line"
+!                           {rev 22Feb93}
+! ***************   HEBT Line description  ***************
+
+!       HEBT drifts
+DRIFT, L18950 , L=1.895                                                    
+DRIFT, L03489 , L=0.3489                                                   
+DRIFT, L23784 , L=2.3784                                                  
+DRIFT, L03237 , L=0.3237                                                   
+DRIFT, L33150 , L=3.315                                                    
+DRIFT, L17650 , L=1.76500                                                  
+DRIFT, L17640 , L=1.76400                                                 
+DRIFT, L17641 , L=1.76400                                                 
+DRIFT, L04414 , L=0.4414                                                   
+DRIFT, L13236 , L=1.3236                                                   
+DRIFT, L10920 , L=1.09200                                                  
+DRIFT, L04510 , L=0.451                                                    
+DRIFT, L23320 , L=2.332
+DRIFT, L36690 , L=3.669
+
+!       HEBT quads
+PARAMETER, LENQ1=0.234
+PARAMETER, LENQ2=0.293
+PARAMETER, PARM=-1.
+PARAMETER, CALA = 0.01733     ! T/m/Amp
+PARAMETER, CALB = 0.1808     ! T/m/Amp
+! Deepaks polynomial for QH1 is
+! gradient=(0.00776+0.004568*i+6.5e-7*i^2+1.6e-9*i^3)/0.265
+! This is the same as is used above for the LTB quads.
+!   4/30/03 - KAB
+!
+PARAMETER, CAL1 = 0.0060655   ! T/m/DEC
+PARAMETER, CAL2 = 0.00452     ! T/m/DEC
+DAC07, PARAMETER = -236.0  ! 236.0 630.0 DAC}
+DAC17, PARAMETER =  245.7  ! 245.7 750.0 DAC} a default
+DAC29, PARAMETER =  -15.5  ! 15.5  640.0 DAC}   set of
+DAC42, PARAMETER =   19.4  ! 19.4  750.0 DAC} DAC settings
+DAC54, PARAMETER =  -12.3  ! 12.3  472.0 DAC}
+QUAD, QV07,   L= LENQ1, K1=DAC07*CALA/BRHO  !
+QUAD, QH017,  L= LENQ1, K1=DAC17*CALA/BRHO  !
+QUAD, QV029,  L= LENQ2, K1=DAC29*CALB/BRHO  !
+QUAD, QH042,  L= LENQ2, K1=DAC42*CALB/BRHO  !
+QUAD, QV054,  L= LENQ2, K1=DAC54*CALB/BRHO  !
+!QUAD, QH068,  L= LENQ2, K1=1.02944     ! this quad is beyond DH1
+
+!       HEBT kickers                                                                       
+HKICK, HK9,   KICK= 0.0 !  }
+HKICK, HK16,  KICK= 0.0 !  }  0. initial
+VKICK, VK9,   KICK= 0.0 !  }   settings
+VKICK, VK16,  KICK= 0.0 !  }
+
+!       HEBT pues                                                                          
+!PARAMETER, LENP=0.508
+MONITOR,  SEM1,   L=0.  !   }  SEMs to be
+MONITOR,  SEM2,   L=0.  !   }   replaced 
+MONITOR,  SEM3,   L=0.  !   }   by PUEs
+MONITOR,  SEM4,   L=0.  !   }    soon
+
+MARKER, TANK9
+
+!       HEBT Line
+
+HEBT:     LINE = (TANK9, L18950, QV07, L03489, HK9, VK9, L23784, &
+                  HK16, VK16, L03237, QH017, L33150, QV029, L17650, &
+                  SEM1,   L17640, QH042, L04414, L13236, SEM2,  &
+                  L17641, QV054, L10920, SEM3,   L04510)   
+
+!     HEBT1 is piece beyond LTB's DH1
+HEBT1:    LINE = (L23320, QH068,  L36690, SEM4)
+
+!
+!    For HEBT + LTB, append HEBT description and
+!       Define HLTB (HEBT + LTB) --
+HLTB:    LINE=(HEBT,LTB)
+
+  Return

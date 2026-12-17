@@ -1,0 +1,307 @@
+# Branch bta of proton_injector_to_hsr: its element definitions, then its line in beam order.
+# Units SI, angles in rad, strengths normalized (PALS conventions, ADR 0001), or fields (Bn1,
+# Bsol) where a line's momentum along it comes from tracking its beam (ADR 0012).
+# Elements are referred to by name. `eic` is the element's EIC name, from the rules in
+# naming.yaml; `eicvibe build` keeps it current (to choose a name, add it to naming.yaml's
+# names). Keep each occurrence's `id` (drifts have none: they go by name): it is its
+# identity for devices, settings and history. A new occurrence may leave it out; it then
+# gets an id derived from its name.
+branch: bta
+kind: linac
+elements:
+  bta.begin: {kind: BeginningEle}
+  placement_booster_to_bta:
+    kind: Patch
+    PatchP: {x_offset: 0.07835778829316216, y_offset: -2.220446049250313e-16, z_offset: -0.1666273494337216, y_rot: 0.03196501731140226}
+  bta.x1dhf3: {kind: Bend, length: 0.40000106666865776, BendP: {angle_ref: 0.008}}
+  bta.lek2: {kind: Drift, length: 0.0096}
+  bta.x2dhf3: {kind: Bend, length: 0.40000106666865776, BendP: {angle_ref: 0.008}}
+  bta.lek3: {kind: Drift, length: 0.0004}
+  bta.x3dhf3: {kind: Bend, length: 0.40000106666865776, BendP: {angle_ref: 0.008}}
+  bta.lek4: {kind: Drift, length: 0.0391}
+  bta.x4dhf3: {kind: Bend, length: 0.40000106666865776, BendP: {angle_ref: 0.008}}
+  bta.lek5: {kind: Drift, length: 0.3678}
+  bta.l057: {kind: Drift, length: 0.5704}
+  bta.l007: {kind: Drift, length: 0.0696}
+  bta.shfb: {kind: Sextupole, length: 0.1}
+  bta.l014: {kind: Drift, length: 0.13805}
+  bta.puehf4: {kind: Marker}
+  bta.l012: {kind: Drift, length: 0.117325}
+  bta.qhfb: {kind: Quadrupole, length: 0.493}
+  bta.l031: {kind: Drift, length: 0.295375}
+  bta.dhfb: {kind: Bend, length: 2.42, BendP: {angle_ref: 0.174533}}
+  bta.l057.2: {kind: Drift, length: 0.5704}
+  bta.l007.2: {kind: Drift, length: 0.0696}
+  bta.svfb: {kind: Sextupole, length: 0.1}
+  bta.l014.2: {kind: Drift, length: 0.13805}
+  bta.puevf5: {kind: Marker}
+  bta.l011: {kind: Drift, length: 0.111825}
+  bta.qvfb: {kind: Quadrupole, length: 0.504}
+  bta.l029: {kind: Drift, length: 0.289875}
+  bta.dhfb.2: {kind: Bend, length: 2.42, BendP: {angle_ref: 0.174533}}
+  bta.l057.3: {kind: Drift, length: 0.5704}
+  bta.l007.3: {kind: Drift, length: 0.0696}
+  bta.shfb.2: {kind: Sextupole, length: 0.1}
+  bta.l014.3: {kind: Drift, length: 0.13805}
+  bta.puehf6: {kind: Marker}
+  bta.l012.2: {kind: Drift, length: 0.117325}
+  bta.qhfb.2: {kind: Quadrupole, length: 0.493}
+  bta.mqhf6: {kind: Marker}
+  bta.drqf6: {kind: Drift, length: 0.23609999999999998}
+  bta.dhf6a1: {kind: Bend, length: 0.625, BendP: {angle_ref: -0.035745}}
+  bta.dhf6at: {kind: Kicker}
+  bta.dhf6a2: {kind: Bend, length: 0.625, BendP: {angle_ref: -0.035745}}
+  bta.dhf6t: {kind: Kicker}
+  bta.drf6a: {kind: Drift, length: 0.03949999999999998}
+  bta.dhf6b1: {kind: Bend, length: 0.66345, BendP: {angle_ref: -0.029675}}
+  bta.dhf6bt: {kind: Kicker}
+  bta.dhf6b2: {kind: Bend, length: 0.66345, BendP: {angle_ref: -0.029675}}
+  bta.drf6b: {kind: Drift, length: 0.4064}
+  bta.pueh001: {kind: Instrument}
+  bta.dr001: {kind: Drift, length: 1.2518000000000002}
+  bta.mw006: {kind: Marker}
+  bta.dr006: {kind: Drift, length: 0.43259999999999993}
+  bta.dv007: {kind: Kicker, length: 0.2286}
+  bta.dr007: {kind: Drift, length: 0.16060000000000002}
+  bta.qv1: {kind: Quadrupole, length: 0.5588}
+  bta.drq1: {kind: Drift, length: 0.4031500000000003}
+  bta.dh1a: {kind: Bend, length: 0.2666536729738865, BendP: {angle_ref: 0.018182}}
+  bta.dh1t: {kind: Kicker}
+  bta.dh1b: {kind: Bend, length: 0.2666536729738865, BendP: {angle_ref: 0.018182}}
+  bta.drd1: {kind: Drift, length: 0.353954}
+  bta.qh2a: {kind: Quadrupole, length: 0.5588}
+  bta.drq2a: {kind: Drift, length: 0.14119599999999966}
+  bta.qh2b: {kind: Quadrupole, length: 0.5588}
+  bta.drq2b: {kind: Drift, length: 0.4599000000000001}
+  bta.xf019: {kind: Marker}
+  bta.dr019: {kind: Drift, length: 0.3256999999999993}
+  bta.qv3: {kind: Quadrupole, length: 0.5588}
+  bta.drq3: {kind: Drift, length: 0.3706000000000004}
+  bta.foil024: {kind: Marker}
+  bta.dr024: {kind: Drift, length: 0.9439999999999998}
+  bta.qh4: {kind: Quadrupole, length: 0.5588}
+  bta.drq4: {kind: Drift, length: 0.48617500000000113}
+  bta.dh2: {kind: Bend, length: 2.42385, BendP: {angle_ref: 0.2757}}
+  bta.drd2: {kind: Drift, length: 0.4714249999999991}
+  bta.qv5: {kind: Quadrupole, length: 0.4985}
+  bta.dh23t: {kind: Kicker}
+  bta.drq5: {kind: Drift, length: 0.11834999999999998}
+  bta.puev046: {kind: Instrument}
+  bta.dr046: {kind: Drift, length: 0.8646750000000023}
+  bta.dh3: {kind: Bend, length: 2.42385, BendP: {angle_ref: 0.2757}}
+  bta.drd3: {kind: Drift, length: 0.4897249999999973}
+  bta.qh6: {kind: Quadrupole, length: 0.4985}
+  bta.drq6: {kind: Drift, length: 0.4714500000000008}
+  bta.xf059: {kind: Marker}
+  bta.dr059: {kind: Drift, length: 0.4698999999999991}
+  bta.mw060: {kind: Marker}
+  bta.dr060: {kind: Drift, length: 0.4601500000000023}
+  bta.qv7: {kind: Quadrupole, length: 0.4985}
+  bta.drq7y: {kind: Drift, length: 4.25075}
+  bta.mk077: {kind: Marker}
+  bta.drq7z: {kind: Drift, length: 4.25075}
+  bta.qh8: {kind: Quadrupole, length: 0.4985}
+  bta.drq8: {kind: Drift, length: 0.7341}
+  bta.dh4a: {kind: Bend, length: 0.26665081030218785, BendP: {angle_ref: 0.00854}}
+  bta.dh4t: {kind: Kicker}
+  bta.dh4b: {kind: Bend, length: 0.26665081030218785, BendP: {angle_ref: 0.00854}}
+  bta.drd4: {kind: Drift, length: 1.8078999999999987}
+  bta.qv9: {kind: Quadrupole, length: 0.4985}
+  bta.drq9: {kind: Drift, length: 2.481099999999998}
+  bta.qh10: {kind: Quadrupole, length: 0.4985}
+  bta.drq10: {kind: Drift, length: 5.030150000000003}
+  bta.mw125: {kind: Marker}
+  bta.dr125: {kind: Drift, length: 0.43049999999999866}
+  bta.dh127: {kind: Kicker, length: 0.2438}
+  bta.dr127: {kind: Drift, length: 0.29639999999999805}
+  bta.puev129: {kind: Instrument}
+  bta.dr129: {kind: Drift, length: 0.11834999999999998}
+  bta.qv11: {kind: Quadrupole, length: 0.4985}
+  bta.drq11: {kind: Drift, length: 3.01295}
+  bta.mk139: {kind: Marker}
+  bta.dr139: {kind: Drift, length: 0.430600000000002}
+  bta.dv141: {kind: Kicker, length: 0.2438}
+  bta.dr141: {kind: Drift, length: 0.29630000000000184}
+  bta.pueh143: {kind: Instrument}
+  bta.dr143: {kind: Drift, length: 0.11834999999999998}
+  bta.qh12: {kind: Quadrupole, length: 0.4985}
+  bta.drq12: {kind: Drift, length: 3.7802499999999988}
+  bta.mk156: {kind: Marker}
+  bta.dr156: {kind: Drift, length: 0.430600000000002}
+  bta.dh158: {kind: Kicker, length: 0.2438}
+  bta.dr158: {kind: Drift, length: 0.29639999999999805}
+  bta.puev160: {kind: Instrument}
+  bta.dr160: {kind: Drift, length: 0.11834999999999998}
+  bta.qv13: {kind: Quadrupole, length: 0.4985}
+  bta.drq13: {kind: Drift, length: 0.5969500000000032}
+  bta.mw166: {kind: Marker}
+  bta.dr166: {kind: Drift, length: 0.43049999999999866}
+  bta.dv168: {kind: Kicker, length: 0.2438}
+  bta.dr168: {kind: Drift, length: 0.29639999999999805}
+  bta.pueh170: {kind: Instrument}
+  bta.dr170: {kind: Drift, length: 0.11834999999999998}
+  bta.qh14: {kind: Quadrupole, length: 0.4985}
+  bta.drq14: {kind: Drift, length: 0.5067499999999983}
+  bta.dh5a: {kind: Bend, length: 0.6229286126725115, BendP: {angle_ref: -0.070395}}
+  bta.dh5t: {kind: Kicker}
+  bta.dh5b: {kind: Bend, length: 0.6229286126725115, BendP: {angle_ref: -0.070395}}
+  bta.drd5: {kind: Drift, length: 0.4516000000000008}
+  bta.dv181: {kind: Kicker, length: 0.2438}
+  bta.dr181: {kind: Drift, length: 0.3797999999999996}
+  bta.xf183: {kind: Marker}
+  bta.dr183: {kind: Drift, length: 0.5255000000000035}
+  bta.qv15: {kind: Quadrupole, length: 0.5588}
+  bta.m1: {kind: Drift, length: 2.2606}
+  bta.l20sptm1: {kind: Bend, length: 1.2309543850148328, BendP: {angle_ref: 0.054865}}
+  bta.dhl20t: {kind: Kicker}
+  bta.l20sptm2: {kind: Bend, length: 1.2309543850148328, BendP: {angle_ref: 0.054865}}
+  placement_bta_to_ags:
+    kind: Patch
+    PatchP: {x_offset: 0.07985716330163685, y_offset: 2.220446049250313e-16, z_offset: 0.0004900809836602424, y_rot: -0.0061368925550877316}
+line:
+  - {name: begin, element: bta.begin, id: occ_698}
+  - {name: placement_booster_to_bta, element: placement_booster_to_bta, id: occ_6939}
+  - {name: x1dhf3, eic: bta-dh0, element: bta.x1dhf3, id: occ_699}
+  - {name: lek2, eic: bta-dt0, element: bta.lek2}
+  - {name: x2dhf3, eic: bta-dh1:1, element: bta.x2dhf3, id: occ_701}
+  - {name: lek3, eic: bta-dt1:1, element: bta.lek3}
+  - {name: x3dhf3, eic: bta-dh1:2, element: bta.x3dhf3, id: occ_703}
+  - {name: lek4, eic: bta-dt1:2, element: bta.lek4}
+  - {name: x4dhf3, eic: bta-dh2, element: bta.x4dhf3, id: occ_705}
+  - {name: lek5, eic: bta-dt2, element: bta.lek5}
+  - {name: l057, eic: bta-dt3:1, element: bta.l057}
+  - {name: l007, eic: bta-dt3:2, element: bta.l007}
+  - {name: shfb, eic: bta-sx3, element: bta.shfb, id: occ_709}
+  - {name: l014, eic: bta-dt3:3, element: bta.l014}
+  - {name: puehf4, eic: bta-mark3, element: bta.puehf4, id: occ_711}
+  - {name: l012, eic: bta-dt3:4, element: bta.l012}
+  - {name: qhfb, eic: bta-q4, element: bta.qhfb, id: occ_713}
+  - {name: l031, eic: bta-dt4, element: bta.l031}
+  - {name: dhfb, eic: bta-dh6, element: bta.dhfb, id: occ_715}
+  - {name: l057.2, eic: bta-dt7:1, element: bta.l057.2}
+  - {name: l007.2, eic: bta-dt7:2, element: bta.l007.2}
+  - {name: svfb, eic: bta-sx7, element: bta.svfb, id: occ_718}
+  - {name: l014.2, eic: bta-dt7:3, element: bta.l014.2}
+  - {name: puevf5, eic: bta-mark7, element: bta.puevf5, id: occ_720}
+  - {name: l011, eic: bta-dt7:4, element: bta.l011}
+  - {name: qvfb, eic: bta-q8, element: bta.qvfb, id: occ_722}
+  - {name: l029, eic: bta-dt8, element: bta.l029}
+  - {name: dhfb.2, eic: bta-dh10, element: bta.dhfb.2, id: occ_724}
+  - {name: l057.3, eic: bta-dt11:1, element: bta.l057.3}
+  - {name: l007.3, eic: bta-dt11:2, element: bta.l007.3}
+  - {name: shfb.2, eic: bta-sx11, element: bta.shfb.2, id: occ_727}
+  - {name: l014.3, eic: bta-dt11:3, element: bta.l014.3}
+  - {name: puehf6, eic: bta-mark11, element: bta.puehf6, id: occ_729}
+  - {name: l012.2, eic: bta-dt11:4, element: bta.l012.2}
+  - {name: qhfb.2, eic: bta-q12, element: bta.qhfb.2, id: occ_731}
+  - {name: mqhf6, eic: bta-mark12, element: bta.mqhf6, id: occ_732}
+  - {name: drqf6, eic: bta-dt12, element: bta.drqf6}
+  - {name: dhf6a1, eic: bta-dh13:1, element: bta.dhf6a1, id: occ_734}
+  - {name: dhf6at, eic: bta-t13:1, element: bta.dhf6at, id: occ_735}
+  - {name: dhf6a2, eic: bta-dh13:2, element: bta.dhf6a2, id: occ_736}
+  - {name: dhf6t, eic: bta-t13:2, element: bta.dhf6t, id: occ_737}
+  - {name: drf6a, eic: bta-dt13, element: bta.drf6a}
+  - {name: dhf6b1, eic: bta-dh14, element: bta.dhf6b1, id: occ_739}
+  - {name: dhf6bt, eic: bta-t14, element: bta.dhf6bt, id: occ_740}
+  - {name: dhf6b2, eic: bta-dh15, element: bta.dhf6b2, id: occ_741}
+  - {name: drf6b, eic: bta-dt15, element: bta.drf6b}
+  - {name: pueh001, eic: bta-b15, element: bta.pueh001, id: occ_743}
+  - {name: dr001, eic: bta-dt16, element: bta.dr001}
+  - {name: mw006, eic: bta-mark16, element: bta.mw006, id: occ_745}
+  - {name: dr006, eic: bta-dt17:1, element: bta.dr006}
+  - {name: dv007, eic: bta-t17, element: bta.dv007, id: occ_747}
+  - {name: dr007, eic: bta-dt17:2, element: bta.dr007}
+  - {name: qv1, eic: bta-q18, element: bta.qv1, id: occ_749}
+  - {name: drq1, eic: bta-dt18, element: bta.drq1}
+  - {name: dh1a, eic: bta-dh18, element: bta.dh1a, id: occ_751}
+  - {name: dh1t, eic: bta-t18, element: bta.dh1t, id: occ_752}
+  - {name: dh1b, eic: bta-dh19, element: bta.dh1b, id: occ_753}
+  - {name: drd1, eic: bta-dt19, element: bta.drd1}
+  - {name: qh2a, eic: bta-q20:1, element: bta.qh2a, id: occ_755}
+  - {name: drq2a, eic: bta-dt20, element: bta.drq2a}
+  - {name: qh2b, eic: bta-q20:2, element: bta.qh2b, id: occ_757}
+  - {name: drq2b, eic: bta-dt21:1, element: bta.drq2b}
+  - {name: xf019, eic: bta-mark21, element: bta.xf019, id: occ_759}
+  - {name: dr019, eic: bta-dt21:2, element: bta.dr019}
+  - {name: qv3, eic: bta-q22, element: bta.qv3, id: occ_761}
+  - {name: drq3, eic: bta-dt22, element: bta.drq3}
+  - {name: foil024, eic: bta-mark22, element: bta.foil024, id: occ_763}
+  - {name: dr024, eic: bta-dt23, element: bta.dr024}
+  - {name: qh4, eic: bta-q24, element: bta.qh4, id: occ_765}
+  - {name: drq4, eic: bta-dt24, element: bta.drq4}
+  - {name: dh2, eic: bta-dh26, element: bta.dh2, id: occ_767}
+  - {name: drd2, eic: bta-dt27, element: bta.drd2}
+  - {name: qv5, eic: bta-q27, element: bta.qv5, id: occ_769}
+  - {name: dh23t, eic: bta-t27, element: bta.dh23t, id: occ_770}
+  - {name: drq5, eic: bta-dt28:1, element: bta.drq5}
+  - {name: puev046, eic: bta-b28, element: bta.puev046, id: occ_772}
+  - {name: dr046, eic: bta-dt28:2, element: bta.dr046}
+  - {name: dh3, eic: bta-dh31, element: bta.dh3, id: occ_774}
+  - {name: drd3, eic: bta-dt31, element: bta.drd3}
+  - {name: qh6, eic: bta-q32, element: bta.qh6, id: occ_776}
+  - {name: drq6, eic: bta-dt32, element: bta.drq6}
+  - {name: xf059, eic: bta-mark32, element: bta.xf059, id: occ_778}
+  - {name: dr059, eic: bta-dt33:1, element: bta.dr059}
+  - {name: mw060, eic: bta-mark33, element: bta.mw060, id: occ_780}
+  - {name: dr060, eic: bta-dt33:2, element: bta.dr060}
+  - {name: qv7, eic: bta-q34, element: bta.qv7, id: occ_782}
+  - {name: drq7y, eic: bta-dt38, element: bta.drq7y}
+  - {name: mk077, eic: bta-mark38, element: bta.mk077, id: occ_784}
+  - {name: drq7z, eic: bta-dt42, element: bta.drq7z}
+  - {name: qh8, eic: bta-q43, element: bta.qh8, id: occ_786}
+  - {name: drq8, eic: bta-dt43, element: bta.drq8}
+  - {name: dh4a, eic: bta-dh44:1, element: bta.dh4a, id: occ_788}
+  - {name: dh4t, eic: bta-t44, element: bta.dh4t, id: occ_789}
+  - {name: dh4b, eic: bta-dh44:2, element: bta.dh4b, id: occ_790}
+  - {name: drd4, eic: bta-dt46, element: bta.drd4}
+  - {name: qv9, eic: bta-q46, element: bta.qv9, id: occ_792}
+  - {name: drq9, eic: bta-dt49, element: bta.drq9}
+  - {name: qh10, eic: bta-q49, element: bta.qh10, id: occ_794}
+  - {name: drq10, eic: bta-dt54, element: bta.drq10}
+  - {name: mw125, eic: bta-mark54, element: bta.mw125, id: occ_796}
+  - {name: dr125, eic: bta-dt55:1, element: bta.dr125}
+  - {name: dh127, eic: bta-t55, element: bta.dh127, id: occ_798}
+  - {name: dr127, eic: bta-dt55:2, element: bta.dr127}
+  - {name: puev129, eic: bta-b55, element: bta.puev129, id: occ_800}
+  - {name: dr129, eic: bta-dt55:3, element: bta.dr129}
+  - {name: qv11, eic: bta-q56, element: bta.qv11, id: occ_802}
+  - {name: drq11, eic: bta-dt59:1, element: bta.drq11}
+  - {name: mk139, eic: bta-mark59, element: bta.mk139, id: occ_804}
+  - {name: dr139, eic: bta-dt59:2, element: bta.dr139}
+  - {name: dv141, eic: bta-t60, element: bta.dv141, id: occ_806}
+  - {name: dr141, eic: bta-dt60:1, element: bta.dr141}
+  - {name: pueh143, eic: bta-b60, element: bta.pueh143, id: occ_808}
+  - {name: dr143, eic: bta-dt60:2, element: bta.dr143}
+  - {name: qh12, eic: bta-q61, element: bta.qh12, id: occ_810}
+  - {name: drq12, eic: bta-dt64, element: bta.drq12}
+  - {name: mk156, eic: bta-mark64, element: bta.mk156, id: occ_812}
+  - {name: dr156, eic: bta-dt65:1, element: bta.dr156}
+  - {name: dh158, eic: bta-t65, element: bta.dh158, id: occ_814}
+  - {name: dr158, eic: bta-dt65:2, element: bta.dr158}
+  - {name: puev160, eic: bta-b65, element: bta.puev160, id: occ_816}
+  - {name: dr160, eic: bta-dt65:3, element: bta.dr160}
+  - {name: qv13, eic: bta-q66, element: bta.qv13, id: occ_818}
+  - {name: drq13, eic: bta-dt66, element: bta.drq13}
+  - {name: mw166, eic: bta-mark66, element: bta.mw166, id: occ_820}
+  - {name: dr166, eic: bta-dt67:1, element: bta.dr166}
+  - {name: dv168, eic: bta-t67, element: bta.dv168, id: occ_822}
+  - {name: dr168, eic: bta-dt67:2, element: bta.dr168}
+  - {name: pueh170, eic: bta-b67, element: bta.pueh170, id: occ_824}
+  - {name: dr170, eic: bta-dt68, element: bta.dr170}
+  - {name: qh14, eic: bta-q68, element: bta.qh14, id: occ_826}
+  - {name: drq14, eic: bta-dt69, element: bta.drq14}
+  - {name: dh5a, eic: bta-dh69, element: bta.dh5a, id: occ_828}
+  - {name: dh5t, eic: bta-t69, element: bta.dh5t, id: occ_829}
+  - {name: dh5b, eic: bta-dh70, element: bta.dh5b, id: occ_830}
+  - {name: drd5, eic: bta-dt70, element: bta.drd5}
+  - {name: dv181, eic: bta-t71, element: bta.dv181, id: occ_832}
+  - {name: dr181, eic: bta-dt71:1, element: bta.dr181}
+  - {name: xf183, eic: bta-mark71, element: bta.xf183, id: occ_834}
+  - {name: dr183, eic: bta-dt71:2, element: bta.dr183}
+  - {name: qv15, eic: bta-q72, element: bta.qv15, id: occ_836}
+  - {name: m1, eic: bta-dt74, element: bta.m1}
+  - {name: l20sptm1, eic: bta-dh75, element: bta.l20sptm1, id: occ_838}
+  - {name: dhl20t, eic: bta-t75, element: bta.dhl20t, id: occ_839}
+  - {name: l20sptm2, eic: bta-dh77, element: bta.l20sptm2, id: occ_840}
+  - {name: placement_bta_to_ags, element: placement_bta_to_ags, id: occ_6941}
+  - {name: bta_to_ags, element: fork, fork: {to: ags, at: bta_l20_projected, side: exit}, id: occ_6942}

@@ -1,0 +1,67 @@
+# Branch hebt of proton_injector_to_hsr: its element definitions, then its line in beam order.
+# Units SI, angles in rad, strengths normalized (PALS conventions, ADR 0001), or fields (Bn1,
+# Bsol) where a line's momentum along it comes from tracking its beam (ADR 0012).
+# Elements are referred to by name. `eic` is the element's EIC name, from the rules in
+# naming.yaml; `eicvibe build` keeps it current (to choose a name, add it to naming.yaml's
+# names). Keep each occurrence's `id` (drifts have none: they go by name): it is its
+# identity for devices, settings and history. A new occurrence may leave it out; it then
+# gets an id derived from its name.
+branch: hebt
+kind: linac
+elements:
+  hebt.begin: {kind: BeginningEle}
+  placement_rfq_mebt_dtl_to_hebt: {kind: Patch, PatchP: {y_rot: 2.4914302544583912e-17}}
+  hebt.tank9: {kind: Marker}
+  hebt.l18950: {kind: Drift, length: 1.895}
+  hebt.qv07: {kind: Quadrupole, length: 0.234}
+  hebt.l03489: {kind: Drift, length: 0.3489}
+  hebt.hk9: {kind: Kicker}
+  hebt.vk9: {kind: Kicker}
+  hebt.l23784: {kind: Drift, length: 2.3784}
+  hebt.hk16: {kind: Kicker}
+  hebt.vk16: {kind: Kicker}
+  hebt.l03237: {kind: Drift, length: 0.3237}
+  hebt.qh017: {kind: Quadrupole, length: 0.234}
+  hebt.l33150: {kind: Drift, length: 3.315}
+  hebt.qv029: {kind: Quadrupole, length: 0.293}
+  hebt.l17650: {kind: Drift, length: 1.765}
+  hebt.sem1: {kind: Instrument}
+  hebt.l17640: {kind: Drift, length: 1.764}
+  hebt.qh042: {kind: Quadrupole, length: 0.293}
+  hebt.l04414: {kind: Drift, length: 0.4414}
+  hebt.l13236: {kind: Drift, length: 1.3236}
+  hebt.sem2: {kind: Instrument}
+  hebt.l17641: {kind: Drift, length: 1.764}
+  hebt.qv054: {kind: Quadrupole, length: 0.293}
+  hebt.l10920: {kind: Drift, length: 1.092}
+  hebt.sem3: {kind: Instrument}
+  hebt.l04510: {kind: Drift, length: 0.451}
+line:
+  - {name: begin, element: hebt.begin, id: occ_21}
+  - {name: placement_rfq_mebt_dtl_to_hebt, element: placement_rfq_mebt_dtl_to_hebt, id: occ_6933}
+  - {name: tank9, eic: hebt-mark0, element: hebt.tank9, id: occ_22}
+  - {name: l18950, eic: hebt-dt2:1, element: hebt.l18950}
+  - {name: qv07, eic: hebt-q2, element: hebt.qv07, id: occ_24}
+  - {name: l03489, eic: hebt-dt2:2, element: hebt.l03489}
+  - {name: hk9, eic: hebt-t2:1, element: hebt.hk9, id: occ_26}
+  - {name: vk9, eic: hebt-t2:2, element: hebt.vk9, id: occ_27}
+  - {name: l23784, eic: hebt-dt5:1, element: hebt.l23784}
+  - {name: hk16, eic: hebt-t5:1, element: hebt.hk16, id: occ_29}
+  - {name: vk16, eic: hebt-t5:2, element: hebt.vk16, id: occ_30}
+  - {name: l03237, eic: hebt-dt5:2, element: hebt.l03237}
+  - {name: qh017, eic: hebt-q5, element: hebt.qh017, id: occ_32}
+  - {name: l33150, eic: hebt-dt9, element: hebt.l33150}
+  - {name: qv029, eic: hebt-q9, element: hebt.qv029, id: occ_34}
+  - {name: l17650, eic: hebt-dt11, element: hebt.l17650}
+  - {name: sem1, eic: hebt-b11, element: hebt.sem1, id: occ_36}
+  - {name: l17640, eic: hebt-dt13:1, element: hebt.l17640}
+  - {name: qh042, eic: hebt-q13, element: hebt.qh042, id: occ_38}
+  - {name: l04414, eic: hebt-dt13:2, element: hebt.l04414}
+  - {name: l13236, eic: hebt-dt15, element: hebt.l13236}
+  - {name: sem2, eic: hebt-b15, element: hebt.sem2, id: occ_41}
+  - {name: l17641, eic: hebt-dt16, element: hebt.l17641}
+  - {name: qv054, eic: hebt-q17, element: hebt.qv054, id: occ_43}
+  - {name: l10920, eic: hebt-dt18:1, element: hebt.l10920}
+  - {name: sem3, eic: hebt-b18, element: hebt.sem3, id: occ_45}
+  - {name: l04510, eic: hebt-dt18:2, element: hebt.l04510}
+  - {name: hebt_to_ltb, element: fork, fork: {to: ltb}, id: occ_6936}

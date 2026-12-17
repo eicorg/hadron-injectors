@@ -1,0 +1,633 @@
+
+
+
+
+p:=BRHO/3.3356;
+
+CONV:=0.0254;
+
+gam=4.5/1.7928474;
+mass = 0.93827231;
+MOM :=  sqrt(gam*gam-1)*mass;
+
+KQS:=0.0;
+QHFS: QUADRUPOLE, L:=LENQ, K1 := KQS, TILT;
+
+QV15_L20: MATRIX, TYPE=XTEN, L=3.87  , 
+  RM(1,1) =1.0245 ,
+  RM(1,2) =3.9213 ,
+  RM(1,3) = 0.00 ,
+  RM(1,4) = -0.0 ,
+  RM(1,5) = 0.00 ,
+  RM(1,6) = -0.002 ,
+  RM(2,1) = 0.01281 ,
+  RM(2,2) = 1.0252 ,
+  RM(2,3) = 0.000 ,
+  RM(2,4) = -0.0 ,
+  RM(2,5) = 0.000 ,
+  RM(2,6) = -0.001 ,
+  RM(3,1) = 0.0 ,
+  RM(3,2) = 0.0 ,
+  RM(3,3) = 0.9756 ,
+  RM(3,4) = 3.828 ,
+  RM(4,1) = -0.000 ,
+  RM(4,2) = -0.00 ,
+  RM(4,3) = -0.01276 ,
+  RM(4,4) =  0.9749 ;
+
+MQV15A06: MATRIX, TYPE=XTEN, L=82.7   ,
+  RM(1,1) =-0.7554 ,
+  RM(1,2) =11.587 ,
+  RM(1,3) = 0.00 ,
+  RM(1,4) = -0.0 ,
+  RM(1,5) = 0.00 ,
+  RM(1,6) = 0.277 , // 0.0
+  RM(2,1) = 0.00907 ,
+  RM(2,2) =-1.463 ,
+  RM(2,3) = 0.000 ,
+  RM(2,4) = -0.0 ,
+  RM(2,5) = 0.000 ,
+  RM(2,6) = -0.1238 ,
+  RM(3,1) = 0.0 ,
+  RM(3,2) = 0.0 ,
+  RM(3,3) = 1.177 ,
+  RM(3,4) = 20.706 ,
+  RM(4,1) = -0.000 ,
+  RM(4,2) = -0.00 ,
+  RM(4,3) =  0.08971 ,
+  RM(4,4) =  2.4286 ,
+  RM(5,1) = -0.115455 ,
+  RM(5,2) =  0.800302 ,
+  RM(5,3) =  0.0 ,
+  RM(5,4) =  0.0 ,
+  RM(5,5) =  1.0 ,
+  RM(5,6) =  0.080013 ;
+
+
+QV15A06: MATRIX, TYPE=XTEN, L=82.7   ,
+  RM(1,1) =-0.855811 ,
+  RM(1,2) =9.186204  ,
+  RM(1,3) = 0.00 ,
+  RM(1,4) = -0.0 ,
+  RM(1,5) = 0.00 ,
+  RM(1,6) = 0.364882 , // 0.0
+  RM(2,1) = 0.025844 ,
+  RM(2,2) =-1.445994  ,
+  RM(2,3) = 0.000 ,
+  RM(2,4) = -0.0 ,
+  RM(2,5) = 0.000 ,
+  RM(2,6) = -0.144759 ,
+  RM(3,1) = 0.0 ,
+  RM(3,2) = 0.0 ,
+  RM(3,3) = 1.038907  ,
+  RM(3,4) = 21.614951 ,
+  RM(4,1) = -0.000 ,
+  RM(4,2) = -0.00 ,
+  RM(4,3) =  0.061744 ,
+  RM(4,4) =  2.247117 ,
+  RM(5,1) = -0.115455 ,
+  RM(5,2) =  0.800302 ,
+  RM(5,3) =  0.0 ,
+  RM(5,4) =  0.0 ,
+  RM(5,5) =  1.0 ,
+  RM(5,6) =  0.080013  ;
+
+
+MQV15A15: MATRIX, TYPE=XTEN, L=112.7   ,
+  RM(1,1) =-0.5046 ,
+  RM(1,2) =-5.842 ,
+  RM(1,3) = 0.00 ,
+  RM(1,4) = -0.0 ,
+  RM(1,5) = 0.00 ,
+  RM(1,6) =-3.08 ,  //-6.08 
+  RM(2,1) = 0.1076 ,
+  RM(2,2) =-0.7368 ,
+  RM(2,3) = 0.000 ,
+  RM(2,4) = -0.0 ,
+  RM(2,5) = 0.000 ,
+  RM(2,6) = -0.0842 ,
+  RM(3,1) = 0.0 ,
+  RM(3,2) = 0.0 ,
+  RM(3,3) =-1.380 ,
+  RM(3,4) =-9.336 ,
+  RM(4,1) = -0.000 ,
+  RM(4,2) = -0.00 ,
+  RM(4,3) = -0.0389 ,
+  RM(4,4) = -0.9879 ,
+  RM(5,1) = -0.410359  ,
+  RM(5,2) =  0.912149  ,
+  RM(5,3) =  0.0 ,
+  RM(5,4) =  0.0 ,
+  RM(5,5) =  1.0 ,
+  RM(5,6) =  -0.369566  ;
+
+
+QV15A15: MATRIX, TYPE=XTEN, L=112.7   ,
+  RM(1,1) =-0.529078 ,
+  RM(1,2) =-6.773271 ,
+  RM(1,3) = 0.00 ,
+  RM(1,4) = -0.0 ,
+  RM(1,5) = 0.00 ,
+  RM(1,6) =-3.256017 ,  //-6.08 
+  RM(2,1) = 0.110620  ,
+  RM(2,2) =-0.474080  ,
+  RM(2,3) = 0.000 ,
+  RM(2,4) = -0.0 ,
+  RM(2,5) = 0.000 ,
+  RM(2,6) = -0.092952 ,
+  RM(3,1) = 0.0 ,
+  RM(3,2) = 0.0 ,
+  RM(3,3) =-1.599497 ,
+  RM(3,4) =-16.096271 ,
+  RM(4,1) = -0.000 ,
+  RM(4,2) = -0.00 ,
+  RM(4,3) = -0.028561 ,
+  RM(4,4) = -0.912588 , 
+  RM(5,1) = -0.410359  ,
+  RM(5,2) =  0.912149  ,
+  RM(5,3) =  0.0 ,
+  RM(5,4) =  0.0 ,
+  RM(5,5) =  1.0 ,
+  RM(5,6) =  -0.369566  ;
+
+
+
+
+
+
+
+
+D2SL:=23.99664 *CONV ;
+D2TL:=23.99548 *CONV ;
+D2LL:=23.99428 *CONV ;
+D2HL:=29.99714 *CONV ;
+D5LL:=59.99428 *CONV ;
+D10L:=59.99367 *CONV ;
+
+D2S: DRIFT, L:=23.99664 *CONV ;
+D2T: DRIFT, L:=23.99548 *CONV ;
+D2L: DRIFT, L:=23.99428 *CONV ;
+D2H: DRIFT, L:=29.99714 *CONV ;
+D5L: DRIFT, L:=59.99428 *CONV ;
+D10: DRIFT, L:=59.99367 *CONV ;
+
+
+LENS:= 0.655        ;//  25.8 in.
+SXH  : SEXTUPOLE,  L= LENS, K2= SXHC;
+SXV  : SEXTUPOLE,  L= LENS, K2= SXVC;
+DSS: DRIFT, L:=(D5LL-LENS)/2;
+
+
+
+SXHC:= PSH*2.*0.1016*XSH/BRHO ;//WRONGdEh=( 0.138*XSh - 0.071*XSv)/p
+SXVC:= PSV*2.*0.1016*XSV/BRHO ;//WRONGdEv=(-0.064*XSh + 0.151*XSv)/p
+
+
+
+DPUE:   DRIFT, L:=0.287;
+D2TX:   DRIFT, L:=D2T[L]-0.287;
+D2LX:   DRIFT, L:=D2L[L]-0.287;
+
+PUE_A02:   MARKER;
+PUE_A04:   MARKER;
+PUE_A08:   MARKER;
+PUE_A12:   MARKER;
+PUE_A14:   MARKER;
+PUE_A18:   MARKER;
+
+
+
+KPOL := 0;
+QPOL:   QUADRUPOLE, L:=LENQ, K1 := KPOL;
+
+
+
+
+XQHP2:= XQH*XQH;
+XQHP3:= XQH*XQHP2;
+XQHP4:= XQH*XQHP3;
+XQHP5:= XQH*XQHP4;
+XQHP6:= XQH*XQHP5;
+
+XQVP2:= XQV*XQV;
+XQVP3:= XQV*XQVP2;
+XQVP4:= XQV*XQVP3;
+XQVP5:= XQV*XQVP4;
+XQVP6:= XQV*XQVP5;
+
+B1QH:= -1.398198E-19*XQHP6 + 2.58039E-16*XQHP5 - 1.11109E-13*XQHP4
+                   -6.402958E-11*XQHP3 + 6.384814E-8*XQHP2 + 1.719269E-3*XQH 
+                   + 1.771798E-3 ;
+
+B1QV:= -1.398198E-19*XQVP6 + 2.58039E-16*XQVP5 - 1.11109E-13*XQVP4
+                   -6.402958E-11*XQVP3 + 6.384814E-8*XQVP2 + 1.719269E-3*XQV 
+                   + 1.771798E-3 
+
+PQH:=1.0;
+PQV:=1.0;
+
+KQH:= PQH*B1QH/(BRHO*LENQ);
+KQV:= PQV*B1QV/(BRHO*LENQ);
+
+DHCA02KICKER:= 0.0;
+DHCA08KICKER:= 0.0;
+DHCA12KICKER:= 0.0;
+DHCA18KICKER:= 0.0;
+
+DVCA02KICKER:= 0.0;
+DVCA08KICKER:= 0.0;
+DVCA12KICKER:= 0.0;
+DVCA18KICKER:= 0.0;
+
+DHCA02: HKICKER, L=0.0, KICKER=DHCA02KICKER;
+DHCA08: HKICKER, L=0.0, KICKER=DHCA08KICKER;
+DHCA12: HKICKER, L=0.0, KICKER=DHCA12KICKER;
+DHCA18: HKICKER, L=0.0, KICKER=DHCA18KICKER;
+
+DVCA02: VKICKER, L=0.0, KICKER=DVCA02KICKER;
+DVCA08: VKICKER, L=0.0, KICKER=DVCA08KICKER;
+DVCA12: VKICKER, L=0.0, KICKER=DVCA12KICKER;
+DVCA18: VKICKER, L=0.0, KICKER=DVCA18KICKER;
+
+A1_k:=0.0;
+A2_k:=0.0;
+A3_k:=0.0;
+A4_k:=0.0;
+A5_k:=0.0;
+A6_k:=0.0;
+A7_k:=0.0;
+A8_k:=0.0;
+A9_k:=0.0;
+A10_k:=0.0;
+A11_k:=0.0;
+A12_k:=0.0;
+A13_k:=0.0;
+A14_k:=0.0;
+A15_k:=0.0;
+A16_k:=0.0;
+A17_k:=0.0;
+A18_k:=0.0;
+A19_k:=0.0;
+A20_k:=0.0;
+
+K_A1: hkicker, L = 0.0 Kick=A1_k;
+K_A2: hkicker, L = 0.0 Kick=A2_k;
+K_A3: hkicker, L = 0.0 Kick=A3_k;
+K_A4: hkicker, L = 0.0 Kick=A4_k;
+K_A5: hkicker, L = 0.0 Kick=A5_k;
+K_A6: hkicker, L = 0.0 Kick=A6_k;
+K_A7: hkicker, L = 0.0 Kick=A7_k;
+K_A8: hkicker, L = 0.0 Kick=A8_k;
+K_A9: hkicker, L = 0.0 Kick=A9_k;
+K_A10: hkicker, L = 0.0 Kick=A10_k;
+K_A11: hkicker, L = 0.0 Kick=A11_k;
+K_A12: hkicker, L = 0.0 Kick=A12_k;
+K_A13: hkicker, L = 0.0 Kick=A13_k;
+K_A14: hkicker, L = 0.0 Kick=A14_k;
+K_A15: hkicker, L = 0.0 Kick=A15_k;
+K_A16: hkicker, L = 0.0 Kick=A16_k;
+K_A17: hkicker, L = 0.0 Kick=A17_k;
+K_A18: hkicker, L = 0.0 Kick=A18_k;
+K_A19: hkicker, L = 0.0 Kick=A19_k;
+K_A20: hkicker, L = 0.0 Kick=A20_k;
+
+D5LL:=59.99428*0.0254 ;
+DSQ: DRIFT, L:=D5LL/2 - LENQ;
+
+LENQ:= 0.39088       ;// 15.4- in.
+
+QHFH: QUADRUPOLE, L:=LENQ, K1 := KQH;
+QHFV: QUADRUPOLE, L:=LENQ, K1 := KQV;
+
+LG10:=2.413    ;// total length of G10 kicker 
+DSG10: DRIFT, L:=(D10L-LG10/2.);
+A10kick:=0.0;
+SMA10: hkicker, L = LG10,  Kick = A10kick;
+A20kick:=0.0;
+SMA20: hkicker, L = LG10,  Kick = A20kick;
+SSA10: Line = (DSG10, SMA10);
+SSA20:   Line = (DSG10, SMA20);
+
+LENA:= 94*0.0254 ;//length in meters
+LENB:= 79*0.0254;
+LENC:= 94*0.0254;
+
+ANGA:= -0.0279650307   ;//angle in radians
+ANGB:= -0.0235023009;
+ANGC:= -0.0279650307;
+
+
+
+
+
+BDOT:=0.0     ;//initialize to zero
+XQH:=0.0     ;// Horizontal Quads current
+XQV:=0.0     ;// Vertical Quads current
+XQS:=0.0     ;// Skew Quads current
+XSH:=0.0     ;// Horizontal Sextupole current
+XSV:=0.0     ;// Vertical Sextupole current
+XSD:=0.0     ;// Drive Sextupole current
+
+   K1AFM3 :=  0.0;
+   K1AFM2 := -9.9628200E-6;
+   K1AFM1 := -2.7124400E-4;
+   K1AF0 :=   0.0487709;
+   K1AF1 :=   4.2519700E-5;
+   K1AF2 :=  -1.5027310E-5 ;
+   K1AF3 :=   1.9900440E-6;
+   K1AF4 :=  -1.2474890E-7;
+   K1AF5 :=   3.7239700E-9;
+   K1AF6 :=  -4.3303320E-11;
+
+   K1ADM3 :=  0.0;
+   K1ADM2 :=  1.0494200E-5;
+   K1ADM1 :=  2.7764700E-4;
+   K1AD0 :=  -0.0487187;
+   K1AD1 :=  -4.4223160E-5;
+   K1AD2 :=   1.5432060E-5;
+   K1AD3 :=  -2.0235660E-6;
+   K1AD4 :=   1.2581210E-7;
+   K1AD5 :=  -3.7265440E-9;
+   K1AD6 :=   4.3053950E-11;
+;
+   K1BFM3 :=  0.0;
+   K1BFM2 := -1.0370300E-5;
+   K1BFM1 := -2.7908700E-4;
+   K1BF0 :=   0.0485774;
+   K1BF1 :=   4.1807340E-5;
+   K1BF2 :=  -1.4546960E-5;
+   K1BF3 :=   1.9047810E-6;
+   K1BF4 :=  -1.1846940E-7;
+   K1BF5 :=   3.5161530E-9;
+   K1BF6 :=  -4.0853520E-11;
+;
+   K1BDM3 :=  0.0;
+   K1BDM2 :=  1.0855000E-5;
+   K1BDM1 :=  2.8391800E-4;
+   K1BD0 :=  -0.048532;
+   K1BD1 :=  -4.3289400E-5;
+   K1BD2 :=   1.4902690E-5;
+   K1BD3 :=  -1.9351350E-6;
+   K1BD4 :=   1.1951780E-7;
+   K1BD5 :=  -3.5235550E-9;
+   K1BD6 :=   4.0708920E-11;
+;
+   K1CFM3 :=  0.0;
+   K1CFM2 :=  1.9389200E-5;
+   K1CFM1 :=  3.7263000E-4;
+   K1CF0 :=   0.0485356;
+   K1CF1 :=   1.5650290E-5;
+   K1CF2 :=  -7.0134400E-6;
+   K1CF3 :=   1.1275010E-6;
+   K1CF4 :=  -8.2173200E-8;
+   K1CF5 :=   2.7713320E-9;
+   K1CF6 :=  -3.5625590E-11;
+;
+   K1CDM3 :=  0.0;
+   K1CDM2 := -1.8159700E-5;
+   K1CDM1 := -3.6821400E-4;
+   K1CD0 :=  -0.0484683;
+   K1CD1 :=  -1.4804670E-5;
+   K1CD2 :=   6.8025790E-6;
+   K1CD3 :=  -1.1017970E-6;
+   K1CD4 :=   8.0248420E-8;
+   K1CD5 :=  -2.6963500E-9;
+   K1CD6 :=   3.4569950E-11;
+
+  K1AD := K1ADM3/(p*p*p)+ K1ADM2/(p*p)+ K1ADM1/p + K1AD0+K1AD1*p 
+       +K1AD2*p*p+K1AD3*p*p*p+K1AD4*p*p*p*p+K1AD5*p*p*p*p*p  
+       +K1AD6*p*p*p*p*p*p   ;
+  K1AF := K1AFM3/(p*p*p)+ K1AFM2/(p*p)+ K1AFM1/p + K1AF0+K1AF1*p 
+       +K1AF2*p*p+K1AF3*p*p*p+K1AF4*p*p*p*p+K1AF5*p*p*p*p*p 
+       +K1AF6*p*p*p*p*p*p ;
+;
+  K1BD := K1BDM3/(p*p*p)+ K1BDM2/(p*p)+ K1BDM1/p + K1BD0+K1BD1*p 
+       +K1BD2*p*p+K1BD3*p*p*p+K1BD4*p*p*p*p+K1BD5*p*p*p*p*p 
+       +K1BD6*p*p*p*p*p*p ;
+  K1BF := K1BFM3/(p*p*p)+ K1BFM2/(p*p)+ K1BFM1/p + K1BF0+K1BF1*p 
+       +K1BF2*p*p+K1BF3*p*p*p+K1BF4*p*p*p*p+K1BF5*p*p*p*p*p 
+       +K1BF6*p*p*p*p*p*p ;
+;
+  K1CD := K1CDM3/(p*p*p)+ K1CDM2/(p*p)+ K1CDM1/p + K1CD0+K1CD1*p 
+       +K1CD2*p*p+K1CD3*p*p*p+K1CD4*p*p*p*p+K1CD5*p*p*p*p*p 
+       +K1CD6*p*p*p*p*p*p ;
+  K1CF := K1CFM3/(p*p*p)+ K1CFM2/(p*p)+ K1CFM1/p + K1CF0+K1CF1*p 
+       +K1CF2*p*p+K1CF3*p*p*p+K1CF4*p*p*p*p+K1CF5*p*p*p*p*p 
+       +K1CF6*p*p*p*p*p*p ;
+
+
+
+
+
+  K2ADM3 := -4.54103E-5;
+  K2ADM2 :=  3.86648E-4;
+  K2ADM1 :=  -5.15221E-3;
+  K2AD0  := -6.23676E-3;
+  K2AD1  :=  -8.21074E-5;
+  K2AD2  :=  2.94841E-5;
+  K2AD3  :=  -2.63597E-6  ;
+  K2AD4  :=  2.17817E-9;
+  K2AD5  :=  6.02362E-9;
+  K2AD6  := -1.60702E-10;
+;
+  K2AFM3 :=  -2.11163E-5;
+  K2AFM2 :=  2.31252E-4;
+  K2AFM1 :=  -4.98909E-3;
+  K2AF0  :=  -6.35613E-3;
+  K2AF1  :=  -1.3545E-4;
+  K2AF2  :=  5.20196E-5;
+  K2AF3  :=  -5.93495E-6;
+  K2AF4  :=  2.12422E-7;
+  K2AF5  :=  6.36497E-11;
+  K2AF6  :=  -9.88187E-11;
+;
+  K2BDM3 :=  -5.33308E-5  ;
+  K2BDM2 :=  4.61419E-4;
+  K2BDM1 :=  -5.36794E-3;
+  K2BD0  :=  -7.54801E-3;
+  K2BD1  :=  -8.46257E-5;
+  K2BD2  :=  3.25779E-5;
+  K2BD3  :=  -3.46201E-6;
+  K2BD4  :=  7.60854E-8;
+  K2BD5  :=  3.2396E-9;
+  K2BD6  :=  -1.24659E-10;
+
+  K2BFM3 :=  -3.35980E-5;
+  K2BFM2 :=  3.42004E-4;
+  K2BFM1 :=  -5.26172E-3;
+  K2BF0  :=  -7.65876E-3;
+  K2BF1  :=  -1.20210E-4;
+  K2BF2  :=  4.83680E-5;
+  K2BF3  :=  -5.85176E-6;
+  K2BF4  :=  2.31758E-7;
+  K2BF5  :=  -1.23709E-9;
+  K2BF6  :=  -7.77011E-11;
+
+  K2CDM3 :=  5.46173E-5;
+  K2CDM2 :=  -3.1184E-4;
+  K2CDM1 :=  4.53022E-3;
+  K2CD0  :=  -1.03323E-2;
+  K2CD1  :=  -5.10398E-4;
+  K2CD2  :=  1.74831E-4;
+  K2CD3  :=  -1.90748E-5;
+  K2CD4  :=  9.02456E-7;
+  K2CD5  :=  -1.75112E-8;
+  K2CD6  :=  7.24016E-11;
+
+  K2CFM3 :=  3.24138E-5;
+  K2CFM2 :=  -1.49126E-4;
+  K2CFM1 :=  4.2301E-3;
+  K2CF0  :=  -1.03626E-2;
+  K2CF1  :=  -4.55906E-4;
+  K2CF2  :=  1.55926E-4;
+  K2CF3  :=  -1.70233E-5;
+  K2CF4  :=  7.91965E-7;
+  K2CF5  :=  -1.44494E-8;
+  K2CF6  :=  3.8317E-11;
+
+
+  K2DBDCOEF := -0.0025;
+  K2FBDCOEF := -0.0025;
+  ;
+  K2AD := K2ADM3/(p*p*p)+ K2ADM2/(p*p)+ K2ADM1/p + K2AD0+K2AD1*p 
+       +K2AD2*p*p+K2AD3*p*p*p+K2AD4*p*p*p*p+K2AD5*p*p*p*p*p  
+       +K2AD6*p*p*p*p*p*p - K2DBDCOEF*BDOT*LENA/LENA;
+;
+  K2AF := K2AFM3/(p*p*p)+ K2AFM2/(p*p)+ K2AFM1/p + K2AF0+K2AF1*p 
+       +K2AF2*p*p+K2AF3*p*p*p+K2AF4*p*p*p*p+K2AF5*p*p*p*p*p  
+       +K2AF6*p*p*p*p*p*p - K2FBDCOEF*BDOT*LENA/LENA;
+;
+  K2BD := K2BDM3/(p*p*p)+ K2BDM2/(p*p)+ K2BDM1/p + K2BD0+K2BD1*p 
+       +K2BD2*p*p+K2BD3*p*p*p+K2BD4*p*p*p*p+K2BD5*p*p*p*p*p  
+       +K2BD6*p*p*p*p*p*p - K2DBDCOEF*BDOT*LENB/LENA;
+;
+  K2BF := K2BFM3/(p*p*p)+ K2BFM2/(p*p)+ K2BFM1/p + K2BF0+K2BF1*p 
+       +K2BF2*p*p+K2BF3*p*p*p+K2BF4*p*p*p*p+K2BF5*p*p*p*p*p  
+       +K2BF6*p*p*p*p*p*p - K2FBDCOEF*BDOT*LENB/LENA;
+;
+  K2CD := K2CDM3/(p*p*p)+ K2CDM2/(p*p)+ K2CDM1/p + K2CD0+K2CD1*p 
+       +K2CD2*p*p+K2CD3*p*p*p+K2CD4*p*p*p*p+K2CD5*p*p*p*p*p  
+       +K2CD6*p*p*p*p*p*p - K2DBDCOEF*BDOT*LENC/LENA;
+;
+  K2CF := K2CFM3/(p*p*p)+ K2CFM2/(p*p)+ K2CFM1/p + K2CF0+K2CF1*p 
+       +K2CF2*p*p+K2CF3*p*p*p+K2CF4*p*p*p*p+K2CF5*p*p*p*p*p  
+       +K2CF6*p*p*p*p*p*p - K2FBDCOEF*BDOT*LENC/LENA;
+
+
+
+AD_A: SBEND,L:=LENA/2.,ANGLE:=ANGA/2.,K1:=K1AD,K2:=-K2AD,E1:=ANGA/2.,E2:=0.0;
+AD_B: SBEND,L:=LENA/2.,ANGLE:=ANGA/2.,K1:=K1AD,K2:=-K2AD,E1:=0.0,E2:=ANGA/2.;
+
+AF_A: SBEND,L:=LENA/2.,ANGLE:=ANGA/2.,K1:=K1AF,K2:=-K2AF,E1:=ANGA/2.,E2:=0.;
+AF_B: SBEND,L:=LENA/2.,ANGLE:=ANGA/2.,K1:=K1AF,K2:=-K2AF,E1:=0.,E2:=ANGA/2.;
+
+BD_A: SBEND,L:=LENB/2.,ANGLE:=ANGB/2.,K1:=K1BD,K2:=-K2BD,E1:=ANGB/2.,E2:=0.;
+BD_B: SBEND,L:=LENB/2.,ANGLE:=ANGB/2.,K1:=K1BD,K2:=-K2BD,E1:=0.,E2:=ANGB/2.;
+
+BF_A: SBEND,L:=LENB/2.,ANGLE:=ANGB/2.,K1:=K1BF,K2:=-K2BF,E1:=ANGB/2.,E2:=0.;
+BF_B: SBEND,L:=LENB/2.,ANGLE:=ANGB/2.,K1:=K1BF,K2:=-K2BF,E1:=0.,E2:=ANGB/2.;
+
+CD_A: SBEND,L:=LENC/2.,ANGLE:=ANGC/2.,K1:=K1CD,K2:=-K2CD,E1:=ANGC/2.,E2:=0.;
+CD_B: SBEND,L:=LENC/2.,ANGLE:=ANGC/2.,K1:=K1CD,K2:=-K2CD,E1:=0.,E2:=ANGC/2.;
+
+CF_A: SBEND,L:=LENC/2.,ANGLE:=ANGC/2.,K1:=K1CF,K2:=-K2CF,E1:=ANGC/2.,E2:=0.;
+CF_B: SBEND,L:=LENC/2.,ANGLE:=ANGC/2.,K1:=K1CF,K2:=-K2CF,E1:=0.,E2:=ANGC/2.;
+
+
+A1BF_A : BF_A;
+A1BF_B : BF_B;
+
+A2BF_A : BF_A;
+A2BF_B : BF_B;
+
+A3CD_A : CD_A;
+A3CD_B : CD_B;
+
+A4CD_A : CD_A;
+A4CD_B : CD_B;
+
+A5AF_A : AF_A;
+A5AF_B : AF_B;
+
+A6AF_A : AF_A;
+A6AF_B : AF_B;
+
+A7CD_A : CD_A;
+A7CD_B : CD_B;
+
+A8CD_A : CD_A;
+A8CD_B : CD_B;
+
+A9BF_A : BF_A;
+A9BF_B : BF_B;
+
+A10BF_A : BF_A;
+A10BF_B : BF_B;
+
+A11BD_A : BD_A;
+A11BD_B : BD_B;
+
+A12BD_A : BD_A;
+A12BD_B : BD_B;
+
+A13CF_A : CF_A;
+A13CF_B : CF_B;
+
+A14CF_A : CF_A;
+A14CF_B : CF_B;
+
+A15AD_A : AD_A;
+A15AD_B : AD_B;
+
+A16AD_A : AD_A;
+A16AD_B : AD_B;
+
+A17CF_A : CF_A;
+A17CF_B : CF_B;
+
+A18CF_A : CF_A;
+A18CF_B : CF_B;
+
+A19BD_A : BD_A;
+A19BD_B : BD_B;
+
+A20BD_A : BD_A;
+A20BD_B : BD_B;
+
+L20_SEPT:SBEND, L:=2.5, ANGLE:=0.121, E1:=0.0, E2:=0.0;
+
+KI_L20:=0.0;
+L20_KICKER: HKICKER, L=0.001, KICKER=KI_L20;
+DR_L20:  DRIFT, L:=0.5;
+
+A5SBEND: SBEND, L:=0.001, ANGLE:=0.0029, E1:=0.0, E2:=0.0;
+KI_A5:=0.0;
+A5KICKER: HKICKER, L=0.001, KICKER=KI_A5;
+
+
+
+QV15_A06:  LINE = (QV15_L20, L20_SEPT, L20_KICKER, DR_L20 ,         
+A1BF_A,K_A1,A1BF_B,  D2S  ,                                  //A1
+A2BF_A,K_A2,A2BF_B,  DPUE , PUE_A02  , DHCA02, DVCA02, D2TX, //A2
+A3CD_A,K_A3,A3CD_B,  DSQ  , QHFV  , QPOL  , DSQ   ,          //A3
+A4CD_A,K_A4,A4CD_B,  DPUE , PUE_A04  , D2LX  ,                //A4
+A5AF_A,K_A5,A5AF_B,  D2H  , A5SBEND,A5KICKER, D2H   ,         //A5
+A6AF_A,K_A6,A6AF_B,  D2L ) ;
+
+
+QV15_A15:   LINE = (QV15_L20, L20_SEPT, L20_KICKER, DR_L20    ,      
+A1BF_A,K_A1,A1BF_B,  D2S  ,                                  //A1
+A2BF_A,K_A2,A2BF_B,  DPUE , PUE_A02  , DHCA02, DVCA02, D2TX, //A2
+A3CD_A,K_A3,A3CD_B,  DSQ  , QHFV  , QPOL  , DSQ   ,          //A3
+A4CD_A,K_A4,A4CD_B,  DPUE , PUE_A04  , D2LX  ,                //A4
+A5AF_A,K_A5,A5AF_B,  D2H  , A5SBEND, A5KICKER, D2H   ,       //A5
+A6AF_A,K_A6,A6AF_B,  D2L  ,                                  //A6
+A7CD_A,K_A7,A7CD_B,  DSS  , SXV   , DSS,                     //A7
+A8CD_A,K_A8,A8CD_B,  DPUE , PUE_A08  , DHCA08, DVCA08, D2TX, //A8
+A9BF_A,K_A9,A9BF_B,  D2S  ,                                  //A9
+A10BF_A,K_A10,A10BF_B, SSA10, DSG10,                         //A10
+A11BD_A,K_A11,A11BD_B, D2S  ,                                //A11
+A12BD_A,K_A12,A12BD_B, DPUE , PUE_A12 , DHCA12, DVCA12, D2TX,  //A12
+A13CF_A,K_A13,A13CF_B, DSS  , SXH   , DSS,                   //A13
+A14CF_A,K_A14,A14CF_B, DPUE , PUE_A14 , D2LX,                  //A14
+A15AD_A,K_A15,A15AD_B, D2H )                                ;//A15

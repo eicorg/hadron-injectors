@@ -1,0 +1,21 @@
+# Branch ags_h10_to_h13 of proton_injector_to_hsr: its element definitions, then its line in beam order.
+# Units SI, angles in rad, strengths normalized (PALS conventions, ADR 0001), or fields (Bn1,
+# Bsol) where a line's momentum along it comes from tracking its beam (ADR 0012).
+# Elements are referred to by name. `eic` is the element's EIC name, from the rules in
+# naming.yaml; `eicvibe build` keeps it current (to choose a name, add it to naming.yaml's
+# names). Keep each occurrence's `id` (drifts have none: they go by name): it is its
+# identity for devices, settings and history. A new occurrence may leave it out; it then
+# gets an id derived from its name.
+branch: ags_h10_to_h13
+kind: linac
+elements:
+  ags_h10_to_h13.begin: {kind: BeginningEle}
+  placement_ags_to_ags_h10_to_h13:
+    kind: Patch
+    PatchP: {x_offset: -0.1818036994617941, z_offset: 1.1146392179424442, x_rot: -0.00015064210196347617, y_rot: 0.007743812037319826}
+  ags_h10_to_h13.h10_h13_survey_chord: {kind: Drift, length: 9.930822699359211}
+line:
+  - {name: begin, element: ags_h10_to_h13.begin, id: occ_1792}
+  - {name: placement_ags_to_ags_h10_to_h13, element: placement_ags_to_ags_h10_to_h13, id: occ_6943}
+  - {name: h10_h13_survey_chord, eic: agsh10toh13-dt10, element: ags_h10_to_h13.h10_h13_survey_chord}
+  - {name: ags_h10_to_h13_to_atr_hsr, element: fork, fork: {to: atr_hsr}, id: occ_6946}
